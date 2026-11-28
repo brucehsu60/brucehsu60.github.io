@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺北市立中山女高 115 學年度 第一學期 第 2 次期中考 高三化學科 全卷詳解</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    macros: {
+      d: '\\displaystyle'
+    }
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --alert: #dc2626;
+  --alert-soft: #fef2f2;
+  --alert-text: #dc2626;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --table-head: #e2e8f0;
+  --table-stripe: #f8fafc;
+  --svg-bg: #ffffff;
+  --svg-stroke: #334155;
+  --svg-grid: #e2e8f0;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode {
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #172554;
+  --alert: #f87171;
+  --alert-soft: #450a0a;
+  --alert-text: #fca5a5;
+  --amber: #fbbf24;
+  --amber-soft: #451a03;
+  --success: #4ade80;
+  --success-soft: #052e16;
+  --table-head: #334155;
+  --table-stripe: #0f172a;
+  --svg-bg: #1e293b;
+  --svg-stroke: #e2e8f0;
+  --svg-grid: #334155;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Top Floating Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--card-bg);
+  border-bottom: 2px solid var(--primary);
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+.toolbar-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.container {
+  max-width: 960px;
+  margin: 20px auto 60px;
+  padding: 0 16px;
+}
+
+.exam-header {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--primary);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.exam-header h1 { margin: 0 0 8px; font-size: 1.45rem; }
+.exam-meta { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.nav-pills a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.nav-pills a:hover { border-color: var(--primary); }
+
+.section-banner {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 28px 0 16px;
+  letter-spacing: 0.5px;
+}
+
+.q-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.q-stem {
+  font-size: 1.02rem;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  padding: 1px 9px;
+  border-radius: 6px;
+  margin-right: 8px;
+  font-size: 0.92rem;
+}
+.q-options {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 16px;
+}
+.q-options.vertical {
+  grid-template-columns: 1fr;
+}
+
+.key-box {
+  background: var(--bg);
+  border-left: 4px solid var(--primary);
+  padding: 8px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 12px;
+  font-size: 0.96rem;
+}
+
+.sol-box {
+  background: var(--primary-soft);
+  border-left: 5px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.alert-box {
+  background: var(--alert-soft);
+  border-left: 5px solid var(--alert);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.fast-box {
+  background: var(--amber-soft);
+  border-left: 5px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.ans-box {
+  background: var(--success-soft);
+  border: 2px solid var(--success);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 800;
+  color: var(--success);
+  display: inline-block;
+  font-size: 1.02rem;
+}
+
+.box-title {
+  font-weight: 800;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+strong.alert-text {
+  color: var(--alert-text);
+  font-weight: 800;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: var(--card-bg);
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: var(--table-head);
+  font-weight: 700;
+  text-align: center;
+}
+tbody tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+td.center { text-align: center; }
+
+/* SVG Wrapper */
+.svg-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0;
+  background: var(--svg-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  overflow-x: auto;
+}
+.svg-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+.svg-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--svg-stroke);
+  paint-order: stroke;
+  stroke: var(--svg-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.svg-label-red {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #dc2626;
+  paint-order: stroke;
+  stroke: var(--svg-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.svg-label-green {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #16a34a;
+  paint-order: stroke;
+  stroke: var(--svg-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.badge-ok { color: #16a34a; font-weight: 800; }
+.badge-no { color: #dc2626; font-weight: 800; }
+
+/* Print Styles */
+@media print {
+  .toolbar, .nav-pills { display: none !important; }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .container { max-width: 100%; margin: 0; padding: 0; }
+  .q-card {
+    box-shadow: none !important;
+    border: 1px solid #94a3b8 !important;
+    page-break-inside: auto;
+    margin-bottom: 14px;
+    padding: 14px 16px;
+  }
+  .svg-wrap, .table-wrap, .alert-box, .ans-box {
+    page-break-inside: avoid !important;
+  }
+  .alert-box {
+    border: 2px solid #dc2626 !important;
+    border-left: 8px solid #dc2626 !important;
+  }
+  .ans-box {
+    border: 3px double #000000 !important;
+    color: #000000 !important;
+  }
+  strong, strong.alert-text {
+    text-decoration: none !important;
+    font-weight: 800 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">🧪 中山女高 115-1 二段高三化學・全 31 題視覺化詳解</div>
+  <div class="toolbar-actions">
+    <button class="btn active" id="btnLight" onclick="setTheme('light')">📄 預設好讀</button>
+    <button class="btn" id="btnDark" onclick="setTheme('dark')">🌙 護眼暗色</button>
+    <button class="btn" onclick="printPage()">🖨️ 立即列印 (Ctrl+P)</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="exam-header">
+    <h1>臺北市立中山女高 115 學年度 第一學期 第 2 次期中考 高三化學科 試題卷</h1>
+    <div class="exam-meta">
+      考試範圍：選修化學(III) 第 3 章（酸鹼平衡、鹽類水解、滴定與緩衝）＆ 選修化學(IV) 第 1 章（氧化還原反應與滴定）
+    </div>
+    <div class="nav-pills">
+      <a href="#sec1">一、單選題 (1~16)</a>
+      <a href="#sec2">二、多選題 (17~26)</a>
+      <a href="#sec3">三、非選題 (27~31)</a>
+      <a href="#q7">Q7 滴定圖</a>
+      <a href="#q20">Q20 指示劑圖</a>
+      <a href="#q29">Q29 滴定圖</a>
+      <a href="#q31">Q31 標定誤差</a>
+    </div>
+  </div>
+
+  <!-- ================= 一、單選題 ================= -->
+  <div class="section-banner" id="sec1">一、單選題（每題只有一個正確或最適當的答案，每題 2.5 分，共 40 分）</div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="q1">
+    <div class="q-stem">
+      <span class="q-num">第 1 題</span>根據布-洛酸鹼學說，下列物質何者為兩性物質？
+      <div class="q-options">
+        <div>(A) $\text{NH}_4^+$</div>
+        <div>(B) $\text{H}_2\text{PO}_2^-$</div>
+        <div>(C) $\text{H}_2\text{PO}_3^-$</div>
+        <div>(D) $\text{H}_2\text{SO}_4$</div>
+        <div>(E) $\text{CO}_3^{2-}$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：布-洛兩性物質必須「既能放出 $\text{H}^+$（含可解離 $\text{O-H}$ 鍵），又能接受 $\text{H}^+$（具孤對電子或負電荷）」，關鍵在區分<strong class="alert-text">次磷酸與亞磷酸的真實結構</strong>。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 視覺化結構對比與詳解</div>
+      <div class="svg-wrap">
+        <svg width="520" height="155" viewBox="0 0 520 155">
+          <!-- Left: H2PO2- -->
+          <text x="125" y="20" text-anchor="middle" class="svg-label" style="font-size:12px;">(B) H₂PO₂⁻（僅能當鹼，無可解離H）</text>
+          <line x1="125" y1="75" x2="125" y2="42" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="129" y1="75" x2="129" y2="42" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="125" y1="75" x2="125" y2="112" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="125" y1="75" x2="82" y2="75" stroke="#2563eb" stroke-width="2"/>
+          <line x1="125" y1="75" x2="168" y2="75" stroke="#2563eb" stroke-width="2"/>
+          <circle cx="127" cy="75" r="13" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="127" y="79" text-anchor="middle" class="svg-label">P</text>
+          <text x="127" y="38" text-anchor="middle" class="svg-label">O</text>
+          <text x="127" y="126" text-anchor="middle" class="svg-label">O⁻</text>
+          <text x="72" y="79" text-anchor="middle" class="svg-label" style="fill:#2563eb;">H</text>
+          <text x="178" y="79" text-anchor="middle" class="svg-label" style="fill:#2563eb;">H</text>
+          <text x="125" y="146" text-anchor="middle" class="svg-label-red">2 個 P–H 鍵皆不可解離！</text>
+
+          <line x1="260" y1="15" x2="260" y2="145" stroke="var(--svg-grid)" stroke-width="2" stroke-dasharray="4,3"/>
+
+          <!-- Right: H2PO3- -->
+          <text x="390" y="20" text-anchor="middle" class="svg-label-green" style="font-size:12px;">(C) H₂PO₃⁻（兩性物質！）</text>
+          <line x1="390" y1="75" x2="390" y2="42" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="394" y1="75" x2="394" y2="42" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="390" y1="75" x2="390" y2="112" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="390" y1="75" x2="347" y2="75" stroke="#2563eb" stroke-width="2"/>
+          <line x1="390" y1="75" x2="433" y2="75" stroke="#dc2626" stroke-width="2.5"/>
+          <circle cx="392" cy="75" r="13" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="392" y="79" text-anchor="middle" class="svg-label">P</text>
+          <text x="392" y="38" text-anchor="middle" class="svg-label">O</text>
+          <text x="392" y="126" text-anchor="middle" class="svg-label-green">O⁻ (可接H⁺)</text>
+          <text x="337" y="79" text-anchor="middle" class="svg-label" style="fill:#2563eb;">H</text>
+          <text x="452" y="79" text-anchor="middle" class="svg-label-red">O–H (可放H⁺)</text>
+          <text x="390" y="146" text-anchor="middle" class="svg-label-green">可放 H⁺ 成 HPO₃²⁻；可接 H⁺ 成 H₃PO₃</text>
+        </svg>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>物質</th><th>可否放出 $\text{H}^+$（當酸）</th><th>可否接受 $\text{H}^+$（當鹼）</th><th>判定</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$\text{NH}_4^+$</td><td class="center">可（$\rightarrow \text{NH}_3$）</td><td class="center">否（無孤對電子）</td><td class="center">僅當酸</td></tr>
+            <tr><td class="center">(B)</td><td class="center">$\text{H}_2\text{PO}_2^-$</td><td class="center"><strong class="alert-text">否</strong>（$\text{H}_3\text{PO}_2$ 為一元酸）</td><td class="center">可（$\rightarrow \text{H}_3\text{PO}_2$）</td><td class="center">僅當鹼</td></tr>
+            <tr><td class="center">(C)</td><td class="center">$\text{H}_2\text{PO}_3^-$</td><td class="center"><span class="badge-ok">可</span>（$\rightarrow \text{HPO}_3^{2-}$）</td><td class="center"><span class="badge-ok">可</span>（$\rightarrow \text{H}_3\text{PO}_3$）</td><td class="center"><span class="badge-ok">兩性物質</span></td></tr>
+            <tr><td class="center">(D)</td><td class="center">$\text{H}_2\text{SO}_4$</td><td class="center">可（強酸）</td><td class="center">水溶液中視為否</td><td class="center">僅當酸</td></tr>
+            <tr><td class="center">(E)</td><td class="center">$\text{CO}_3^{2-}$</td><td class="center">否（無 $\text{H}$）</td><td class="center">可（$\rightarrow \text{HCO}_3^-$）</td><td class="center">僅當鹼</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見盲點</strong>：切勿只看化學式中有「$\text{H}$」就以為能解離！只有接在電負度大的氧原子上的「$\text{O-H}$ 鍵」才可解離，直接接在磷原子上的「<strong class="alert-text">$\text{P-H}$ 鍵不可解離</strong>」。</li>
+        <li><strong>必背口訣</strong>：含氧酸元數——$\text{H}_3\text{PO}_4$（三元酸）、$\text{H}_3\text{PO}_3$（<strong class="alert-text">二元酸</strong>）、$\text{H}_3\text{PO}_2$（<strong class="alert-text">一元酸</strong>）。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：看到含磷陰離子考兩性，直接算「氧原子數 $- 1 =$ 最大可解離氫數」：$\text{H}_3\text{PO}_2 \to 1$（所以 $\text{H}_2\text{PO}_2^-$ 已放完）；$\text{H}_3\text{PO}_3 \to 2$（所以 $\text{H}_2\text{PO}_3^-$ 還有 1 個可放），3 秒選 (C)。</div>
+    <div class="ans-box">✅ 正確答案：(C)</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q2">
+    <div class="q-stem">
+      <span class="q-num">第 2 題</span>已知下列反應在濃度相同的條件下，均有利於向右進行，則何者為最強的酸？<br>
+      $\text{H}_2\text{S}(\text{aq}) + \text{CO}_3^{2-}(\text{aq}) \rightleftharpoons \text{HCO}_3^-(\text{aq}) + \text{HS}^-(\text{aq})$<br>
+      $\text{HNO}_2(\text{aq}) + \text{CO}_3^{2-}(\text{aq}) \rightleftharpoons \text{HCO}_3^-(\text{aq}) + \text{NO}_2^-(\text{aq})$<br>
+      $\text{HNO}_2(\text{aq}) + \text{HS}^-(\text{aq}) \rightleftharpoons \text{H}_2\text{S}(\text{aq}) + \text{NO}_2^-(\text{aq})$
+      <div class="q-options">
+        <div>(A) $\text{CO}_3^{2-}$</div>
+        <div>(B) $\text{HCO}_3^-$</div>
+        <div>(C) $\text{HS}^-$</div>
+        <div>(D) $\text{H}_2\text{S}$</div>
+        <div>(E) $\text{HNO}_2$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：布-洛酸鹼平衡永遠偏向「<strong class="alert-text">強酸＋強鹼 $\rightarrow$ 弱酸＋弱鹼</strong>」（強推弱）。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 逐式拆解比較表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>反應式（均有利向右）</th><th>左側之酸（較強）</th><th>右側之酸（較弱）</th><th>酸性強弱關係</th></tr></thead>
+          <tbody>
+            <tr><td>$\text{H}_2\text{S} + \text{CO}_3^{2-} \rightleftharpoons \text{HCO}_3^- + \text{HS}^-$</td><td class="center">$\text{H}_2\text{S}$</td><td class="center">$\text{HCO}_3^-$</td><td class="center">$\text{H}_2\text{S} > \text{HCO}_3^-$</td></tr>
+            <tr><td>$\text{HNO}_2 + \text{CO}_3^{2-} \rightleftharpoons \text{HCO}_3^- + \text{NO}_2^-$</td><td class="center">$\text{HNO}_2$</td><td class="center">$\text{HCO}_3^-$</td><td class="center">$\text{HNO}_2 > \text{HCO}_3^-$</td></tr>
+            <tr><td>$\text{HNO}_2 + \text{HS}^- \rightleftharpoons \text{H}_2\text{S} + \text{NO}_2^-$</td><td class="center">$\text{HNO}_2$</td><td class="center">$\text{H}_2\text{S}$</td><td class="center">$\text{HNO}_2 > \text{H}_2\text{S}$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      綜合三式可得酸性大小順序：$\text{HNO}_2 > \text{H}_2\text{S} > \text{HCO}_3^-$，故最強的酸為 $\text{HNO}_2$。
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見盲點</strong>：不要把兩邊的「鹼」當成「酸」比較！失去 $\text{H}^+$ 的才是酸（例如第一式左邊的酸是 $\text{H}_2\text{S}$，右邊的酸是 $\text{HCO}_3^-$）。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：找「永遠只出現在箭頭左邊當酸、從未出現在右邊當酸」的物質，一眼鎖定 $\text{HNO}_2$！</div>
+    <div class="ans-box">✅ 正確答案：(E)</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q3">
+    <div class="q-stem">
+      <span class="q-num">第 3 題</span>羥胺（$\text{NH}_2\text{OH}$）為一元弱鹼，在水中的解離反應如下：<br>
+      $\text{NH}_2\text{OH}(\text{aq}) + \text{H}_2\text{O}(\text{l}) \rightleftharpoons \text{NH}_3\text{OH}^+(\text{aq}) + \text{OH}^-(\text{aq})$ （$25^\circ\text{C}$ 時，$K_b = 1.0 \times 10^{-8}$）<br>
+      下列關於 $0.01\text{ M}$ 羥胺水溶液的敘述，何者正確？
+      <div class="q-options vertical">
+        <div>(A) 同溫下，$\text{NH}_4^+$ 的 $K_a = 1.0 \times 10^{-6}$</div>
+        <div>(B) 達平衡後，溶液中 $[\text{NH}_2\text{OH}] = 0.001\text{ M}$</div>
+        <div>(C) 達平衡後，溶液中 $[\text{OH}^-] = 1.0 \times 10^{-4}\text{ M}$</div>
+        <div>(D) 水溶液的 $\text{pH} = 5$</div>
+        <div>(E) 解離度($\alpha$) $= 0.1\%$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：一元弱鹼近似公式 $[\text{OH}^-] \approx \sqrt{C_b K_b}$ 與 $\alpha \approx \sqrt{\d\frac{K_b}{C_b}}$，並嚴防<strong class="alert-text">$\text{pH}$ 與 $\text{pOH}$ 互換</strong>及<strong class="alert-text">共軛酸寫錯</strong>的雙重陷阱。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 弱鹼平衡三段式與逐項解析</div>
+      因 $\d\frac{C_b}{K_b} = \frac{10^{-2}}{10^{-8}} = 10^6 \gg 400$，可採用近似法：
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>階段 ($\text{M}$)</th><th>$\text{NH}_2\text{OH}(\text{aq})$</th><th>$\rightleftharpoons$</th><th>$\text{NH}_3\text{OH}^+(\text{aq})$</th><th>$+$</th><th>$\text{OH}^-(\text{aq})$</th></tr></thead>
+          <tbody>
+            <tr><td class="center">初</td><td class="center">$0.01$</td><td class="center"></td><td class="center">$0$</td><td class="center"></td><td class="center">$0$</td></tr>
+            <tr><td class="center">變</td><td class="center">$-x$</td><td class="center"></td><td class="center">$+x$</td><td class="center"></td><td class="center">$+x$</td></tr>
+            <tr><td class="center">平</td><td class="center">$0.01 - x \approx 0.01$</td><td class="center"></td><td class="center">$x$</td><td class="center"></td><td class="center">$x$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>$[\text{OH}^-] = x = \sqrt{C_b K_b} = \sqrt{10^{-2} \times 1.0 \times 10^{-8}} = 1.0 \times 10^{-5}\text{ M}$ $\implies$ (C) 錯誤。</li>
+        <li>$\text{pOH} = -\log(10^{-5}) = 5 \implies \text{pH} = 14 - 5 = 9$ $\implies$ (D) 錯誤。</li>
+        <li>$[\text{NH}_2\text{OH}]_{\text{eq}} = 0.01 - 10^{-5} \approx 0.01\text{ M}$ $\implies$ (B) 錯誤。</li>
+        <li>(A) 錯誤：$\text{NH}_2\text{OH}$ 的共軛酸是 <strong class="alert-text">$\text{NH}_3\text{OH}^+$</strong>，其 $K_a = \d\frac{K_w}{K_b} = 1.0 \times 10^{-6}$；題目寫成 $\text{NH}_4^+$ 是故意挖坑！</li>
+        <li>(E) 正確：解離度 $\alpha = \d\frac{x}{C_b} = \frac{10^{-5}}{10^{-2}} = 10^{-3} = 0.1\%$。</li>
+      </ul>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>兩大地雷</strong>：(1) 弱鹼算出來的是 $[\text{OH}^-]$ 與 $\text{pOH}$，千萬別把 $\text{pOH}=5$ 當成 $\text{pH}=5$（鹼性溶液 $\text{pH}$ 必大於 7！）；(2) 選項 (A) 偷換概念將 $\text{NH}_3\text{OH}^+$ 換成 $\text{NH}_4^+$。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：$\alpha = \sqrt{\d\frac{K_b}{C_b}} = \sqrt{\d\frac{10^{-8}}{10^{-2}}} = 10^{-3} = 0.1\%$，秒選 (E)！</div>
+    <div class="ans-box">✅ 正確答案：(E)</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q4">
+    <div class="q-stem">
+      <span class="q-num">第 4 題</span>已知氫硫酸（$\text{H}_2\text{S}$）為二質子酸，$25^\circ\text{C}$ 時，兩階段解離的反應式及解離常數如下：<br>
+      $\text{H}_2\text{S}(\text{aq}) \rightleftharpoons \text{H}^+(\text{aq}) + \text{HS}^-(\text{aq}) \qquad K_{a1} = 9.1 \times 10^{-8}$<br>
+      $\text{HS}^-(\text{aq}) \rightleftharpoons \text{H}^+(\text{aq}) + \text{S}^{2-}(\text{aq}) \qquad K_{a2} = 1.1 \times 10^{-12}$<br>
+      在 $25^\circ\text{C}$ 時，$0.1\text{ M }\text{H}_2\text{S}(\text{aq})$ 溶液達平衡後，關於溶液中粒子濃度的敘述何者「錯誤」？
+      <div class="q-options vertical">
+        <div>(A) $[\text{H}^+] = [\text{HS}^-] + 2[\text{S}^{2-}]$</div>
+        <div>(B) $[\text{H}_2\text{S}]_{\text{eq}} + [\text{HS}^-]_{\text{eq}} + [\text{S}^{2-}]_{\text{eq}} = 0.1\text{ M}$</div>
+        <div>(C) $[\text{H}^+] > [\text{HS}^-]$</div>
+        <div>(D) $[\text{HS}^-] > [\text{S}^{2-}]$</div>
+        <div>(E) $[\text{S}^{2-}] \doteqdot 1.1 \times 10^{-12}\text{ M}$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：二質子弱酸水溶液的三大守恆與近似關係——<strong class="alert-text">電荷守恆絕不可漏寫 $[\text{OH}^-]$</strong>！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 逐項觀念檢核表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>判別</th><th>精準解析</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center"><span class="badge-no">錯誤</span></td><td>水溶液中必存在水的自身解離，完整的電荷守恆式為：<br>$[\text{H}^+] = [\text{HS}^-] + 2[\text{S}^{2-}] + \mathbf{[\text{OH}^-]}$，缺少了 <strong class="alert-text">$[\text{OH}^-]$</strong>！</td></tr>
+            <tr><td class="center">(B)</td><td class="center"><span class="badge-ok">正確</span></td><td>硫原子物料（質量）守恆：所有含硫物種總濃度必等於初濃度 $0.1\text{ M}$。</td></tr>
+            <tr><td class="center">(C)</td><td class="center"><span class="badge-ok">正確</span></td><td>由電荷守恆可知 $[\text{H}^+] = [\text{HS}^-] + 2[\text{S}^{2-}] + [\text{OH}^-] > [\text{HS}^-]$。</td></tr>
+            <tr><td class="center">(D)</td><td class="center"><span class="badge-ok">正確</span></td><td>因 $K_{a1} \gg K_{a2}$，第二步解離極微弱，故 $[\text{HS}^-] \gg [\text{S}^{2-}]$。</td></tr>
+            <tr><td class="center">(E)</td><td class="center"><span class="badge-ok">正確</span></td><td>因第一步解離為主，$[\text{H}^+] \approx [\text{HS}^-]$，代入 $K_{a2} = \d\frac{[\text{H}^+][\text{S}^{2-}]}{[\text{HS}^-]} \implies [\text{S}^{2-}] \approx K_{a2} = 1.1 \times 10^{-12}\text{ M}$。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>必考結論</strong>：在純二質子弱酸 $\text{H}_2\text{A}$ 水溶液中（$K_{a1} \gg K_{a2}$），二價陰離子濃度恆滿足 <strong class="alert-text">$[\text{A}^{2-}] \approx K_{a2}$</strong>，與酸的初濃度無關！</li>
+        <li><strong>精確等號 vs. 近似符號</strong>：選項 (A) 寫的是精確等號「$=$」，只要漏掉任何一種離子（尤其是 $[\text{OH}^-]$）就絕對錯誤。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：看到「$=$」的電荷守恆式先找有沒有 $\text{H}^+$ 和 $\text{OH}^-$，(A) 少了 $[\text{OH}^-]$ 直接秒殺！</div>
+    <div class="ans-box">✅ 正確答案：(A)</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q5">
+    <div class="q-stem">
+      <span class="q-num">第 5 題</span>下列關於鹽的分類及其水溶液酸鹼性的敘述，何者完全正確？
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>(A)</th><th>(B)</th><th>(C)</th><th>(D)</th><th>(E)</th></tr></thead>
+          <tbody>
+            <tr><td class="center">化學式</td><td class="center">$\text{CH}_3\text{COONH}_4$</td><td class="center">$\text{KHSO}_4$</td><td class="center">$\text{NaHCO}_3$</td><td class="center">$\text{K}_3[\text{Fe(CN)}_6]$</td><td class="center">$\text{Bi(OH)}_2\text{NO}_3$</td></tr>
+            <tr><td class="center">分類</td><td class="center">酸式鹽</td><td class="center">酸式鹽</td><td class="center">酸式鹽</td><td class="center">複鹽</td><td class="center">錯鹽</td></tr>
+            <tr><td class="center">水溶液酸鹼性</td><td class="center">中性</td><td class="center">酸性</td><td class="center">酸性</td><td class="center">中性</td><td class="center">鹼性</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：切分「化學式結構分類（正／酸式／鹼式／複／錯鹽）」與「水溶液水解酸鹼性」兩大維度。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 鹽類分類與酸鹼性校正表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>化學式</th><th>正確分類</th><th>正確水溶液酸鹼性</th><th>錯誤點抓漏</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$\text{CH}_3\text{COONH}_4$</td><td class="center"><strong class="alert-text">正鹽</strong></td><td class="center">中性（$K_a \approx K_b$）</td><td>誤寫為酸式鹽</td></tr>
+            <tr><td class="center">(B)</td><td class="center">$\text{KHSO}_4$</td><td class="center"><span class="badge-ok">酸式鹽</span></td><td class="center"><span class="badge-ok">酸性</span>（$\text{HSO}_4^-$ 解離）</td><td><span class="badge-ok">完全正確</span></td></tr>
+            <tr><td class="center">(C)</td><td class="center">$\text{NaHCO}_3$</td><td class="center">酸式鹽</td><td class="center"><strong class="alert-text">弱鹼性</strong>（$K_b > K_a$）</td><td>酸式鹽不一定呈酸性！</td></tr>
+            <tr><td class="center">(D)</td><td class="center">$\text{K}_3[\text{Fe(CN)}_6]$</td><td class="center"><strong class="alert-text">錯鹽</strong></td><td class="center">近似中性</td><td>有中括號配位錯離子，是錯鹽非複鹽</td></tr>
+            <tr><td class="center">(E)</td><td class="center">$\text{Bi(OH)}_2\text{NO}_3$</td><td class="center"><strong class="alert-text">鹼式鹽</strong></td><td class="center">難溶於水</td><td>含 $\text{OH}^-$ 屬於鹼式鹽非錯鹽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>酸式鹽口訣</strong>：酸式鹽水溶液呈「酸性」的三大常見離子：<strong class="alert-text">$\text{HSO}_4^-$、$\text{HSO}_3^-$、$\text{H}_2\text{PO}_4^-$</strong>；呈「鹼性」的三大常見離子：<strong class="alert-text">$\text{HCO}_3^-$、$\text{HS}^-$、$\text{HPO}_4^{2-}$</strong>。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：$\text{KHSO}_4$ 含可解離 $\text{H}^+$（酸式鹽），且是強酸硫酸的酸式鹽必呈強酸性，直接選 (B)。</div>
+    <div class="ans-box">✅ 正確答案：(B)</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q6">
+    <div class="q-stem">
+      <span class="q-num">第 6 題</span>欲配製 $\text{pH} = 6$ 的緩衝溶液，使用下列哪一種同濃度的混合溶液最適合？
+      <div class="q-options vertical">
+        <div>(A) $\text{CH}_3\text{COOH}$、$\text{CH}_3\text{COONa}$ ($K_a = 2.0 \times 10^{-5}$)</div>
+        <div>(B) $\text{NH}_3$、$\text{NH}_4\text{Cl}$ ($K_b = 2.0 \times 10^{-5}$)</div>
+        <div>(C) $\text{H}_2\text{CO}_3$、$\text{NaHCO}_3$ ($K_{a1} = 4.5 \times 10^{-7}$、$K_{a2} = 4.7 \times 10^{-11}$)</div>
+        <div>(D) $\text{C}_6\text{H}_5\text{COOH}$、$\text{C}_6\text{H}_5\text{COONa}$ ($K_a = 5.4 \times 10^{-5}$)</div>
+        <div>(E) $\text{H}_2\text{SO}_4$、$\text{NaHSO}_4$ ($K_{a1} = \text{極大}$、$K_{a2} = 1.3 \times 10^{-2}$)。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：同濃度共軛酸鹼混合時，<strong class="alert-text">$\text{pH} = \text{p}K_a$</strong>（或 $\text{pOH} = \text{p}K_b$），應挑選 $\text{p}K_a$ 最接近目標 $\text{pH} = 6$（即 $K_a$ 最接近 $10^{-6}$）的系統。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 各緩衝系統 $\text{pH}$ 值比較表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>共軛酸鹼對</th><th>使用常數</th><th>混合後 $\text{pH}$ 值</th><th>與 $\text{pH}=6$ 差距</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td>$\text{CH}_3\text{COOH} / \text{CH}_3\text{COO}^-$</td><td class="center">$K_a = 2.0 \times 10^{-5}$</td><td class="center">$5 - \log 2 = 4.7$</td><td class="center">$1.3$</td></tr>
+            <tr><td class="center">(B)</td><td>$\text{NH}_4^+ / \text{NH}_3$</td><td class="center">$K_b = 2.0 \times 10^{-5}$</td><td class="center">$\text{pOH}=4.7 \Rightarrow \text{pH}=9.3$</td><td class="center">$3.3$</td></tr>
+            <tr><td class="center">(C)</td><td>$\text{H}_2\text{CO}_3 / \text{HCO}_3^-$</td><td class="center">$K_{a1} = 4.5 \times 10^{-7}$</td><td class="center">$7 - \log 4.5 \approx \mathbf{6.35}$</td><td class="center"><span class="badge-ok">$0.35$（最小！）</span></td></tr>
+            <tr><td class="center">(D)</td><td>$\text{C}_6\text{H}_5\text{COOH} / \text{C}_6\text{H}_5\text{COO}^-$</td><td class="center">$K_a = 5.4 \times 10^{-5}$</td><td class="center">$5 - \log 5.4 \approx 4.27$</td><td class="center">$1.73$</td></tr>
+            <tr><td class="center">(E)</td><td>$\text{H}_2\text{SO}_4 / \text{HSO}_4^-$</td><td class="center">強酸無緩衝作用</td><td class="center">強酸性（$\text{pH} < 2$）</td><td class="center">不適用</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>有效緩衝範圍</strong>：$\text{pH} = \text{p}K_a \pm 1$。唯有 (C) 的有效範圍 $5.35 \sim 7.35$ 涵蓋了 $\text{pH}=6$！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：要配 $\text{pH}=6 \implies$ 找 $K_a$ 在 $10^{-5} \sim 10^{-7}$ 之間且最靠近 $10^{-6}$ 的，只有 (C) 的 $4.5 \times 10^{-7}$ 最接近！</div>
+    <div class="ans-box">✅ 正確答案：(C)</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="q7">
+    <div class="q-stem">
+      <span class="q-num">第 7 題</span>在 $25^\circ\text{C}$ 時，以 $0.01\text{ M }\text{NaOH}(\text{aq})$ 溶液滴定 $0.01\text{ M}$、$10$ 毫升某單質子弱酸 $\text{HA}(\text{aq})$ 的滴定曲線如右圖。同溫度時，該弱酸的酸解離常數 $K_a$ 值為何？
+      <div class="q-options">
+        <div>(A) $10^{-11}$</div>
+        <div>(B) $10^{-10}$</div>
+        <div>(C) $10^{-9}$</div>
+        <div>(D) $10^{-6}$</div>
+        <div>(E) $10^{-4}$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：讀取滴定曲線的兩大黃金座標點——「<strong class="alert-text">半當量點 $\text{pH} = \text{p}K_a$</strong>」與「<strong class="alert-text">起始點 $[\text{H}^+] = \sqrt{C_a K_a}$</strong>」，雙重驗證必中！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 精準還原滴定曲線與雙重求法</div>
+      <div class="svg-wrap">
+        <svg width="420" height="275" viewBox="0 0 420 275">
+          <!-- Grid: X: 0..16 mL -> x=55..375 (20px per mL), Y: pH 3..12 -> y=230..50 (20px per pH) -->
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="55" y1="50" x2="375" y2="50"/><line x1="55" y1="70" x2="375" y2="70"/>
+            <line x1="55" y1="90" x2="375" y2="90"/><line x1="55" y1="110" x2="375" y2="110"/>
+            <line x1="55" y1="130" x2="375" y2="130"/><line x1="55" y1="150" x2="375" y2="150"/>
+            <line x1="55" y1="170" x2="375" y2="170"/><line x1="55" y1="190" x2="375" y2="190"/>
+            <line x1="55" y1="210" x2="375" y2="210"/>
+            <line x1="95" y1="50" x2="95" y2="230"/><line x1="135" y1="50" x2="135" y2="230"/>
+            <line x1="175" y1="50" x2="175" y2="230"/><line x1="215" y1="50" x2="215" y2="230"/>
+            <line x1="255" y1="50" x2="255" y2="230"/><line x1="295" y1="50" x2="295" y2="230"/>
+            <line x1="335" y1="50" x2="335" y2="230"/><line x1="375" y1="50" x2="375" y2="230"/>
+          </g>
+          <!-- Axes -->
+          <line x1="55" y1="230" x2="388" y2="230" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="55" y1="230" x2="55" y2="36" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="388,230 380,226 380,234" fill="var(--svg-stroke)"/>
+          <polygon points="55,36 51,44 59,44" fill="var(--svg-stroke)"/>
+          <!-- Axis labels -->
+          <text x="55" y="26" text-anchor="middle" class="svg-label">pH</text>
+          <text x="330" y="265" text-anchor="middle" class="svg-label">NaOH 的體積 (mL)</text>
+          <!-- Y ticks -->
+          <text x="45" y="234" text-anchor="end" class="svg-label">3</text>
+          <text x="45" y="214" text-anchor="end" class="svg-label">4</text>
+          <text x="45" y="194" text-anchor="end" class="svg-label">5</text>
+          <text x="45" y="174" text-anchor="end" class="svg-label">6</text>
+          <text x="45" y="154" text-anchor="end" class="svg-label">7</text>
+          <text x="45" y="134" text-anchor="end" class="svg-label">8</text>
+          <text x="45" y="114" text-anchor="end" class="svg-label">9</text>
+          <text x="45" y="94" text-anchor="end" class="svg-label">10</text>
+          <text x="45" y="74" text-anchor="end" class="svg-label">11</text>
+          <text x="45" y="54" text-anchor="end" class="svg-label">12</text>
+          <!-- X ticks -->
+          <text x="55" y="246" text-anchor="middle" class="svg-label">0</text>
+          <text x="95" y="246" text-anchor="middle" class="svg-label">2</text>
+          <text x="135" y="246" text-anchor="middle" class="svg-label">4</text>
+          <text x="175" y="246" text-anchor="middle" class="svg-label">6</text>
+          <text x="215" y="246" text-anchor="middle" class="svg-label">8</text>
+          <text x="255" y="246" text-anchor="middle" class="svg-label">10</text>
+          <text x="295" y="246" text-anchor="middle" class="svg-label">12</text>
+          <text x="335" y="246" text-anchor="middle" class="svg-label">14</text>
+          <text x="375" y="246" text-anchor="middle" class="svg-label">16</text>
+
+          <!-- Dashed guide lines -->
+          <!-- Half-equivalence: V=5 (x=155), pH=6 (y=170) -->
+          <line x1="155" y1="230" x2="155" y2="170" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="55" y1="170" x2="155" y2="170" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Equivalence: V=10 (x=255), pH=9 (y=110) -->
+          <line x1="255" y1="230" x2="255" y2="110" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Titration Curve -->
+          <path d="M 55 210 C 70 190, 95 182, 155 170 C 215 158, 245 152, 252 135 L 255 110 C 258 88, 270 76, 295 70 C 325 65, 355 63, 375 62" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+
+          <!-- Key Points -->
+          <circle cx="55" cy="210" r="4.5" fill="#d97706"/>
+          <text x="64" y="220" class="svg-label" style="fill:#d97706;">起始點 (0, 4)</text>
+
+          <circle cx="155" cy="170" r="5" fill="#dc2626"/>
+          <text x="155" y="156" text-anchor="middle" class="svg-label-red">半當量點 (5 mL, pH=6)</text>
+
+          <circle cx="255" cy="110" r="4.5" fill="#16a34a"/>
+          <text x="265" y="114" class="svg-label-green">當量點 (10 mL, pH≈9)</text>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>方法一（半當量點法）</strong>：當量點體積 $V_{\text{eq}} = \d\frac{0.01 \times 10}{0.01} = 10\text{ mL}$，故半當量點在 $5\text{ mL}$。由圖讀出 $5\text{ mL}$ 時 $\text{pH} = 6 \implies \text{p}K_a = 6 \implies K_a = 10^{-6}$。</li>
+        <li><strong>方法二（起始點法驗算）</strong>：$0\text{ mL}$ 時 $0.01\text{ M}$ 弱酸之 $\text{pH} = 4 \implies [\text{H}^+] = 10^{-4}\text{ M}$，故 $K_a \approx \d\frac{[\text{H}^+]^2}{C_a} = \frac{(10^{-4})^2}{10^{-2}} = 10^{-6}$。</li>
+      </ul>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見盲點</strong>：切勿誤將「起始點 $\text{pH}=4$」或「當量點 $\text{pH}=9$」直接當作 $\text{p}K_a$！只有<strong class="alert-text">半當量點</strong>的 $\text{pH}$ 才等於 $\text{p}K_a$。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：起點 $0.01\text{ M}$、$\text{pH}=4 \implies K_a = \d\frac{10^{-8}}{10^{-2}} = 10^{-6}$，3 秒收工！</div>
+    <div class="ans-box">✅ 正確答案：(D)</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="q8">
+    <div class="q-stem">
+      <span class="q-num">第 8 題</span>在實驗室中，可利用已知濃度的 $\text{NaOH}(\text{aq})$ 溶液測定未知濃度的 $\text{HCl}(\text{aq})$ 溶液。下列有關「$\text{NaOH}(\text{aq})$ 溶液滴定未知濃度 $\text{HCl}(\text{aq})$ 溶液」實驗的敘述，何者正確？
+      <div class="q-options vertical">
+        <div>(A) 在滴定前，需使用蒸餾水潤洗滴定管，再裝入 $\text{NaOH}(\text{aq})$</div>
+        <div>(B) 將未知濃度的 $\text{HCl}(\text{aq})$ 溶液裝入乾淨的錐形瓶中，再加入等體積的酚酞指示劑</div>
+        <div>(C) 量取未知濃度的 $\text{HCl}(\text{aq})$ 溶液需使用分度吸量管，或以有刻度的塑膠滴管代替</div>
+        <div>(D) 以 $\text{NaOH}(\text{aq})$ 滴定 $\text{HCl}(\text{aq})$，使用酚酞作為指示劑，滴定終點的顏色為無色</div>
+        <div>(E) 滴定 $\text{HCl}(\text{aq})$ 前，$\text{NaOH}(\text{aq})$ 溶液的濃度需以 KHP 重新標定，以減少實驗誤差。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：熟悉酸鹼滴定實驗標準操作（SOP）——器具潤洗、指示劑用量與變色方向、一級標準品 KHP 標定。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 實驗操作正誤拆解表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>判別</th><th>實驗室標準規範說明</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center"><span class="badge-no">錯誤</span></td><td>滴定管用蒸餾水洗淨後，必須再以<strong class="alert-text">待裝的 $\text{NaOH}$ 溶液潤洗 2～3 次</strong>，否則殘留水會稀釋標準液。</td></tr>
+            <tr><td class="center">(B)</td><td class="center"><span class="badge-no">錯誤</span></td><td>指示劑本身為弱酸／弱鹼，只需加 <strong class="alert-text">2～3 滴</strong>；若加「等體積」會嚴重消耗滴定液造成誤差。</td></tr>
+            <tr><td class="center">(C)</td><td class="center"><span class="badge-no">錯誤</span></td><td>定量分析必須用精密度高的移液管或分度吸量管，<strong class="alert-text">不可用塑膠滴管</strong>代替。</td></tr>
+            <tr><td class="center">(D)</td><td class="center"><span class="badge-no">錯誤</span></td><td>$\text{HCl}$ 中酚酞呈無色，滴入 $\text{NaOH}$ 至終點應由無色轉為<strong class="alert-text">淡粉紅色</strong>（持續 30 秒不褪色）。</td></tr>
+            <tr><td class="center">(E)</td><td class="center"><span class="badge-ok">正確</span></td><td>固體 $\text{NaOH}$ 易潮解且易吸收空氣中 $\text{CO}_2$，非一級標準品，故需以一級標準品鄰苯二甲酸氫鉀（KHP）標定。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>潤洗口訣</strong>：「<strong class="alert-text">滴定管、吸量管要待測液潤洗；錐形瓶只能用蒸餾水洗，絕不可用待測液潤洗</strong>」（錐形瓶若潤洗會導致待測物莫耳數偏多）。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：看到「$\text{NaOH}$ 需以 KHP 標定」就是酸鹼滴定萬年標準正確敘述，直接選 (E)。</div>
+    <div class="ans-box">✅ 正確答案：(E)</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="q9">
+    <div class="q-stem">
+      <span class="q-num">第 9 題</span>下列化合物中原子的氧化數，何者正確？
+      <div class="q-options vertical">
+        <div>(A) $\text{NaH}$ 中，$\text{H}$ 的氧化數為 $+1$</div>
+        <div>(B) $\text{RbO}_2$ 中，$\text{O}$ 的氧化數為 $-1$</div>
+        <div>(C) $\text{C}_2\text{H}_5\text{OH}$ 中，兩個 $\text{C}$ 的氧化數皆為 $-2$</div>
+        <div>(D) $\text{I(IO}_3)_3$ 中，$\text{I}$ 有兩種氧化數，分別為 $+3$ 和 $+5$</div>
+        <div>(E) $\text{HNO}_2$ 中，$\text{N}$ 的氧化數為 $+5$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：掌握氧化數特例（金屬氫化物、超氧化物）與<strong class="alert-text">有機物依結構式分開算個別碳的氧化數</strong>（非平均氧化數）。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 乙醇個別碳氧化數結構圖與選項拆解</div>
+      <div class="svg-wrap">
+        <svg width="420" height="130" viewBox="0 0 420 130">
+          <text x="210" y="18" text-anchor="middle" class="svg-label" style="font-size:12px;">(C) 乙醇 C₂H₅OH 結構式（電子歸電負度大者：O &gt; C &gt; H）</text>
+          <!-- C1 - C2 - O - H -->
+          <line x1="120" y1="70" x2="215" y2="70" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="215" y1="70" x2="295" y2="70" stroke="#dc2626" stroke-width="2"/>
+          <line x1="295" y1="70" x2="350" y2="70" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <!-- H on C1 -->
+          <line x1="120" y1="70" x2="120" y2="35" stroke="#2563eb" stroke-width="2"/>
+          <line x1="120" y1="70" x2="120" y2="105" stroke="#2563eb" stroke-width="2"/>
+          <line x1="120" y1="70" x2="75" y2="70" stroke="#2563eb" stroke-width="2"/>
+          <!-- H on C2 -->
+          <line x1="215" y1="70" x2="215" y2="35" stroke="#2563eb" stroke-width="2"/>
+          <line x1="215" y1="70" x2="215" y2="105" stroke="#2563eb" stroke-width="2"/>
+          <!-- Atoms -->
+          <circle cx="120" cy="70" r="14" fill="var(--svg-bg)" stroke="#2563eb" stroke-width="2"/>
+          <text x="120" y="74" text-anchor="middle" class="svg-label">C₁</text>
+          <circle cx="215" cy="70" r="14" fill="var(--svg-bg)" stroke="#dc2626" stroke-width="2"/>
+          <text x="215" y="74" text-anchor="middle" class="svg-label">C₂</text>
+          <circle cx="295" cy="70" r="13" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="295" y="74" text-anchor="middle" class="svg-label">O</text>
+          <text x="362" y="74" text-anchor="middle" class="svg-label">H</text>
+          <text x="120" y="30" text-anchor="middle" class="svg-label">H</text>
+          <text x="120" y="119" text-anchor="middle" class="svg-label">H</text>
+          <text x="64" y="74" text-anchor="middle" class="svg-label">H</text>
+          <text x="215" y="30" text-anchor="middle" class="svg-label">H</text>
+          <text x="215" y="119" text-anchor="middle" class="svg-label">H</text>
+          <!-- Oxidation numbers -->
+          <text x="165" y="55" text-anchor="middle" class="svg-label" style="fill:#2563eb;">C₁ = -3</text>
+          <text x="255" y="55" text-anchor="middle" class="svg-label-red">C₂ = -1</text>
+          <text x="167" y="88" text-anchor="middle" class="svg-label" style="font-size:10px;">C–C 平分(0)</text>
+          <text x="255" y="88" text-anchor="middle" class="svg-label-red" style="font-size:10px;">被O搶1個(+1)</text>
+        </svg>
+      </div>
+      <ul>
+        <li>(A) 錯誤：$\text{NaH}$ 為金屬氫化物，$\text{Na}$ 為 $+1 \implies \text{H}$ 為 <strong class="alert-text">$-1$</strong>。</li>
+        <li>(B) 錯誤：$\text{Rb}$ 為 1A 族必為 $+1 \implies \text{RbO}_2$ 為超氧化物，$\text{O}$ 為 <strong class="alert-text">$-\d\frac{1}{2}$</strong>。</li>
+        <li>(C) 錯誤：如上圖，甲基碳為 $-3$、羥甲基碳為 $-1$，平均才是 $-2$，並非「皆為 $-2$」。</li>
+        <li>(D) <span class="badge-ok">正確</span>：拆成離子 $\text{I}^{3+}$ 與 $3$ 個 $\text{IO}_3^-$。陽離子 $\text{I}^{3+}$ 氧化數為 $+3$；碘酸根 $\text{IO}_3^-$ 中 $x + 3(-2) = -1 \implies x = +5$。</li>
+        <li>(E) 錯誤：$\text{HNO}_2$ 中 $(+1) + x + 2(-2) = 0 \implies x = +3$（$\text{HNO}_3$ 才是 $+5$）。</li>
+      </ul>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>平均氧化數 vs. 實際氧化數</strong>：用分子式 $\text{C}_2\text{H}_6\text{O}$ 算出來的 $\text{C} = -2$ 是「<strong class="alert-text">平均氧化數</strong>」，題目若問「兩個 $\text{C}$ 的氧化數皆為…」就必須畫結構式判斷！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：把 $\text{I(IO}_3)_3$ 看成 $\text{M(IO}_3)_3$，立刻知道 $\text{M} = \text{I}^{3+}$（$+3$）而 $\text{IO}_3^-$ 中 $\text{I}$ 為 $+5$，秒選 (D)！</div>
+    <div class="ans-box">✅ 正確答案：(D)</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" id="q10">
+    <div class="q-stem">
+      <span class="q-num">第 10 題</span>下列氧化還原反應中常見反應物或生成物的顏色，何者「錯誤」？
+      <div class="q-options">
+        <div>(A) $\text{MnO}_4^{2-}$：紫色</div>
+        <div>(B) $\text{Fe}^{2+}$：淡綠色</div>
+        <div>(C) $\text{NO}_2$：紅棕色</div>
+        <div>(D) $\text{Cr}^{3+}$：綠色</div>
+        <div>(E) $\text{Br}_2$：暗紅色</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：睜大眼睛看電荷！<strong class="alert-text">$\text{MnO}_4^{2-}$（錳酸根）</strong>與 $\text{MnO}_4^-$（過錳酸根）只差一個負電荷，顏色完全不同！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 常見過渡金屬與氧化還原物種顏色對照表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>物種</th><th>正確顏色</th><th>判別</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$\text{MnO}_4^{2-}$（錳酸根）</td><td class="center"><strong class="alert-text">深綠色</strong>（$\text{MnO}_4^-$ 才是紫紅色）</td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+            <tr><td class="center">(B)</td><td class="center">$\text{Fe}^{2+}$（亞鐵離子）</td><td class="center">淡綠色（$\text{Fe}^{3+}$ 為黃褐色）</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(C)</td><td class="center">$\text{NO}_2$（二氧化氮）</td><td class="center">紅棕色氣體</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(D)</td><td class="center">$\text{Cr}^{3+}$（鉻離子）</td><td class="center">綠色（或藍紫色）</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(E)</td><td class="center">$\text{Br}_2$（液態溴）</td><td class="center">暗紅色／紅棕色液體</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>錳家族顏色必背</strong>：$\text{MnO}_4^-$（<strong class="alert-text">紫紅</strong>，強酸/中/弱鹼反應物）$\rightarrow$ 強鹼中成 $\text{MnO}_4^{2-}$（<strong class="alert-text">綠</strong>）、中性/微鹼中成 $\text{MnO}_2$（<strong class="alert-text">棕黑沉澱</strong>）、酸性中成 $\text{Mn}^{2+}$（<strong class="alert-text">無色／極淡粉紅</strong>）。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：考場看到 $\text{MnO}_4$ 務必先掃描右上角是「$-$」還是「$2-$」，看到 $2-$ 卻配紫色直接抓出 (A)！</div>
+    <div class="ans-box">✅ 正確答案：(A)</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" id="q11">
+    <div class="q-stem">
+      <span class="q-num">第 11 題</span>已知反應：$\text{Sn}^{2+}(\text{aq}) + \text{Cr}_2\text{O}_7^{2-}(\text{aq}) + \text{H}^+(\text{aq}) \rightarrow \text{Sn}^{4+}(\text{aq}) + \text{Cr}^{3+}(\text{aq}) + \text{H}_2\text{O}(\text{l})$ （未平衡）<br>
+      將上述氧化還原反應平衡後取最簡整數比係數，「生成物」的係數總和為何？
+      <div class="q-options">
+        <div>(A) 8</div>
+        <div>(B) 12</div>
+        <div>(C) 16</div>
+        <div>(D) 18</div>
+        <div>(E) 30</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：氧化數法快速平衡，再注意題目問的是「<strong class="alert-text">生成物</strong>」的係數總和（非全部係數）。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 氧化數升降平衡步驟</div>
+      <ol>
+        <li><strong>氧化數變化</strong>：
+          $\text{Sn}^{2+} \rightarrow \text{Sn}^{4+}$（升 $2$）；$\text{Cr}_2\text{O}_7^{2-} \rightarrow 2\text{Cr}^{3+}$（每個 $\text{Cr}$ 由 $+6 \rightarrow +3$ 降 $3$，共 $2$ 個 $\text{Cr}$ 降 $6$）。
+        </li>
+        <li><strong>升降相等</strong>：$\text{Sn}^{2+}$ 乘以 $3$，$\text{Cr}_2\text{O}_7^{2-}$ 乘以 $1$：<br>
+          $3\text{Sn}^{2+} + \text{Cr}_2\text{O}_7^{2-} + a\text{H}^+ \rightarrow 3\text{Sn}^{4+} + 2\text{Cr}^{3+} + b\text{H}_2\text{O}$
+        </li>
+        <li><strong>平衡氧與氫</strong>：左側 $7$ 個 $\text{O} \implies b = 7$；右側 $14$ 個 $\text{H} \implies a = 14$：<br>
+          $\mathbf{3}\text{Sn}^{2+} + \mathbf{1}\text{Cr}_2\text{O}_7^{2-} + \mathbf{14}\text{H}^+ \rightarrow \mathbf{3}\text{Sn}^{4+} + \mathbf{2}\text{Cr}^{3+} + \mathbf{7}\text{H}_2\text{O}$
+        </li>
+        <li><strong>生成物係數總和</strong> $= 3 + 2 + 7 = \mathbf{12}$。</li>
+      </ol>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見陷阱</strong>：(1) 忘記 $\text{Cr}_2\text{O}_7^{2-}$ 含「$2$ 個 $\text{Cr}$」，錯把降幅當 $3$ 而非 $6$；(2) 題目常問反應物($18$)、生成物($12$)或全部($30$)，選項剛好全部都有放，務必圈出關鍵字！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>考場驗算</strong>：平衡完必做「總電荷驗算」——左邊 $3(+2)+(-2)+14(+1) = +18$，右邊 $3(+4)+2(+3) = +18$，100% 無誤！</div>
+    <div class="ans-box">✅ 正確答案：(B)</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" id="q12">
+    <div class="q-stem">
+      <span class="q-num">第 12 題</span>已知反應：$\text{P}_4(\text{s}) + \text{OH}^-(\text{aq}) + \text{H}_2\text{O}(\text{l}) \rightarrow \text{H}_2\text{PO}_2^-(\text{aq}) + \text{PH}_3(\text{g})$ （未平衡）<br>
+      在上述反應中 $\text{P}_4(\text{s})$ 作為「氧化劑」的部分，占總量的多少％？
+      <div class="q-options">
+        <div>(A) 25%</div>
+        <div>(B) 33%</div>
+        <div>(C) 50%</div>
+        <div>(D) 67%</div>
+        <div>(E) 75%</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：白磷的自身氧化還原（歧化）反應——<strong class="alert-text">氧化劑本身發生還原（氧化數下降）</strong>！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 歧化反應升降比計算</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>角色</th><th>變化路徑</th><th>$\text{P}$ 氧化數變化</th><th>升降值</th><th>電子守恆比例</th></tr></thead>
+          <tbody>
+            <tr><td class="center">還原劑（被氧化）</td><td class="center">$\text{P}(0) \rightarrow \text{H}_2\text{PO}_2^-$</td><td class="center">$0 \rightarrow +1$</td><td class="center">升 $1$</td><td class="center">$3$ 份</td></tr>
+            <tr><td class="center"><strong class="alert-text">氧化劑（被還原）</strong></td><td class="center">$\text{P}(0) \rightarrow \text{PH}_3$</td><td class="center">$0 \rightarrow -3$</td><td class="center">降 $3$</td><td class="center"><strong class="alert-text">$1$ 份</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      完整平衡式：$\text{P}_4 + 3\text{OH}^- + 3\text{H}_2\text{O} \rightarrow 3\text{H}_2\text{PO}_2^- + \text{PH}_3$。<br>
+      故作為氧化劑的比例 $= \d\frac{1}{3 + 1} \times 100\% = \mathbf{25\%}$。
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>角色反置地雷</strong>：$\text{H}_2\text{PO}_2^-$ 中 $\text{P}$ 為 $+1$（氧化數上升，是<strong>還原劑</strong>）；$\text{PH}_3$ 中 $\text{P}$ 為 $-3$（氧化數下降，是<strong>氧化劑</strong>）。若看反就會錯選 (E) 75%！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：歧化反應不必平衡全式！直接用「<strong class="alert-text">莫耳數比 = 氧化數變化量之反比</strong>」：氧化劑 : 還原劑 $= 1 : 3 \implies$ 氧化劑占 $\d\frac{1}{4} = 25\%$！</div>
+    <div class="ans-box">✅ 正確答案：(A)</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" id="q13">
+    <div class="q-stem">
+      <span class="q-num">第 13 題</span>在酸性條件下，以 $0.1\text{ M }\text{K}_2\text{Cr}_2\text{O}_7(\text{aq})$ 溶液，分別滴定五種體積相同的還原劑，已知達當量點時消耗相等體積的 $\text{K}_2\text{Cr}_2\text{O}_7(\text{aq})$ 溶液。根據下列氧化半反應式，反應式中哪一種還原劑粒子的濃度與其他「不同」？
+      <div class="q-options vertical">
+        <div>(A) $\text{H}_2\text{O}_2(\text{aq}) \rightarrow \text{O}_2(\text{g}) + 2\text{H}^+(\text{aq}) + 2\text{e}^-$</div>
+        <div>(B) $\text{NO}_2^-(\text{aq}) + \text{H}_2\text{O}(\text{l}) \rightarrow \text{NO}_3^-(\text{aq}) + 2\text{H}^+(\text{aq}) + 2\text{e}^-$</div>
+        <div>(C) $2\text{Cl}^-(\text{aq}) \rightarrow \text{Cl}_2(\text{g}) + 2\text{e}^-$</div>
+        <div>(D) $\text{C}_2\text{O}_4^{2-}(\text{aq}) \rightarrow 2\text{CO}_2(\text{g}) + 2\text{e}^-$</div>
+        <div>(E) $\text{SO}_3^{2-}(\text{aq}) + \text{H}_2\text{O}(\text{l}) \rightarrow \text{SO}_4^{2-}(\text{aq}) + 2\text{H}^+(\text{aq}) + 2\text{e}^-$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：當量點時 $n_{\text{得}} = n_{\text{失}} = M_{\text{還}} \times V_{\text{還}} \times n$，題目給定 $n_{\text{得}}$ 與 $V_{\text{還}}$ 皆相同，故 $M_{\text{還}}$ 取決於「<strong class="alert-text">每 1 莫耳還原劑粒子失去的電子數 $n$</strong>」。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 各選項「每莫耳還原劑失電子數」比較表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>還原劑粒子（係數）</th><th>式子總失電子數</th><th>每 $1\text{ mol}$ 還原劑失電子數 $n$</th><th>濃度比較</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$1\,\text{H}_2\text{O}_2$</td><td class="center">$2\text{e}^-$</td><td class="center">$n = 2$</td><td class="center">相同</td></tr>
+            <tr><td class="center">(B)</td><td class="center">$1\,\text{NO}_2^-$</td><td class="center">$2\text{e}^-$</td><td class="center">$n = 2$</td><td class="center">相同</td></tr>
+            <tr><td class="center">(C)</td><td class="center"><strong class="alert-text">$2\,\text{Cl}^-$</strong></td><td class="center">$2\text{e}^-$</td><td class="center"><strong class="alert-text">$n = 1$</strong></td><td class="center"><strong class="alert-text">為其他之 2 倍（不同！）</strong></td></tr>
+            <tr><td class="center">(D)</td><td class="center">$1\,\text{C}_2\text{O}_4^{2-}$</td><td class="center">$2\text{e}^-$</td><td class="center">$n = 2$</td><td class="center">相同</td></tr>
+            <tr><td class="center">(E)</td><td class="center">$1\,\text{SO}_3^{2-}$</td><td class="center">$2\text{e}^-$</td><td class="center">$n = 2$</td><td class="center">相同</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>視覺陷阱</strong>：五個選項右邊全部寫著「$+ 2\text{e}^-$」，容易讓人以為轉移電子數都一樣，但一定要看<strong class="alert-text">左邊還原劑的係數</strong>！(C) 左邊是「$2\text{Cl}^-$」，所以 $1\text{ mol }\text{Cl}^-$ 只失 $1\text{ mol }\text{e}^-$。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：掃視五個選項最左邊的還原劑係數，唯一寫「$2$」的就是 (C)，2 秒選出！</div>
+    <div class="ans-box">✅ 正確答案：(C)</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" id="q14">
+    <div class="q-stem">
+      <span class="q-num">第 14 題</span>以未知濃度的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 溶液進行以下實驗：<br>
+      【實驗 1】在酸性條件下，以 $0.20\text{ M}$ 的 $\text{KMnO}_4(\text{aq})$ 溶液滴定 $20$ 毫升未知濃度的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 溶液，達當量點時用去 $15$ 毫升的 $\text{KMnO}_4(\text{aq})$ 溶液。<br>
+      【實驗 2】再以相同濃度的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 溶液滴定 $0.10\text{ M}$、$30$ 毫升的 $\text{NaOH}(\text{aq})$ 溶液，記錄達當量點時用去的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 溶液體積為 $V$ 毫升。<br>
+      有關實驗 1 和實驗 2 的敘述何者正確？
+      <div class="q-options vertical">
+        <div>(A) 實驗中所用的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 溶液濃度為 $0.75\text{ M}$</div>
+        <div>(B) 在實驗 1 中，1 莫耳的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 轉移 1 莫耳的電子</div>
+        <div>(C) 在實驗 2 中，1 莫耳的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 會轉移 1 莫耳的 $\text{H}^+$</div>
+        <div>(D) 在實驗 2 中，達當量點時用去的 $\text{H}_2\text{C}_2\text{O}_4(\text{aq})$ 體積 $V$ 為 4 毫升</div>
+        <div>(E) 在實驗 2 中，$\text{H}_2\text{C}_2\text{O}_4$ 作氧化劑。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：草酸（$\text{H}_2\text{C}_2\text{O}_4$）的雙重身分——在氧化還原中為<strong class="alert-text">失 $2\text{e}^-$ 的還原劑</strong>，在酸鹼中和中為<strong class="alert-text">提供 $2\text{H}^+$ 的二質子酸</strong>。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 兩階段滴定計算</div>
+      <ul>
+        <li><strong>【實驗 1】氧化還原滴定</strong>：$\text{MnO}_4^- \rightarrow \text{Mn}^{2+}$（得 $5\text{e}^-$）；$\text{H}_2\text{C}_2\text{O}_4 \rightarrow 2\text{CO}_2$（每個 $\text{C}$ 由 $+3 \rightarrow +4$，故 $1\text{ mol}$ 失 <strong class="alert-text">$2\text{ mol }\text{e}^-$</strong> $\implies$ (B) 錯）。<br>
+          由 $n_{\text{得}} = n_{\text{失}}$：
+          $$\d 0.20 \times 15 \times 5 = M \times 20 \times 2 \implies 15 = 40M \implies M = 0.375\text{ M}$$
+          故 (A) 錯。
+        </li>
+        <li><strong>【實驗 2】酸鹼中和滴定</strong>（非氧化還原，故 (E) 錯）：$\text{H}_2\text{C}_2\text{O}_4$ 為二質子酸，每 $1\text{ mol}$ 提供 $2\text{ mol }\text{H}^+$（故 (C) 錯）。<br>
+          由 $n_{\text{H}^+} = n_{\text{OH}^-}$：
+          $$\d 0.375 \times V \times 2 = 0.10 \times 30 \times 1 \implies 0.75V = 3 \implies V = 4\text{ mL}$$
+          故 (D) <span class="badge-ok">正確</span>！
+        </li>
+      </ul>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見計算地雷</strong>：草酸分子內有「$2$ 個碳」，每個碳升 $1$ 價，所以 $1\text{ mol }\text{H}_2\text{C}_2\text{O}_4$ 共失 $2\text{ mol }\text{e}^-$；若忘記乘以 $2$，就會算出錯誤的 $0.75\text{ M}$ 掉進 (A) 的陷阱！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：直接看當量濃度（$\text{N}$）！草酸在兩實驗中都是 $n=2$，故 $N_{\text{草酸}} = \d\frac{0.20 \times 5 \times 15}{20} = 0.75\text{ N}$，代入實驗 2：$0.75 \times V = 0.10 \times 30 \implies V = 4\text{ mL}$，一氣呵成！</div>
+    <div class="ans-box">✅ 正確答案：(D)</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" id="q15">
+    <div class="q-stem">
+      <span class="q-num">第 15 題</span>將 $30$ 毫升已酸化、未知濃度的 $\text{SnSO}_4(\text{aq})$ 溶液，加入 $20$ 毫升、$0.5\text{ M}$ 的 $\text{KMnO}_4(\text{aq})$ 溶液中。因 $\text{KMnO}_4(\text{aq})$ 加入過量，需再加入 $0.2\text{ M}$、$10$ 毫升的 $\text{FeSO}_4(\text{aq})$ 才能使溶液褪色。關於此反應的敘述，何者「錯誤」？
+      <div class="q-options vertical">
+        <div>(A) 反應中共消耗 $\text{KMnO}_4$ $10$ 毫莫耳</div>
+        <div>(B) 反應中 $\text{Fe}^{2+}$ 轉移 $4$ 毫莫耳的電子</div>
+        <div>(C) 反應中 $\text{SnSO}_4(\text{aq})$ 溶液的濃度為 $0.8\text{ M}$</div>
+        <div>(D) 反應中，$\text{Sn}^{2+}(\text{aq})$ 作還原劑，反應生成 $\text{Sn}^{4+}(\text{aq})$</div>
+        <div>(E) 溶液褪色時，$\text{MnO}_4^-(\text{aq})$ 反應生成 $\text{Mn}^{2+}(\text{aq})$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：氧化還原返滴定——總得電子數（$\text{MnO}_4^-$）$=$ 總失電子數（$\text{Sn}^{2+} + \text{Fe}^{2+}$）。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 電子守恆總表與計算</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>參與物種</th><th>半反應變化</th><th>毫莫耳數 ($\text{mmol}$)</th><th>轉移電子毫莫耳數</th></tr></thead>
+          <tbody>
+            <tr><td class="center">氧化劑 $\text{MnO}_4^-$</td><td class="center">$\text{MnO}_4^- \rightarrow \text{Mn}^{2+}$（得 $5\text{e}^-$）</td><td class="center">$0.5 \times 20 = 10$</td><td class="center">得 $10 \times 5 = 50$</td></tr>
+            <tr><td class="center">還原劑 $\text{Sn}^{2+}$</td><td class="center">$\text{Sn}^{2+} \rightarrow \text{Sn}^{4+}$（失 $2\text{e}^-$）</td><td class="center">$30M$</td><td class="center">失 $30M \times 2 = 60M$</td></tr>
+            <tr><td class="center">還原劑 $\text{Fe}^{2+}$</td><td class="center">$\text{Fe}^{2+} \rightarrow \text{Fe}^{3+}$（<strong class="alert-text">失 $1\text{e}^-$</strong>）</td><td class="center">$0.2 \times 10 = 2$</td><td class="center">失 $2 \times 1 = \mathbf{2}$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>由上表可知：$\text{Fe}^{2+}$ 僅轉移 <strong class="alert-text">$2$ 毫莫耳</strong>電子，而非 $4$ 毫莫耳 $\implies$ (B) <span class="badge-no">錯誤</span>！</li>
+        <li>驗算 (C)：$60M + 2 = 50 \implies 60M = 48 \implies M = 0.8\text{ M}$，正確；(A)(D)(E) 亦皆正確。</li>
+      </ul>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>離子價數盲點</strong>：$\text{Fe}^{2+} \rightarrow \text{Fe}^{3+}$ 只失去 <strong class="alert-text">$1$ 個電子</strong>（不是 $2$ 個！），別看到 $2+$ 就順手乘以 $2$。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：直接瞄準 (B)：$\text{Fe}^{2+}$ 只有 $0.2 \times 10 = 2\text{ mmol}$，且只失 $1\text{e}^-$，怎可能轉移 $4\text{ mmol}$ 電子？不用算 $M$ 直接秒殺 (B)！</div>
+    <div class="ans-box">✅ 正確答案：(B)</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" id="q16">
+    <div class="q-stem">
+      <span class="q-num">第 16 題</span>取未知濃度雙氧水 $20$ 毫升，與過量的酸性 $\text{KI}(\text{aq})$ 溶液反應，再以標準 $\text{Na}_2\text{S}_2\text{O}_3(\text{aq})$ 溶液進行滴定，當溶液由深褐色變成淡黃色時加入澱粉指示劑，此時溶液呈藍色。繼續滴入 $\text{Na}_2\text{S}_2\text{O}_3(\text{aq})$ 溶液至藍色消失時，共用去 $0.200\text{ M }\text{Na}_2\text{S}_2\text{O}_3(\text{aq})$ 溶液 $10$ 毫升，則此雙氧水中 $\text{H}_2\text{O}_2(\text{aq})$ 的濃度為多少 $\text{M}$？
+      <div class="q-options">
+        <div>(A) 0.025</div>
+        <div>(B) 0.050</div>
+        <div>(C) 0.075</div>
+        <div>(D) 0.100</div>
+        <div>(E) 0.200 $\text{M}$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：間接碘滴定法中，中間產物 $\text{I}_2$ 只是電子搬運工，直接令「<strong class="alert-text">$\text{H}_2\text{O}_2$ 得電子數 $=$ $\text{S}_2\text{O}_3^{2-}$ 失電子數</strong>」！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 兩步驟反應與快速計量</div>
+      <ol>
+        <li>$\text{H}_2\text{O}_2 + 2\text{I}^- + 2\text{H}^+ \rightarrow 2\text{H}_2\text{O} + \text{I}_2$（$\text{H}_2\text{O}_2$ 中 $2$ 個 $\text{O}$ 由 $-1 \rightarrow -2$，共得 $2\text{e}^-$）</li>
+        <li>$\text{I}_2 + 2\text{S}_2\text{O}_3^{2-} \rightarrow 2\text{I}^- + \text{S}_4\text{O}_6^{2-}$（$1\text{ mol }\text{S}_2\text{O}_3^{2-}$ 中 $2$ 個 $\text{S}$ 由 $+2 \rightarrow +2.5$，共失 <strong class="alert-text">$1\text{e}^-$</strong>）</li>
+      </ol>
+      由電子守恆：
+      $$\d M \times 20\text{ mL} \times 2 = 0.200\text{ M} \times 10\text{ mL} \times 1 \implies 40M = 2 \implies M = 0.050\text{ M}$$
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>硫代硫酸根必背係數</strong>：$2\text{S}_2\text{O}_3^{2-} \rightarrow \text{S}_4\text{O}_6^{2-} + 2\text{e}^-$，平均<strong class="alert-text">每 $1\text{ mol }\text{S}_2\text{O}_3^{2-}$ 只失 $1\text{ mol }\text{e}^-$</strong>（常誤以為失 $2\text{e}^-$ 而算成 $0.100\text{ M}$）。</li>
+        <li><strong>實驗細節</strong>：澱粉指示劑必須在接近終點（溶液呈淡黃色）時才加入，避免過早與大量 $\text{I}_2$ 形成難解離錯合物導致終點延遲。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：記住間接碘滴定黃金比 $\text{H}_2\text{O}_2 \sim \text{I}_2 \sim 2\text{S}_2\text{O}_3^{2-}$，$\text{S}_2\text{O}_3^{2-}$ 有 $2\text{ mmol} \implies \text{H}_2\text{O}_2$ 有 $1\text{ mmol}$，除以 $20\text{ mL} = 0.050\text{ M}$！</div>
+    <div class="ans-box">✅ 正確答案：(B)</div>
+  </div>
+
+  <!-- ================= 二、多選題 ================= -->
+  <div class="section-banner" id="sec2">二、多選題（每題至少有一個是正確的選項，每題 3 分，共 30 分，答錯 1 個選項扣 1.2 分）</div>
+
+  <!-- Q17 -->
+  <div class="q-card" id="q17">
+    <div class="q-stem">
+      <span class="q-num">第 17 題</span>下列哪些物質為共軛酸鹼對？
+      <div class="q-options">
+        <div>(A) $\text{Al(OH)}_3$、$\text{Al(OH)}_4^-$</div>
+        <div>(B) $\text{NH}_3$、$\text{NH}_4^+$</div>
+        <div>(C) $\text{H}_2\text{SO}_4$、$\text{SO}_4^{2-}$</div>
+        <div>(D) $\text{H}_2\text{O}$、$\text{OH}^-$</div>
+        <div>(E) $\text{HCl}$、$\text{Cl}^-$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：共軛酸鹼對的嚴格定義為「兩物種化學式<strong class="alert-text">僅相差剛好 1 個質子（$\text{H}^+$）</strong>」。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 逐項質子差異檢核表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>配對物質</th><th>兩者相差粒子</th><th>是否為共軛酸鹼對</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$\text{Al(OH)}_3$、$\text{Al(OH)}_4^-$</td><td class="center"><strong class="alert-text">相差 $1$ 個 $\text{OH}^-$</strong></td><td class="center"><span class="badge-no">否</span>（路易斯酸鹼反應）</td></tr>
+            <tr><td class="center">(B)</td><td class="center">$\text{NH}_3$、$\text{NH}_4^+$</td><td class="center">相差 $1$ 個 $\text{H}^+$</td><td class="center"><span class="badge-ok">是</span></td></tr>
+            <tr><td class="center">(C)</td><td class="center">$\text{H}_2\text{SO}_4$、$\text{SO}_4^{2-}$</td><td class="center"><strong class="alert-text">相差 $2$ 個 $\text{H}^+$</strong></td><td class="center"><span class="badge-no">否</span>（應為 $\text{H}_2\text{SO}_4 / \text{HSO}_4^-$）</td></tr>
+            <tr><td class="center">(D)</td><td class="center">$\text{H}_2\text{O}$、$\text{OH}^-$</td><td class="center">相差 $1$ 個 $\text{H}^+$</td><td class="center"><span class="badge-ok">是</span></td></tr>
+            <tr><td class="center">(E)</td><td class="center">$\text{HCl}$、$\text{Cl}^-$</td><td class="center">相差 $1$ 個 $\text{H}^+$</td><td class="center"><span class="badge-ok">是</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見陷阱</strong>：(1) 選項 (C) 是最經典的「差 2 個 $\text{H}^+$」陷阱；(2) 選項 (A) 兩者雖然互轉，但差的是 $\text{OH}^-$ 而非 $\text{H}^+$（若寫成水合離子 $[\text{Al(H}_2\text{O)}_3(\text{OH)}_3]$ 與 $[\text{Al(H}_2\text{O)}_2(\text{OH)}_4]^-$ 才是差 1 個 $\text{H}^+$）。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：直接做「前減後」算術，結果必須等於 $\pm \text{H}^+$，一眼篩出 (B)(D)(E)。</div>
+    <div class="ans-box">✅ 正確答案：(B)(D)(E)</div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" id="q18">
+    <div class="q-stem">
+      <span class="q-num">第 18 題</span>在 $25^\circ\text{C}$ 時，將 $1\text{ M}$ 的氨水 $\text{NH}_3(\text{aq})$ 稀釋至 $0.1\text{ M}$，則下列哪些數值會增加？
+      <div class="q-options">
+        <div>(A) $[\text{NH}_4^+]$</div>
+        <div>(B) 氨水的解離度</div>
+        <div>(C) 氨水的 $\text{p}K_b$</div>
+        <div>(D) $\text{pH}$</div>
+        <div>(E) $\text{pOH}$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：弱電解質稀釋（奧士華稀釋定律）——「<strong class="alert-text">莫耳數增、解離度增，但離子濃度反而下降</strong>」。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 稀釋前後各物理量變化表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>物理量</th><th>公式／判斷依據（$C_b$ 變小）</th><th>變化趨勢</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$[\text{NH}_4^+]$</td><td>$[\text{NH}_4^+] = [\text{OH}^-] \approx \sqrt{C_b K_b}$</td><td class="center"><span class="badge-no">減少</span></td></tr>
+            <tr><td class="center">(B)</td><td class="center">解離度 $\alpha$</td><td>$\alpha \approx \sqrt{\d\frac{K_b}{C_b}}$（體積變大，反應向右移動）</td><td class="center"><span class="badge-ok">增加</span></td></tr>
+            <tr><td class="center">(C)</td><td class="center">$\text{p}K_b$</td><td>定溫（$25^\circ\text{C}$）下平衡常數 $K_b$ 為定值</td><td class="center">不變</td></tr>
+            <tr><td class="center">(D)</td><td class="center">$\text{pH}$</td><td>鹼液稀釋，鹼性減弱，趨近於 $7$</td><td class="center"><span class="badge-no">減少</span></td></tr>
+            <tr><td class="center">(E)</td><td class="center">$\text{pOH}$</td><td>$[\text{OH}^-]$ 減少 $\implies \text{pOH} = -\log[\text{OH}^-]$</td><td class="center"><span class="badge-ok">增加</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>勒沙特列原理盲點</strong>：加水稀釋雖使解離平衡向右移動，使 $\text{NH}_4^+$ 與 $\text{OH}^-$ 的「<strong class="alert-text">莫耳數</strong>」增加，但無法抵銷體積膨脹 10 倍的效果，因此「<strong class="alert-text">體積莫耳濃度</strong>」必然下降！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：記住「越稀越解離 ($\alpha \uparrow$)、越稀越不鹼 ($\text{pH} \downarrow \implies \text{pOH} \uparrow$)」，直接鎖定 (B)(E)。</div>
+    <div class="ans-box">✅ 正確答案：(B)(E)</div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" id="q19">
+    <div class="q-stem">
+      <span class="q-num">第 19 題</span>有關離子水解後的酸鹼性，哪些完全正確？
+      <div class="q-options vertical">
+        <div>(A) $\text{NH}_4^+$、$\text{Cu}^{2+}$ 為酸性離子</div>
+        <div>(B) $\text{F}^-$、$\text{Cl}^-$ 為鹼性離子</div>
+        <div>(C) $\text{HSO}_4^-$、$\text{HCO}_3^-$ 為酸性離子</div>
+        <div>(D) $\text{ClO}_4^-$、$\text{I}^-$ 為中性離子</div>
+        <div>(E) $\text{K}^+$、$\text{Mg}^{2+}$ 為中性離子。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：抓出三大中性離子家族（強鹼陽離子、強酸陰離子），並特別小心 <strong class="alert-text">$\text{Mg}^{2+}$ 並非中性離子</strong>！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 離子水解酸鹼性判別表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>離子配對</th><th>各自酸鹼性判定</th><th>正誤</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$\text{NH}_4^+$、$\text{Cu}^{2+}$</td><td>弱鹼共軛酸（酸）、過渡金屬陽離子水解（酸）</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(B)</td><td class="center">$\text{F}^-$、$\text{Cl}^-$</td><td>$\text{F}^-$（弱酸共軛鹼：鹼）；<strong class="alert-text">$\text{Cl}^-$（強酸共軛鹼：中性）</strong></td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+            <tr><td class="center">(C)</td><td class="center">$\text{HSO}_4^-$、$\text{HCO}_3^-$</td><td>$\text{HSO}_4^-$（酸）；<strong class="alert-text">$\text{HCO}_3^-$（$K_b > K_a$：鹼性）</strong></td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+            <tr><td class="center">(D)</td><td class="center">$\text{ClO}_4^-$、$\text{I}^-$</td><td>分別來自強酸 $\text{HClO}_4$ 與 $\text{HI}$，均不水解（中性）</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(E)</td><td class="center">$\text{K}^+$、$\text{Mg}^{2+}$</td><td>$\text{K}^+$（中性）；<strong class="alert-text">$\text{Mg}^{2+}$（電荷密度高，微弱水解呈微酸性）</strong></td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>2A 族大陷阱</strong>：不是所有 2A 族金屬陽離子都是中性！只有來自強鹼的 <strong class="alert-text">$\text{Ca}^{2+}, \text{Sr}^{2+}, \text{Ba}^{2+}$</strong> 為中性；半徑小的 <strong class="alert-text">$\text{Be}^{2+}, \text{Mg}^{2+}$</strong> 會與水配位水解呈酸性！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：背熟中性離子清單：陽離子「1A 族＋$\text{Ca}^{2+}, \text{Sr}^{2+}, \text{Ba}^{2+}$」；陰離子「$\text{Cl}^-, \text{Br}^-, \text{I}^-, \text{NO}_3^-, \text{ClO}_4^-$」，立刻淘汰 (B)(E)！</div>
+    <div class="ans-box">✅ 正確答案：(A)(D)</div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" id="q20">
+    <div class="q-stem">
+      <span class="q-num">第 20 題</span>以 $\text{NaOH}(\text{aq})$ 溶液滴定濃度未知的單質子弱酸溶液，其滴定曲線如右圖所示。為正確判斷滴定終點，此實驗適用哪些酸鹼指示劑？
+      <div class="q-options vertical">
+        <div>(A) 甲基橙（變色範圍 $\text{pH }3.2 \sim 4.4$）</div>
+        <div>(B) 甲基紅（變色範圍 $\text{pH }4.2 \sim 6.3$）</div>
+        <div>(C) 瑞香草酚藍（變色範圍 $\text{pH }8.0 \sim 9.6$）</div>
+        <div>(D) 甲酚紅（變色範圍 $\text{pH }7.2 \sim 8.8$）</div>
+        <div>(E) 酚酞（變色範圍 $\text{pH }8.2 \sim 10.0$）。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：適用指示劑的「<strong class="alert-text">變色範圍必須落在滴定曲線的垂直突躍區間內</strong>」（弱酸＋強鹼當量點偏鹼，選鹼性變色指示劑）。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 滴定曲線還原與指示劑變色帶視覺疊圖</div>
+      <div class="svg-wrap">
+        <svg width="480" height="250" viewBox="0 0 480 250">
+          <!-- Axes: X: 0..80 mL -> x=50..290 (3px per mL); Y: pH 0..14 -> y=215..33 (13px per pH) -->
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="50" y1="33" x2="290" y2="33"/><line x1="50" y1="59" x2="290" y2="59"/>
+            <line x1="50" y1="85" x2="290" y2="85"/><line x1="50" y1="111" x2="290" y2="111"/>
+            <line x1="50" y1="137" x2="290" y2="137"/><line x1="50" y1="163" x2="290" y2="163"/>
+            <line x1="50" y1="189" x2="290" y2="189"/>
+          </g>
+          <!-- Steep jump band: pH 7..11 -> y=124..72 -->
+          <rect x="50" y="72" width="420" height="52" fill="#dcfce7" opacity="0.55"/>
+          <text x="465" y="67" text-anchor="end" class="svg-label-green">垂直突躍有效區 (pH 7 ~ 11)</text>
+
+          <!-- Axes -->
+          <line x1="50" y1="215" x2="305" y2="215" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="50" y1="215" x2="50" y2="20" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="305,215 297,211 297,219" fill="var(--svg-stroke)"/>
+          <polygon points="50,20 46,28 54,28" fill="var(--svg-stroke)"/>
+          <text x="50" y="13" text-anchor="middle" class="svg-label">pH</text>
+          <text x="175" y="244" text-anchor="middle" class="svg-label">加入 NaOH 的體積 (mL)</text>
+
+          <!-- Y ticks -->
+          <text x="42" y="193" text-anchor="end" class="svg-label">2</text>
+          <text x="42" y="167" text-anchor="end" class="svg-label">4</text>
+          <text x="42" y="141" text-anchor="end" class="svg-label">6</text>
+          <text x="42" y="115" text-anchor="end" class="svg-label">8</text>
+          <text x="42" y="89" text-anchor="end" class="svg-label">10</text>
+          <text x="42" y="63" text-anchor="end" class="svg-label">12</text>
+          <text x="42" y="37" text-anchor="end" class="svg-label">14</text>
+          <!-- X ticks -->
+          <text x="110" y="229" text-anchor="middle" class="svg-label">20</text>
+          <text x="170" y="229" text-anchor="middle" class="svg-label">40</text>
+          <text x="230" y="229" text-anchor="middle" class="svg-label">60</text>
+          <text x="290" y="229" text-anchor="middle" class="svg-label">80</text>
+
+          <!-- Curve -->
+          <path d="M 50 177 C 65 162, 85 158, 110 154 C 145 148, 165 142, 168 124 L 170 100 C 172 74, 185 62, 230 56 L 290 52" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="110" cy="154" r="3.5" fill="var(--svg-stroke)"/><text x="110" y="144" text-anchor="middle" class="svg-label">A</text>
+          <circle cx="170" cy="100" r="4" fill="#dc2626"/><text x="180" y="104" class="svg-label-red">B (當量點)</text>
+          <circle cx="230" cy="56" r="3.5" fill="var(--svg-stroke)"/><text x="230" y="46" text-anchor="middle" class="svg-label">C</text>
+
+          <!-- Indicator bars on the right -->
+          <rect x="315" y="158" width="18" height="15" rx="3" fill="#ef4444"/>
+          <text x="324" y="186" text-anchor="middle" class="svg-label-red">(A)</text>
+          <rect x="345" y="133" width="18" height="27" rx="3" fill="#f97316"/>
+          <text x="354" y="173" text-anchor="middle" class="svg-label-red">(B)</text>
+          <rect x="375" y="101" width="18" height="20" rx="3" fill="#16a34a"/>
+          <text x="384" y="134" text-anchor="middle" class="svg-label-green">(D)✓</text>
+          <rect x="405" y="90" width="18" height="21" rx="3" fill="#16a34a"/>
+          <text x="414" y="124" text-anchor="middle" class="svg-label-green">(C)✓</text>
+          <rect x="435" y="85" width="18" height="23" rx="3" fill="#16a34a"/>
+          <text x="444" y="121" text-anchor="middle" class="svg-label-green">(E)✓</text>
+        </svg>
+      </div>
+      由圖可見，當量點 B 位於 $\text{pH} \approx 8.8$，垂直突躍區約在 $\text{pH }7 \sim 11$ 之間，因此 (C) $8.0 \sim 9.6$、(D) $7.2 \sim 8.8$、(E) $8.2 \sim 10.0$ 均完全落於突躍區內，皆適用！
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見誤解</strong>：並非一定要「變色範圍包含當量點 $\text{pH}$」才能用，只要<strong class="alert-text">整個變色範圍落在垂直突躍區內</strong>（如 (D) 甲酚紅 $7.2 \sim 8.8$），只需 1 滴鹼液就能完成變色，皆為適用指示劑。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：強鹼滴弱酸 $\implies$ 找變色範圍「全程大於 $\text{pH }7$」的指示劑，立刻選出 (C)(D)(E)！</div>
+    <div class="ans-box">✅ 正確答案：(C)(D)(E)</div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card" id="q21">
+    <div class="q-stem">
+      <span class="q-num">第 21 題</span>以 $0.1\text{ M }\text{HCl}(\text{aq})$ 溶液滴定 $25$ 毫升的 $0.1\text{ M }\text{NH}_3(\text{aq})$ 溶液。已知 $25^\circ\text{C}$ 時，$\text{NH}_3(\text{aq})$ 的 $K_b = 2 \times 10^{-5}$，則下列敘述，哪些正確？
+      <div class="q-options vertical">
+        <div>(A) 滴定前，$\text{NH}_3(\text{aq})$ 溶液 $\text{pOH}$ 值 $= 1$</div>
+        <div>(B) 達半當量點時，溶液的 $\text{pOH}$ 值等於 $\text{NH}_3$ 的 $\text{p}K_b$</div>
+        <div>(C) 達當量點時，溶液的 $\text{pH}$ 值 $< 7$</div>
+        <div>(D) 此滴定可選用酚酞作為指示劑</div>
+        <div>(E) 加入 $35$ 毫升 $\text{HCl}(\text{aq})$ 後，溶液中 $[\text{H}^+] = 0.017\text{ M}$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：強酸滴定弱鹼四階段核心特徵——起始弱鹼、半當量點緩衝、當量點鹽水解呈酸性、過量由強酸主導。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 滴定四階段逐項驗算表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>階段</th><th>精準計算與推導</th><th>正誤</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">起始點 ($0\text{ mL}$)</td><td>$\text{NH}_3$ 為弱鹼，不完全解離：$[\text{OH}^-] \approx \sqrt{0.1 \times 2 \times 10^{-5}} \approx 1.4 \times 10^{-3}\text{ M} \implies \text{pOH} \approx 2.85 \neq 1$。</td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+            <tr><td class="center">(B)</td><td class="center">半當量點 ($12.5\text{ mL}$)</td><td>此時 $[\text{NH}_3] = [\text{NH}_4^+]$，由 $[\text{OH}^-] = K_b \times \d\frac{[\text{NH}_3]}{[\text{NH}_4^+]} = K_b \implies \text{pOH} = \text{p}K_b$。</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(C)</td><td class="center">當量點 ($25\text{ mL}$)</td><td>生成 $\text{NH}_4\text{Cl}$，$\text{NH}_4^+$ 水解產生 $\text{H}^+$，故 $\text{pH} < 7$。</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(D)</td><td class="center">指示劑選擇</td><td>當量點呈酸性，應選酸性變色指示劑（如甲基紅），<strong class="alert-text">不可用酚酞</strong>（鹼性變色）。</td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+            <tr><td class="center">(E)</td><td class="center">過量點 ($35\text{ mL}$)</td><td>過量 $\text{HCl}$ 為 $35 - 25 = 10\text{ mL}$，共 $0.1 \times 10 = 1\text{ mmol}$；總體積 $= 25 + 35 = 60\text{ mL}$。<br>$[\text{H}^+] = \d\frac{1\text{ mmol}}{60\text{ mL}} \approx 0.0167 \approx \mathbf{0.017\text{ M}}$。</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>體積忘記相加</strong>：計算 (E) 過量酸濃度時，分母一定要除以「<strong class="alert-text">混合後總體積 $25 + 35 = 60\text{ mL}$</strong>」！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：(A) 當成強鹼必錯、(D) 酸配酚酞必錯，(B)(C) 為弱鹼滴定鐵律，只需算 (E) $\d\frac{1}{60} \approx 0.017$ 即可全對！</div>
+    <div class="ans-box">✅ 正確答案：(B)(C)(E)</div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card" id="q22">
+    <div class="q-stem">
+      <span class="q-num">第 22 題</span>下列反應中，哪些是氧化還原反應？
+      <div class="q-options vertical">
+        <div>(A) $\text{Zn}(\text{s}) + \text{Cu}^{2+}(\text{aq}) \rightarrow \text{Zn}^{2+}(\text{aq}) + \text{Cu}(\text{s})$</div>
+        <div>(B) $2\text{NH}_4\text{OH}(\text{aq}) + \text{SO}_2(\text{g}) \rightarrow (\text{NH}_4)_2\text{SO}_3(\text{aq}) + \text{H}_2\text{O}(\text{l})$</div>
+        <div>(C) $\text{S}(\text{s}) + 2\text{KNO}_3(\text{s}) + 3\text{C}(\text{s}) \rightarrow \text{K}_2\text{S}(\text{s}) + \text{N}_2(\text{g}) + 3\text{CO}_2(\text{g})$</div>
+        <div>(D) $\text{SiO}_2(\text{s}) + 4\text{HF}(\text{g}) \rightarrow \text{SiF}_4(\text{g}) + 2\text{H}_2\text{O}(\text{l})$</div>
+        <div>(E) $\text{NaHCO}_3(\text{s}) + \text{HCl}(\text{aq}) \rightarrow \text{NaCl}(\text{aq}) + \text{CO}_2(\text{g}) + \text{H}_2\text{O}(\text{l})$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：反應前後「<strong class="alert-text">有元素氧化數改變</strong>」即為氧化還原反應；有「元素態（單質）」參與或生成並轉為化合物者必為氧化還原！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 氧化數變化快速檢核表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>關鍵原子氧化數變化</th><th>反應類型</th><th>判別</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td>$\text{Zn}: 0 \rightarrow +2$；$\text{Cu}: +2 \rightarrow 0$</td><td>金屬置換反應</td><td class="center"><span class="badge-ok">是</span></td></tr>
+            <tr><td class="center">(B)</td><td>$\text{N}$ 皆 $-3$、$\text{S}$ 皆 $+4$（無變化）</td><td>酸鹼中和</td><td class="center"><span class="badge-no">否</span></td></tr>
+            <tr><td class="center">(C)</td><td>$\text{S}: 0 \rightarrow -2$；$\text{N}: +5 \rightarrow 0$；$\text{C}: 0 \rightarrow +4$</td><td>黑火藥爆炸（氧化還原）</td><td class="center"><span class="badge-ok">是</span></td></tr>
+            <tr><td class="center">(D)</td><td>$\text{Si}$ 皆 $+4$、$\text{F}$ 皆 $-1$、$\text{O}$ 皆 $-2$</td><td>酸鹼／複分解反應</td><td class="center"><span class="badge-no">否</span></td></tr>
+            <tr><td class="center">(E)</td><td>$\text{C}$ 皆 $+4$、$\text{Na}$ 皆 $+1$、$\text{Cl}$ 皆 $-1$</td><td>酸與碳酸氫鹽中和</td><td class="center"><span class="badge-no">否</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見誤判</strong>：別看到反應產生氣體（如 (E) 產生 $\text{CO}_2$）就以為是氧化還原！酸鹼反應與複分解反應都不涉及氧化數變化。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：直接掃描「單質（元素）」！只有 (A) 有 $\text{Zn}, \text{Cu}$、(C) 有 $\text{S}, \text{C}, \text{N}_2$，3 秒秒殺 (A)(C)！</div>
+    <div class="ans-box">✅ 正確答案：(A)(C)</div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card" id="q23">
+    <div class="q-stem">
+      <span class="q-num">第 23 題</span>下列各化合物中，哪些可以作為還原劑？
+      <div class="q-options">
+        <div>(A) $\text{H}_2\text{SO}_4$</div>
+        <div>(B) $\text{SO}_3$</div>
+        <div>(C) $\text{SO}_2$</div>
+        <div>(D) $\text{H}_2\text{S}$</div>
+        <div>(E) $\text{Na}_2\text{SO}_3$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：作為「還原劑」代表自身要發生氧化（<strong class="alert-text">氧化數上升</strong>），因此硫原子（6A 族，範圍 $-2 \sim +6$）的氧化數<strong class="alert-text">不可為最高價 $+6$</strong>！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 含硫化合物氧化數與氧化還原能力表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>化合物</th><th>$\text{S}$ 之氧化數</th><th>價態位置（$-2 \sim +6$）</th><th>可否作還原劑</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td class="center">$\text{H}_2\text{SO}_4$</td><td class="center">$+6$</td><td class="center">最高價（僅可作氧化劑）</td><td class="center"><span class="badge-no">否</span></td></tr>
+            <tr><td class="center">(B)</td><td class="center">$\text{SO}_3$</td><td class="center">$+6$</td><td class="center">最高價（僅可作氧化劑）</td><td class="center"><span class="badge-no">否</span></td></tr>
+            <tr><td class="center">(C)</td><td class="center">$\text{SO}_2$</td><td class="center">$+4$</td><td class="center">中間價（可升至 $+6$）</td><td class="center"><span class="badge-ok">可</span></td></tr>
+            <tr><td class="center">(D)</td><td class="center">$\text{H}_2\text{S}$</td><td class="center">$-2$</td><td class="center">最低價（極易上升，強還原劑）</td><td class="center"><span class="badge-ok">可</span></td></tr>
+            <tr><td class="center">(E)</td><td class="center">$\text{Na}_2\text{SO}_3$</td><td class="center">$+4$</td><td class="center">中間價（可升至 $+6$）</td><td class="center"><span class="badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>價態法則口訣</strong>：「<strong class="alert-text">最高價只作氧化劑、最低價只作還原劑、中間價兩者皆可</strong>」。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：把 S 是 $+6$ 價的硫酸族（$\text{H}_2\text{SO}_4, \text{SO}_3$）刪掉，剩下的 (C)(D)(E) 全選！</div>
+    <div class="ans-box">✅ 正確答案：(C)(D)(E)</div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card" id="q24">
+    <div class="q-stem">
+      <span class="q-num">第 24 題</span>有關氮（N）的反應中，各物質的變化狀況如下。下列各反應中，哪些需要加入「氧化劑」才能完成反應？<br>
+      $$\text{N}_2 \overset{(A)}{\longrightarrow} \text{NO} \overset{(B)}{\longrightarrow} \text{N}_2\text{O} \overset{(C)}{\longrightarrow} \text{NH}_2\text{OH} \overset{(D)}{\longrightarrow} \text{NH}_3 \overset{(E)}{\longrightarrow} \text{N}_2$$
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：需要加入「氧化劑」$\iff$ 含氮物質本身被氧化 $\iff$ <strong class="alert-text">氮原子的氧化數必須「上升」</strong>！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 氮的氧化數階梯圖</div>
+      <div class="svg-wrap">
+        <svg width="500" height="182" viewBox="0 0 500 182">
+          <!-- Y grid: +2 (y=30), +1 (y=55), 0 (y=80), -1 (y=105), -2 (y=130), -3 (y=155) -->
+          <g stroke="var(--svg-grid)" stroke-width="1" stroke-dasharray="3,3">
+            <line x1="45" y1="30" x2="480" y2="30"/><line x1="45" y1="55" x2="480" y2="55"/>
+            <line x1="45" y1="80" x2="480" y2="80"/><line x1="45" y1="105" x2="480" y2="105"/>
+            <line x1="45" y1="155" x2="480" y2="155"/>
+          </g>
+          <text x="38" y="34" text-anchor="end" class="svg-label">+2</text>
+          <text x="38" y="59" text-anchor="end" class="svg-label">+1</text>
+          <text x="38" y="84" text-anchor="end" class="svg-label">0</text>
+          <text x="38" y="109" text-anchor="end" class="svg-label">-1</text>
+          <text x="38" y="159" text-anchor="end" class="svg-label">-3</text>
+
+          <!-- Arrows -->
+          <!-- (A) N2(0) -> NO(+2): UP RED -->
+          <line x1="70" y1="80" x2="145" y2="33" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="98" y="48" class="svg-label-red">(A) 升↑ 需氧化劑</text>
+          <!-- (B) NO(+2) -> N2O(+1): DOWN BLUE -->
+          <line x1="150" y1="30" x2="225" y2="53" stroke="#2563eb" stroke-width="2"/>
+          <text x="195" y="34" class="svg-label" style="fill:#2563eb;">(B) 降↓</text>
+          <!-- (C) N2O(+1) -> NH2OH(-1): DOWN BLUE -->
+          <line x1="230" y1="55" x2="305" y2="102" stroke="#2563eb" stroke-width="2"/>
+          <text x="278" y="75" class="svg-label" style="fill:#2563eb;">(C) 降↓</text>
+          <!-- (D) NH2OH(-1) -> NH3(-3): DOWN BLUE -->
+          <line x1="310" y1="105" x2="385" y2="152" stroke="#2563eb" stroke-width="2"/>
+          <text x="358" y="125" class="svg-label" style="fill:#2563eb;">(D) 降↓</text>
+          <!-- (E) NH3(-3) -> N2(0): UP RED -->
+          <line x1="390" y1="155" x2="462" y2="84" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="435" y="135" text-anchor="middle" class="svg-label-red">(E) 升↑ 需氧化劑</text>
+
+          <!-- Nodes -->
+          <circle cx="70" cy="80" r="5" fill="var(--svg-stroke)"/><text x="70" y="98" text-anchor="middle" class="svg-label">N₂ (0)</text>
+          <circle cx="150" cy="30" r="5" fill="#dc2626"/><text x="150" y="18" text-anchor="middle" class="svg-label">NO (+2)</text>
+          <circle cx="230" cy="55" r="5" fill="#2563eb"/><text x="230" y="73" text-anchor="middle" class="svg-label">N₂O (+1)</text>
+          <circle cx="310" cy="105" r="5" fill="#2563eb"/><text x="310" y="123" text-anchor="middle" class="svg-label">NH₂OH (-1)</text>
+          <circle cx="390" cy="155" r="5" fill="#2563eb"/><text x="390" y="168" text-anchor="middle" class="svg-label">NH₃ (-3)</text>
+          <circle cx="465" cy="80" r="5" fill="#dc2626"/><text x="465" y="68" text-anchor="middle" class="svg-label">N₂ (0)</text>
+        </svg>
+      </div>
+      由圖一目了然，氮氧化數上升的步驟為 <strong>(A)</strong>（$0 \rightarrow +2$）與 <strong>(E)</strong>（$-3 \rightarrow 0$）。
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>羥胺 $\text{NH}_2\text{OH}$ 氧化數</strong>：$x + 3(+1) + (-2) = 0 \implies x = -1$，千萬別算錯成 $+1$！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：直接看「加氧或去氫 = 氧化」：(A) $\text{N}_2 \to \text{NO}$（加氧）、(E) $\text{NH}_3 \to \text{N}_2$（去氫），不用算氧化數也能 3 秒選 (A)(E)！</div>
+    <div class="ans-box">✅ 正確答案：(A)(E)</div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-card" id="q25">
+    <div class="q-stem">
+      <span class="q-num">第 25 題</span>下列反應中，哪些可藉由降低 $\text{pH}$ 值，使反應有利於向右進行？
+      <div class="q-options">
+        <div>(A) $\text{H}^+ \rightarrow \text{H}_2$</div>
+        <div>(B) $\text{Fe}^{3+} \rightarrow \text{Fe}^{2+}$</div>
+        <div>(C) $\text{CrO}_4^{2-} \rightarrow \text{Cr}_2\text{O}_7^{2-}$</div>
+        <div>(D) $\text{SO}_2 \rightarrow \text{SO}_4^{2-}$</div>
+        <div>(E) $\text{ClO}^- \rightarrow \text{Cl}^-$</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：降低 $\text{pH}$ 值 $=$ <strong class="alert-text">增加 $[\text{H}^+]$</strong>。依勒沙特列原理，寫出平衡半反應／反應式後，<strong class="alert-text">$\text{H}^+$ 位於左側（反應物）</strong>者即有利向右！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 各反應式 $\text{H}^+$ 位置判定表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>平衡（半）反應式</th><th>$\text{H}^+$ 位置</th><th>降 $\text{pH}$ 是否有利向右</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td>$\mathbf{2\text{H}^+} + 2\text{e}^- \rightarrow \text{H}_2$</td><td class="center">左側（反應物）</td><td class="center"><span class="badge-ok">是</span></td></tr>
+            <tr><td class="center">(B)</td><td>$\text{Fe}^{3+} + \text{e}^- \rightarrow \text{Fe}^{2+}$</td><td class="center">無 $\text{H}^+$ 參與</td><td class="center"><span class="badge-no">否</span>（無影響）</td></tr>
+            <tr><td class="center">(C)</td><td>$2\text{CrO}_4^{2-} + \mathbf{2\text{H}^+} \rightleftharpoons \text{Cr}_2\text{O}_7^{2-} + \text{H}_2\text{O}$</td><td class="center">左側（反應物）</td><td class="center"><span class="badge-ok">是</span>（越酸越橘）</td></tr>
+            <tr><td class="center">(D)</td><td>$\text{SO}_2 + 2\text{H}_2\text{O} \rightarrow \text{SO}_4^{2-} + \mathbf{4\text{H}^+} + 2\text{e}^-$</td><td class="center"><strong class="alert-text">右側（生成物）</strong></td><td class="center"><span class="badge-no">否</span>（不利向右）</td></tr>
+            <tr><td class="center">(E)</td><td>$\text{ClO}^- + \mathbf{2\text{H}^+} + 2\text{e}^- \rightarrow \text{Cl}^- + \text{H}_2\text{O}$</td><td class="center">左側（反應物）</td><td class="center"><span class="badge-ok">是</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>去氧需酸法則</strong>：凡含氧陰離子「<strong class="alert-text">失去氧原子</strong>」（如 $\text{ClO}^- \to \text{Cl}^-$、$\text{MnO}_4^- \to \text{Mn}^{2+}$、$2\text{CrO}_4^{2-} \to \text{Cr}_2\text{O}_7^{2-}$），多出來的氧必須靠左邊的 $\text{H}^+$ 結合變成 $\text{H}_2\text{O}$ 帶走，故必消耗 $\text{H}^+$！反之，獲得氧（如 $\text{SO}_2 \to \text{SO}_4^{2-}$）必在右邊產生 $\text{H}^+$。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：直接看「左邊有沒有 $\text{H}^+$ 或需不需要去氧」：(A) 直接是 $\text{H}^+$、(C) $8\text{O} \to 7\text{O}$、(E) $1\text{O} \to 0\text{O}$，秒選 (A)(C)(E)！</div>
+    <div class="ans-box">✅ 正確答案：(A)(C)(E)</div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="q-card" id="q26">
+    <div class="q-stem">
+      <span class="q-num">第 26 題</span>下列關於各氧化劑或還原劑在反應後的產物，哪些正確？
+      <div class="q-options vertical">
+        <div>(A) $\text{H}_2\text{O}_2$ 作還原劑，反應生成 $\text{H}_2\text{O}$</div>
+        <div>(B) $\text{S}_2\text{O}_3^{2-}$ 作還原劑與 $\text{I}_2$ 反應，生成 $\text{S}_4\text{O}_6^{2-}$</div>
+        <div>(C) $\text{MnO}_4^-$ 作氧化劑，在酸性條件下，反應生成 $\text{MnO}_2$</div>
+        <div>(D) 濃 $\text{HNO}_3$ 作氧化劑，反應生成 $\text{NO}_2$</div>
+        <div>(E) $\text{O}_3$ 作氧化劑，反應僅生成 $\text{O}_2$。</div>
+      </div>
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：用「氧化數升降方向」瞬間抓出錯誤產物，完全不怕死背錯！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 常見氧化劑／還原劑產物檢核表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>選項</th><th>角色與反應物</th><th>題目寫法 vs. 正確產物</th><th>正誤</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(A)</td><td>$\text{H}_2\text{O}_2$ 作還原劑（須升）</td><td>$-1 \rightarrow -2$ 是下降！作還原劑應升至 $0$ 生成 <strong class="alert-text">$\text{O}_2$</strong>。</td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+            <tr><td class="center">(B)</td><td>$\text{S}_2\text{O}_3^{2-}$ 作還原劑（與 $\text{I}_2$）</td><td>$2\text{S}_2\text{O}_3^{2-} + \text{I}_2 \rightarrow \text{S}_4\text{O}_6^{2-} + 2\text{I}^-$（$\text{S}: +2 \rightarrow +2.5$）。</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(C)</td><td>$\text{MnO}_4^-$（酸性條件）</td><td>酸性中應還原生成 <strong class="alert-text">$\text{Mn}^{2+}$</strong>（中性／微鹼性才生成 $\text{MnO}_2$）。</td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+            <tr><td class="center">(D)</td><td>濃 $\text{HNO}_3$ 作氧化劑</td><td>濃硝酸生成紅棕色 $\text{NO}_2$（稀硝酸生成 $\text{NO}$）。</td><td class="center"><span class="badge-ok">正確</span></td></tr>
+            <tr><td class="center">(E)</td><td>$\text{O}_3$ 作氧化劑（須降）</td><td>若「僅生成 $\text{O}_2$」，則 $\text{O}$ 由 $0 \rightarrow 0$ 根本沒得電子！正確半反應為 $\text{O}_3 + 2\text{H}^+ + 2\text{e}^- \rightarrow \text{O}_2 + \mathbf{\text{H}_2\text{O}}$（或鹼性生成 $\text{OH}^-$）。</td><td class="center"><span class="badge-no">錯誤</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>臭氧地雷 (E)</strong>：許多同學記得「臭氧反應會放出 $\text{O}_2$」就誤選 (E)，但只要檢查氧化數就會發現：$\text{O}_3(0) \rightarrow \text{O}_2(0)$ 沒有任何原子氧化數下降，必然還有另一個含 $-2$ 價氧的產物（$\text{H}_2\text{O}$ 或 $\text{OH}^-$）！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：氧化數驗身——(A) 還原劑卻降價、(E) 氧化劑卻沒降價，直接淘汰；(C) 酸性記 $\text{Mn}^{2+}$，穩拿 (B)(D)！</div>
+    <div class="ans-box">✅ 正確答案：(B)(D)</div>
+  </div>
+
+  <!-- ================= 三、非選題 ================= -->
+  <div class="section-banner" id="sec3">三、非選題（共 30 分）</div>
+
+  <!-- Q27 -->
+  <div class="q-card" id="q27">
+    <div class="q-stem">
+      <span class="q-num">第 27 題</span>寫出下列物質的中文名稱。（每小題 1 分，共 5 分）<br>
+      (1) $\text{Fe(OH)}_3$　　(2) $\text{HCN}(\text{aq})$　　(3) $\text{NaH}_2\text{PO}_3$　　(4) $\text{Ca(OH)Cl}$　　(5) $\text{KAl(SO}_4)_2$
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：精準區分過渡金屬價數、水溶液酸命名、含氧酸鹽（亞磷酸）、鹼式鹽與複鹽命名規則。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 無機化合物中文命名總表</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>題號</th><th>化學式</th><th>類別</th><th>標準中文名稱</th><th>命名關鍵說明</th></tr></thead>
+          <tbody>
+            <tr><td class="center">(1)</td><td class="center">$\text{Fe(OH)}_3$</td><td class="center">氫氧化物</td><td class="center"><strong>氫氧化鐵(III)</strong> 或 <strong>氫氧化鐵</strong></td><td>$\text{Fe}^{3+}$ 為鐵（$\text{Fe}^{2+}$ 為亞鐵）</td></tr>
+            <tr><td class="center">(2)</td><td class="center">$\text{HCN}(\text{aq})$</td><td class="center">無氧酸</td><td class="center"><strong>氫氰酸</strong></td><td>有 $(\text{aq})$ 必須稱「氫某酸」，不可寫氰化氫</td></tr>
+            <tr><td class="center">(3)</td><td class="center">$\text{NaH}_2\text{PO}_3$</td><td class="center">酸式鹽</td><td class="center"><strong>亞磷酸二氫鈉</strong></td><td>來自亞磷酸 $\text{H}_3\text{PO}_3$，含兩個 $\text{H}$</td></tr>
+            <tr><td class="center">(4)</td><td class="center">$\text{Ca(OH)Cl}$</td><td class="center">鹼式鹽</td><td class="center"><strong>鹼式氯化鈣</strong>（或 氫氧化氯化鈣）</td><td>含 $\text{OH}^-$ 之鹼式鹽</td></tr>
+            <tr><td class="center">(5)</td><td class="center">$\text{KAl(SO}_4)_2$</td><td class="center">複鹽</td><td class="center"><strong>硫酸鋁鉀</strong></td><td>複鹽由後往前唸（或依金屬序：硫酸鋁鉀）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>兩大扣分地雷</strong>：(2) 看到 $(\text{aq})$ 沒寫「酸」字（誤寫氰化氫）；(3) 看到 $\text{PO}_3$ 沒寫「<strong class="alert-text">亞</strong>」字（誤寫磷酸二氫鈉）。</li>
+      </ul>
+    </div>
+    <div class="ans-box">✅ 正確答案：(1) 氫氧化鐵(III)（或 氫氧化鐵）　(2) 氫氰酸　(3) 亞磷酸二氫鈉　(4) 鹼式氯化鈣（或 氫氧化氯化鈣）　(5) 硫酸鋁鉀</div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="q-card" id="q28">
+    <div class="q-stem">
+      <span class="q-num">第 28 題</span>$25^\circ\text{C}$ 下，將 $0.1\text{ M }\text{CH}_3\text{COOH}(\text{aq})$ 溶液 $50$ 毫升與 $0.1\text{ M }\text{NaOH}(\text{aq})$ 溶液 $30$ 毫升混合，回答下列問題：（$\text{CH}_3\text{COOH}$ 的 $K_a = 2.0 \times 10^{-5}$、$\log 2 = 0.3$、$\log 3 = 0.48$）<br>
+      (1) 混合後的溶液是否具有緩衝能力？試說明原因。（3 分）<br>
+      (2) 若在混合溶液中加入 $0.5$ 毫莫耳的 $\text{HCl}(\text{g})$，則溶液的 $\text{pH}$ 值為何？（3 分）
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：先算弱酸與強鹼中和後的「莫耳數」建立緩衝系統，再處理外加強酸 $\text{H}^+$（強酸消耗共軛鹼、生成弱酸），最後代入緩衝公式！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 兩階段反應三段式（單位：$\text{mmol}$）</div>
+      <strong>(1) 混合中和反應</strong>：$\text{CH}_3\text{COOH} = 0.1 \times 50 = 5\text{ mmol}$；$\text{NaOH} = 0.1 \times 30 = 3\text{ mmol}$。
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>階段 ($\text{mmol}$)</th><th>$\text{CH}_3\text{COOH}$</th><th>$+$</th><th>$\text{OH}^-$</th><th>$\rightarrow$</th><th>$\text{CH}_3\text{COO}^-$</th><th>$+$</th><th>$\text{H}_2\text{O}$</th></tr></thead>
+          <tbody>
+            <tr><td class="center">初</td><td class="center">$5.0$</td><td class="center"></td><td class="center">$3.0$</td><td class="center"></td><td class="center">$0$</td><td class="center"></td><td class="center">—</td></tr>
+            <tr><td class="center">變</td><td class="center">$-3.0$</td><td class="center"></td><td class="center">$-3.0$</td><td class="center"></td><td class="center">$+3.0$</td><td class="center"></td><td class="center">—</td></tr>
+            <tr><td class="center">後</td><td class="center">$\mathbf{2.0}$</td><td class="center"></td><td class="center">$0$</td><td class="center"></td><td class="center">$\mathbf{3.0}$</td><td class="center"></td><td class="center">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>答 (1)</strong>：<strong>是，具有緩衝能力</strong>。因為反應後溶液中同時存在相當量（濃度相近）的弱酸（$\text{CH}_3\text{COOH}$，$2.0\text{ mmol}$）及其共軛鹼（$\text{CH}_3\text{COO}^-$，$3.0\text{ mmol}$），能中和少量外加的強酸或強鹼，維持 $\text{pH}$ 值穩定。</li>
+      </ul>
+      <strong>(2) 加入 $0.5\text{ mmol }\text{HCl}(\text{g})$ 後</strong>（強酸與共軛鹼反應）：
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>階段 ($\text{mmol}$)</th><th>$\text{CH}_3\text{COO}^-$</th><th>$+$</th><th>$\text{H}^+$</th><th>$\rightarrow$</th><th>$\text{CH}_3\text{COOH}$</th></tr></thead>
+          <tbody>
+            <tr><td class="center">初</td><td class="center">$3.0$</td><td class="center"></td><td class="center">$0.5$</td><td class="center"></td><td class="center">$2.0$</td></tr>
+            <tr><td class="center">變</td><td class="center">$-0.5$</td><td class="center"></td><td class="center">$-0.5$</td><td class="center"></td><td class="center">$+0.5$</td></tr>
+            <tr><td class="center">後</td><td class="center">$\mathbf{2.5}$</td><td class="center"></td><td class="center">$0$</td><td class="center"></td><td class="center">$\mathbf{2.5}$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      因兩者在同溶液體積中，濃度比等於莫耳數比：
+      $$\d [\text{H}^+] = K_a \times \frac{n(\text{CH}_3\text{COOH})}{n(\text{CH}_3\text{COO}^-)} = 2.0 \times 10^{-5} \times \frac{2.5}{2.5} = 2.0 \times 10^{-5}\text{ M}$$
+      $$\d \text{pH} = -\log(2.0 \times 10^{-5}) = 5 - \log 2 = 5 - 0.3 = \mathbf{4.7}$$
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>常見計算錯法</strong>：絕對不可直接把 $0.5\text{ mmol}$ 的 $\text{HCl}$ 加到「原本的 $5\text{ mmol}$ 醋酸」裡而不扣除中和掉的量！一定要先完成酸鹼中和（得 $2.0$ 與 $3.0$），再進行外加 $\text{H}^+$ 的反應（得 $2.5$ 與 $2.5$）。</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺</strong>：外加 $0.5\text{ mmol}$ 酸後，酸變 $2.5$、鹼變 $2.5$，剛好 $1:1 \implies \text{pH} = \text{p}K_a = 5 - 0.3 = 4.7$，命題老師設計超漂亮！</div>
+    <div class="ans-box">✅ 正確答案：(1) 是，反應後溶液同時含有相當量的弱酸 ($\text{CH}_3\text{COOH}$) 及其共軛鹼 ($\text{CH}_3\text{COO}^-$)　(2) $\text{pH} = 4.7$</div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="q-card" id="q29">
+    <div class="q-stem">
+      <span class="q-num">第 29 題</span>以 $0.1\text{ M }\text{NaOH}(\text{aq})$ 溶液滴定 $20$ 毫升、未知濃度的單質子弱酸 $\text{HA}(\text{aq})$ 溶液，滴定曲線如右圖所示，試回答下列問題：<br>
+      (1) 在滴定前，$\text{HA}(\text{aq})$ 的濃度為多少 $\text{M}$？（2 分）<br>
+      (2) 在同溫度時，$\text{HA}(\text{aq})$ 的 $K_a$ 為何？（2 分）
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：由「當量點體積 $20\text{ mL}$」反推弱酸初濃度 $C_a$，再由「起始點 $\text{pH} = 3$」代入 $K_a \approx \d\frac{[\text{H}^+]^2}{C_a}$ 求解！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 滴定曲線精準還原與解題步驟</div>
+      <div class="svg-wrap">
+        <svg width="340" height="210" viewBox="0 0 340 210">
+          <!-- Axes: X: 0..30 mL -> x=55..295 (8px per mL); Y: pH 1..13 -> y=175..25 -->
+          <line x1="55" y1="175" x2="310" y2="175" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="55" y1="175" x2="55" y2="20" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="310,175 302,171 302,179" fill="var(--svg-stroke)"/>
+          <polygon points="55,20 51,28 59,28" fill="var(--svg-stroke)"/>
+          <text x="55" y="13" text-anchor="middle" class="svg-label">pH</text>
+          <text x="235" y="203" text-anchor="middle" class="svg-label">NaOH 體積 (mL)</text>
+
+          <!-- Guides: Y=10 mL (x=135), X=pH 5 (y=125); Eq=20 mL (x=215), pH=8.8 (y=77) -->
+          <line x1="135" y1="175" x2="135" y2="125" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="55" y1="125" x2="135" y2="125" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="215" y1="175" x2="215" y2="48" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+          <!-- Curve -->
+          <path d="M 55 150 C 70 132, 95 129, 135 125 C 180 120, 205 115, 212 100 L 215 77 C 218 55, 235 45, 295 40" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+          <!-- Labels -->
+          <circle cx="55" cy="150" r="4" fill="#d97706"/>
+          <text x="45" y="154" text-anchor="end" class="svg-label" style="fill:#d97706;">3</text>
+          <text x="45" y="129" text-anchor="end" class="svg-label-red">X</text>
+          <text x="135" y="190" text-anchor="middle" class="svg-label-red">Y (=10)</text>
+          <text x="215" y="190" text-anchor="middle" class="svg-label-green">20</text>
+          <circle cx="135" cy="125" r="4" fill="#dc2626"/>
+          <circle cx="215" cy="77" r="4" fill="#16a34a"/>
+          <text x="225" y="81" class="svg-label-green">當量點 (20 mL)</text>
+        </svg>
+      </div>
+      <ol>
+        <li><strong>求滴定前 $\text{HA}$ 濃度</strong>：由圖知達當量點時用去 $20\text{ mL}$ 之 $0.1\text{ M }\text{NaOH}$。單質子酸鹼中和 $n_{\text{H}^+} = n_{\text{OH}^-}$：
+          $$\d M_{\text{HA}} \times 20\text{ mL} \times 1 = 0.1\text{ M} \times 20\text{ mL} \times 1 \implies M_{\text{HA}} = \mathbf{0.1\text{ M}}$$
+        </li>
+        <li><strong>求弱酸解離常數 $K_a$</strong>：滴定前（$0\text{ mL}$）溶液 $\text{pH} = 3 \implies [\text{H}^+] = [\text{A}^-] = 10^{-3}\text{ M}$。
+          $$\d K_a = \frac{[\text{H}^+][\text{A}^-]}{[\text{HA}]} = \frac{(10^{-3})^2}{0.1 - 10^{-3}} \approx \frac{10^{-6}}{0.1} = \mathbf{1.0 \times 10^{-5}}$$
+          （註：圖中半當量點 $Y = 10\text{ mL}$，對應之 $X = \text{p}K_a = 5$。）
+        </li>
+      </ol>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>近似條件檢驗</strong>：此題 $\alpha = \d\frac{10^{-3}}{0.1} = 1\% < 5\%$，完全符合弱酸近似法條件，分母 $0.1 - 0.001 \approx 0.1$ 即可得出標準答案 $1.0 \times 10^{-5}$。</li>
+      </ul>
+    </div>
+    <div class="ans-box">✅ 正確答案：(1) $0.1\text{ M}$　(2) $1.0 \times 10^{-5}$</div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="q-card" id="q30">
+    <div class="q-stem">
+      <span class="q-num">第 30 題</span>寫出 $\text{ClO}^-$ 與 $\text{I}^-$ 在酸性水溶液中，反應生成 $\text{Cl}^-$ 與 $\text{I}_2$ 的氧化半反應式與還原半反應式。[反應式不需寫狀態，但係數需為最簡整數比]<br>
+      (1) 氧化半反應（$\text{I}^- \rightarrow \text{I}_2$）：（3 分）<br>
+      (2) 還原半反應（$\text{ClO}^- \rightarrow \text{Cl}^-$）：（3 分）
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：酸性條件半反應平衡四步驟——「<strong class="alert-text">先配主要原子 $\rightarrow$ 缺氧補 $\text{H}_2\text{O}$ $\rightarrow$ 缺氫補 $\text{H}^+$ $\rightarrow$ 補 $\text{e}^-$ 配電荷</strong>」。</div>
+    <div class="sol-box">
+      <div class="box-title">📊 半反應式逐步平衡</div>
+      <ol>
+        <li><strong>氧化半反應（$\text{I}^- \rightarrow \text{I}_2$，失電子）</strong>：
+          <ul>
+            <li>平衡碘原子：$2\text{I}^- \rightarrow \text{I}_2$</li>
+            <li>平衡電荷（左 $-2$、右 $0$，右側補 $2\text{e}^-$）：$\mathbf{2\text{I}^- \rightarrow \text{I}_2 + 2\text{e}^-}$</li>
+          </ul>
+        </li>
+        <li><strong>還原半反應（$\text{ClO}^- \rightarrow \text{Cl}^-$，得電子）</strong>：
+          <ul>
+            <li>平衡氯原子：$\text{ClO}^- \rightarrow \text{Cl}^-$</li>
+            <li>平衡氧原子（右側補 $1\text{H}_2\text{O}$）：$\text{ClO}^- \rightarrow \text{Cl}^- + \text{H}_2\text{O}$</li>
+            <li>平衡氫原子（左側補 $2\text{H}^+$）：$\text{ClO}^- + 2\text{H}^+ \rightarrow \text{Cl}^- + \text{H}_2\text{O}$</li>
+            <li>平衡電荷（左 $+1$、右 $-1$，左側補 $2\text{e}^-$）：$\mathbf{\text{ClO}^- + 2\text{H}^+ + 2\text{e}^- \rightarrow \text{Cl}^- + \text{H}_2\text{O}}$</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <ul>
+        <li><strong>非選題扣分點</strong>：務必確認(1) 電子位置寫對（氧化在右、還原在左）；(2) 電荷兩邊完全相等；(3) 題目要求「最簡整數比」，不可多乘倍數。</li>
+      </ul>
+    </div>
+    <div class="ans-box">✅ 正確答案：(1) $2\text{I}^- \rightarrow \text{I}_2 + 2\text{e}^-$　(2) $\text{ClO}^- + 2\text{H}^+ + 2\text{e}^- \rightarrow \text{Cl}^- + \text{H}_2\text{O}$</div>
+  </div>
+
+  <!-- Q31 -->
+  <div class="q-card" id="q31">
+    <div class="q-stem">
+      <span class="q-num">第 31 題</span>氧化還原滴定實驗中，將 $0.134$ 克 $\text{Na}_2\text{C}_2\text{O}_4(\text{s})$（式量 $= 134$）溶於適量水中，溶液酸化後隔水加熱至 $70^\circ\text{C}$，趁熱以 $\text{KMnO}_4(\text{aq})$ 進行滴定，以標定未知濃度的 $\text{KMnO}_4(\text{aq})$ 溶液，接著再利用此 $\text{KMnO}_4(\text{aq})$ 來測定未知樣品中 $\text{Fe}^{2+}(\text{aq})$ 的含量。試回答下列問題：<br>
+      (1) 上述標定中，達滴定終點時共用去 $\text{KMnO}_4(\text{aq})$ $25$ 毫升，則 $\text{KMnO}_4(\text{aq})$ 的體積莫耳濃度為多少 $\text{M}$？（3 分）<br>
+      (2) 寫出在氧化還原反應中，最常用來提供酸性條件的酸。[寫出化學式]（1 分）<br>
+      (3) 本實驗是否需要另外添加指示劑來判斷滴定終點？（2 分）<br>
+      　　① 若答案為是，寫出本實驗中適用的指示劑。<br>
+      　　② 若答案為否，試說明原因。<br>
+      (4) 某生在重複操作實驗時，誤把酸化後的 $\text{Na}_2\text{C}_2\text{O}_4(\text{aq})$ 溶液加熱至 $90^\circ\text{C}$ 後，以 $\text{KMnO}_4(\text{aq})$ 溶液進行滴定。此失誤與正常操作（把酸化後的 $\text{Na}_2\text{C}_2\text{O}_4(\text{aq})$ 溶液加熱至 $70^\circ\text{C}$）相比，所算出的 $\text{KMnO}_4(\text{aq})$ 溶液濃度會偏高或偏低？試說明原因。[注意：說明錯誤者無法得分]（3 分）
+    </div>
+    <div class="key-box">🎯 <strong>破題關鍵</strong>：高中必考「過錳酸鉀標定實驗」全套考點——計量公式、酸化選酸、自身指示劑、以及<strong class="alert-text">溫度過高導致草酸分解的誤差方向分析</strong>！</div>
+    <div class="sol-box">
+      <div class="box-title">📊 各小題詳解</div>
+      <ol>
+        <li><strong>(1) 計算 $\text{KMnO}_4$ 濃度</strong>：<br>
+          反應式：$2\text{MnO}_4^- + 5\text{C}_2\text{O}_4^{2-} + 16\text{H}^+ \rightarrow 2\text{Mn}^{2+} + 10\text{CO}_2 + 8\text{H}_2\text{O}$<br>
+          $n(\text{Na}_2\text{C}_2\text{O}_4) = \d\frac{0.134\text{ g}}{134\text{ g/mol}} = 1.0 \times 10^{-3}\text{ mol} = 1.0\text{ mmol}$。<br>
+          由電子得失相等（$\text{MnO}_4^-$ 得 $5\text{e}^-$、$\text{C}_2\text{O}_4^{2-}$ 失 $2\text{e}^-$）：
+          $$\d M \times 25\text{ mL} \times 5 = 1.0\text{ mmol} \times 2 \implies 125M = 2 \implies M = \frac{2}{125} = \mathbf{0.016\text{ M}}\text{（或 }1.6 \times 10^{-2}\text{ M）}$$
+        </li>
+        <li><strong>(2) 提供酸性條件之酸</strong>：$\mathbf{\text{H}_2\text{SO}_4}$（稀硫酸不具還原性也不具強氧化性，不干擾反應）。</li>
+        <li><strong>(3) 是否需添加指示劑</strong>：<strong>否</strong>。因為 $\text{KMnO}_4$ 本身即可作為「自身指示劑」：反應中紫紅色的 $\text{MnO}_4^-$ 會被還原為幾乎無色的 $\text{Mn}^{2+}$；當達滴定終點時，只要多滴入一滴過量的 $\text{KMnO}_4$，就會使溶液呈現持久（約 30 秒不褪色）的淡粉紅色，即可明確判斷終點。</li>
+        <li><strong>(4) 加熱至 $90^\circ\text{C}$ 之誤差分析</strong>：<strong>偏高</strong>。<br>
+          <strong>原因</strong>：溫度過高（超過 $85^\circ\text{C}$ 達 $90^\circ\text{C}$）會使酸化後的草酸發生熱分解（$\text{H}_2\text{C}_2\text{O}_4 \overset{\Delta}{\rightarrow} \text{H}_2\text{O} + \text{CO} + \text{CO}_2$），導致溶液中實際參與滴定的 $\text{C}_2\text{O}_4^{2-}$ 莫耳數減少，使滴定時消耗的 $\text{KMnO}_4(\text{aq})$ 體積 $V$ <strong class="alert-text">偏小</strong>。由計算式 $M = \d\frac{2 \times n_{\text{原稱重}}}{5 \times V}$，因分子仍代入原稱重莫耳數而分母 $V$ 偏小，故計算出的 $\text{KMnO}_4(\text{aq})$ 濃度會<strong class="alert-text">偏高</strong>。
+        </li>
+      </ol>
+    </div>
+    <div class="alert-box">
+      <div class="box-title">⚠️ 易錯盲點與觀念辨析</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>常見酸化用酸比較</th><th>能否用於 $\text{KMnO}_4$ 滴定</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td class="center">稀 $\text{H}_2\text{SO}_4$</td><td class="center"><span class="badge-ok">可以（首選）</span></td><td>$\text{SO}_4^{2-}$ 穩定，不參與氧化還原反應。</td></tr>
+            <tr><td class="center">$\text{HCl}$</td><td class="center"><span class="badge-no">不可</span></td><td>$\text{Cl}^-$ 會被 $\text{MnO}_4^-$ 氧化成 $\text{Cl}_2$，多消耗 $\text{KMnO}_4$。</td></tr>
+            <tr><td class="center">$\text{HNO}_3$</td><td class="center"><span class="badge-no">不可</span></td><td>$\text{NO}_3^-$ 具強氧化性，會搶先氧化還原劑。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>控溫黃金區間</strong>：本實驗維持 $60 \sim 80^\circ\text{C}$（約 $70^\circ\text{C}$）的原因——溫度太低則起始反應速率過慢；溫度超過 $85^\circ\text{C}$ 則草酸熱分解造成標定濃度<strong class="alert-text">偏高</strong>！</li>
+      </ul>
+    </div>
+    <div class="fast-box">⚡ <strong>學霸秒殺誤差法</strong>：寫出目標公式 $M = \d\frac{\text{常數}}{V}$，只要實驗失誤造成消耗體積 $V \downarrow$（草酸分解變少），分母變小 $\implies$ 結果 $M \uparrow$（偏高），邏輯 100% 不會轉暈！</div>
+    <div class="ans-box">✅ 正確答案：(1) $0.016\text{ M}$（或 $1.6 \times 10^{-2}\text{ M}$）　(2) $\text{H}_2\text{SO}_4$　(3) 否，$\text{KMnO}_4$ 為自身指示劑，達終點時過量一滴即可使溶液呈淡粉紅色　(4) 偏高；溫度過高使草酸熱分解，消耗 $\text{KMnO}_4$ 體積偏小，導致算出的濃度偏高</div>
+  </div>
+
+</div>
+
+<script>
+function setTheme(mode) {
+  const body = document.body;
+  const btnLight = document.getElementById('btnLight');
+  const btnDark = document.getElementById('btnDark');
+  if (mode === 'dark') {
+    body.classList.add('dark-mode');
+    btnDark.classList.add('active');
+    btnLight.classList.remove('active');
+  } else {
+    body.classList.remove('dark-mode');
+    btnLight.classList.add('active');
+    btnDark.classList.remove('active');
+  }
+}
+
+function printPage() {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().then(() => {
+      window.print();
+    });
+  } else {
+    window.print();
+  }
+}
+</script>
+</body>
+</html>
