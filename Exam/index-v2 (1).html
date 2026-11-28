@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中化學講義與段考詳解系統</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .header-section {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .header-section h1 {
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .header-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* 精選講義與段考詳解專區 */
+        .featured-section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border-top: 4px solid #3b82f6;
+        }
+        .featured-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e293b;
+            margin: 0 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .resource-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            text-decoration: none;
+            color: #1e293b;
+            transition: all 0.2s ease;
+        }
+        .resource-card:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+        }
+        .resource-badge-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .res-badge {
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .res-badge-lecture { background: #fef3c7; color: #b45309; }
+        .res-badge-exam { background: #dbeafe; color: #1d4ed8; }
+        .res-badge-tag { background: #e2e8f0; color: #475569; }
+        .resource-name {
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .resource-desc {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        .resource-action {
+            font-size: 13px;
+            font-weight: bold;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-section">
+        <h1>🧪 高中化學講義與段考詳解</h1>
+        <p class="header-subtitle">108 課綱高中化學・專題講座與段考視覺化詳解</p>
+    </div>
+
+    <div class="featured-section">
+        <div class="featured-title">📚 化學講義與段考詳解（目前已收錄 2 份）</div>
+        <div class="resource-grid">
+            <!-- 1. 化學科解題技巧講座 -->
+            <a class="resource-card" href="化學科解題技巧講座.html" target="_blank">
+                <div>
+                    <div class="resource-badge-row">
+                        <span class="res-badge res-badge-lecture">🎓 專題講座</span>
+                        <span class="res-badge res-badge-tag">解題技巧</span>
+                    </div>
+                    <div class="resource-name">化學科解題技巧講座</div>
+                    <div class="resource-desc">高中化學核心觀念統整、圖表判讀與考場快速破題策略。</div>
+                </div>
+                <div class="resource-action">開啟講義 ➜</div>
+            </a>
+
+            <!-- 2. 中山女高 115-1 二段高三化學 -->
+            <a class="resource-card" href="中山女高115-1二段高三化學全卷詳解.html" target="_blank">
+                <div>
+                    <div class="resource-badge-row">
+                        <span class="res-badge res-badge-exam">📝 段考詳解</span>
+                        <span class="res-badge res-badge-tag">選修化學 III &amp; IV</span>
+                    </div>
+                    <div class="resource-name">臺北市立中山女高 115 學年度 第一學期 第 2 次期中考 高三化學科 試題卷</div>
+                    <div class="resource-desc">酸鹼平衡、鹽類水解、緩衝與滴定、氧化還原反應與滴定（全 31 題 SVG 視覺化詳解）。</div>
+                </div>
+                <div class="resource-action">查看全卷詳解 ➜</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
