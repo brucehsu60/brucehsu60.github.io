@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化學科解題技巧講座(二) - 頂尖學霸名師詳解</title>
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/mhchem'] },
+  tex: {
+    packages: {'[+]': ['mhchem']},
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    macros: { d: '\\displaystyle' }
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --primary: #2563eb;
+    --primary-bg: #eff6ff;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --tip-bg: #f0fdf4;
+    --tip-border: #16a34a;
+    --warn-bg: #fef2f2;
+    --warn-border: #dc2626;
+    --ans-bg: #f1f5f9;
+    --ans-border: #0f172a;
+    --svg-stroke: #1e293b;
+    --svg-bg: #ffffff;
+    --table-header: #e2e8f0;
+  }
+  [data-theme="dark"] {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #475569;
+    --primary: #60a5fa;
+    --primary-bg: #172554;
+    --amber: #fbbf24;
+    --amber-bg: #451a03;
+    --tip-bg: #052e16;
+    --tip-border: #22c55e;
+    --warn-bg: #450a0a;
+    --warn-border: #ef4444;
+    --ans-bg: #334155;
+    --ans-border: #f8fafc;
+    --svg-stroke: #f1f5f9;
+    --svg-bg: #0f172a;
+    --table-header: #334155;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.65;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .toolbar-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--primary);
+  }
+  .toolbar-btns {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .btn {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+  .btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.2rem;
+  }
+  .main-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px double var(--border-color);
+  }
+  .q-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .q-group-header {
+    background-color: var(--table-header);
+    border-left: 6px solid var(--primary);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+  .q-flex {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .q-flex-main {
+    flex: 1 1 55%;
+  }
+  .q-flex-side {
+    flex: 1 1 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  table.chem-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.75rem 0;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  table.chem-table th, table.chem-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.45rem 0.6rem;
+  }
+  table.chem-table th {
+    background-color: var(--table-header);
+    font-weight: 700;
+  }
+  .sol-regular {
+    background-color: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .sol-pro {
+    background-color: var(--amber-bg);
+    border-left: 5px solid var(--amber);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .sol-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .sol-regular .sol-title { color: var(--primary); }
+  .sol-pro .sol-title { color: var(--amber); }
+  .tip-box {
+    background-color: var(--tip-bg);
+    border: 2px solid var(--tip-border);
+    border-left-width: 8px;
+    padding: 0.85rem 1.2rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+  }
+  .warn-box {
+    background-color: var(--warn-bg);
+    border: 2px solid var(--warn-border);
+    border-left-width: 8px;
+    padding: 0.85rem 1.2rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+  }
+  .ans-box {
+    background-color: var(--ans-bg);
+    border: 3px double var(--ans-border);
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    display: inline-block;
+  }
+  .svg-container {
+    margin: 0.8rem auto;
+    text-align: center;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  @media print {
+    .toolbar { display: none !important; }
+    body {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .q-card {
+      page-break-inside: auto;
+      border: 1px solid #999;
+      box-shadow: none;
+    }
+    .tip-box, .warn-box, .sol-pro {
+      border: 3px solid #000 !important;
+      border-left: 10px solid #000 !important;
+      page-break-inside: avoid;
+    }
+    .ans-box {
+      page-break-inside: avoid;
+      border: 4px double #000 !important;
+    }
+    strong {
+      font-weight: 800 !important;
+      text-decoration: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">🧪 化學科解題技巧講座(二) — 學霸詳解</div>
+  <div class="toolbar-btns">
+    <button class="btn" onclick="setTheme('light')">📄 預設好讀</button>
+    <button class="btn" onclick="setTheme('dark')">🌙 護眼暗色</button>
+    <button class="btn" onclick="printDoc()">🖨️ 立即列印 (Ctrl+P)</button>
+  </div>
+</div>
+
+<div class="container">
+  <h1 class="main-title">化學科解題技巧講座(二)</h1>
+
+<!-- 原卷 PDF 勘誤對照表（可展開/收合） -->
+  <details class="q-card" style="border-left: 6px solid #dc2626; padding: 1rem 1.5rem; cursor: pointer;">
+    <summary style="font-weight: 800; font-size: 1.1rem; color: var(--warn-border);">
+      📌 【作答前必看】紙本 PDF 原卷勘誤表（依題號順序，點擊展開 / 收合）
+    </summary>
+    <div style="margin-top: 1rem; cursor: default;">
+      <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem;">
+        若您是看著原始 PDF 試卷作答，請先修正原卷上的以下印刷瑕疵（<strong>特別注意第 8～10 題組的表格小數點</strong>）：
+      </p>
+      <table class="chem-table" style="text-align: left;">
+        <tr>
+          <th style="width: 12%; text-align: center;">題號</th>
+          <th style="width: 38%;">PDF 原卷印刷（誤）</th>
+          <th style="width: 50%;">正確修正內容（正）</th>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 3 題</td>
+          <td>原子量：<code>A1=27</code></td>
+          <td>原子量：<strong><code>Al=27</code></strong>（鋁的元素符號，小寫 L）</td>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 4 題</td>
+          <td>選項 <code>(D 75</code></td>
+          <td>選項 <strong><code>(D) 75%</code></strong>（補右括號）</td>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 6 題</td>
+          <td>反應式 <code>2 KC1O3(s)</code></td>
+          <td>反應式 <strong><code>2 KClO3(s)</code></strong>（氯的小寫 l 誤印為數字 1）</td>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 7 題</td>
+          <td>「徐徐徐加熱」、「滅輕」</td>
+          <td>「<strong>徐徐</strong>加熱」、「<strong>減輕</strong>」（且 1.00 克皆為純草酸鎂水合物，不含雜質）</td>
+        </tr>
+        <tr style="background-color: var(--warn-bg);">
+          <td style="text-align: center; font-weight: bold; color: var(--warn-border);">第 8～10 題<br>（重要！）</td>
+          <td>表格第一列「金屬質量(克)」：<br>甲 <code>72</code>、乙 <code>108</code>、丙 <code>96</code>、丁 <code>168</code>、戊 <code>54</code>、己 <code>172.8</code></td>
+          <td><strong>原卷漏印小數點，請全部除以 10：</strong><br>甲 <strong><code>7.2</code></strong>、乙 <strong><code>10.8</code></strong>、丙 <strong><code>9.6</code></strong>、丁 <strong><code>16.8</code></strong>、戊 <strong><code>5.4</code></strong>、己 <strong><code>17.28</code></strong></td>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 11 題</td>
+          <td>$\ce{M-}$ 的負號印刷較淡</td>
+          <td>確認為帶 $-1$ 電荷的陰離子 <strong>$\ce{M-}$</strong> 與原子序 <strong>$n$</strong></td>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 14 題</td>
+          <td>(E) 丁為非常安定的元素 不易與...</td>
+          <td>(E) 丁為非常安定的元素<strong>，</strong>不易與...（補逗號）</td>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 16 題</td>
+          <td>(A) 降温、(B) 甲杯杯降溫至 5℃</td>
+          <td>(A) 降<strong>溫</strong>、(B) <strong>甲杯</strong>降溫至 5℃（刪重字）</td>
+        </tr>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">第 18～20 題</td>
+          <td>步驟④「與出固體的質量」<br>18.(E)「三個溶液液皆為」<br>19.「结晶、分别、降温、叙述、盛装」</td>
+          <td>步驟④「與<strong>析出</strong>固體的質量」（補「析」字）<br>18.(E)「三個<strong>溶液</strong>皆為」（刪重字）<br>19. 簡體字皆修正為正體字「結晶、分別、降溫、敘述、盛裝」</td>
+        </tr>
+      </table>
+    </div>
+  </details>
+  
+  <!-- 第 1 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      1. 25℃、1 atm 下，$\ce{CH4}$、$\ce{CO}$ 及 $\ce{C2H4}$ 的混合氣體共 50mL，加入 100 mL 同溫同壓的 $\ce{O2}$ 後；在密閉裝置中充分燃燒，生成物冷卻至原狀況時，體積變為 80mL。再通過 $\ce{KOH}$ 溶液(除去 $\ce{CO2}$ 後)，體積減為 20mL(仍在 25℃、1 atm 下)。求混合氣體中，$\ce{C2H4}$ 的體積為若干 mL？(A) 5　(B) 10　(C) 15　(D) 20　(E) 25
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】氣體反應體積定律與原子守恆</div>
+      <div class="svg-container">
+        <svg width="640" height="120" viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Box 1 -->
+          <rect x="10" y="12" width="180" height="90" rx="8" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <text x="100" y="35" fill="var(--svg-stroke)" font-size="13" font-weight="bold" text-anchor="middle">反應前氣體</text>
+          <text x="100" y="59" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">CH₄(x)+CO(y)+C₂H₄(z)=50 mL</text>
+          <text x="100" y="81" fill="var(--svg-stroke)" font-size="12" text-anchor="middle">加入 O₂ = 100 mL</text>
+          <!-- Arrow 1 -->
+          <line x1="195" y1="57" x2="245" y2="57" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="245,57 237,52 237,62" fill="var(--svg-stroke)"/>
+          <text x="220" y="45" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">點火冷卻</text>
+          <text x="220" y="75" fill="var(--svg-stroke)" font-size="11" text-anchor="middle">H₂O(l)凝結</text>
+          <!-- Box 2 -->
+          <rect x="250" y="12" width="160" height="90" rx="8" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <text x="330" y="35" fill="var(--svg-stroke)" font-size="13" font-weight="bold" text-anchor="middle">燃燒後氣體 (80 mL)</text>
+          <text x="330" y="59" fill="#ef4444" font-size="12" font-weight="bold" text-anchor="middle">生成 CO₂ = 60 mL</text>
+          <text x="330" y="81" fill="var(--svg-stroke)" font-size="12" text-anchor="middle">剩餘 O₂ = 20 mL</text>
+          <!-- Arrow 2 -->
+          <line x1="415" y1="57" x2="465" y2="57" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="465,57 457,52 457,62" fill="var(--svg-stroke)"/>
+          <text x="440" y="45" fill="#16a34a" font-size="11" font-weight="bold" text-anchor="middle">過 KOH(aq)</text>
+          <text x="440" y="75" fill="#16a34a" font-size="11" font-weight="bold" text-anchor="middle">吸收 CO₂</text>
+          <!-- Box 3 -->
+          <rect x="470" y="12" width="155" height="90" rx="8" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <text x="547" y="42" fill="var(--svg-stroke)" font-size="13" font-weight="bold" text-anchor="middle">最終剩餘 (20 mL)</text>
+          <text x="547" y="72" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">純 O₂(剩) = 20 mL</text>
+        </svg>
+      </div>
+      <p>在 25℃、1 atm 下，$\ce{H2O(l)}$ 為液態（體積忽略不計）。先從最後一步往回推算各氣體體積：</p>
+      <ul>
+        <li>通過 $\ce{KOH}$ 溶液吸收 $\ce{CO2}$ 後，體積由 $80\text{ mL}$ 減為 $20\text{ mL}$：<br>
+            代表生成的 <strong>$V(\ce{CO2}) = 80 - 20 = 60\text{ mL}$</strong>，且剩餘未反應的 <strong>$V(\ce{O2})_{\text{剩}} = 20\text{ mL}$</strong>。</li>
+        <li>消耗的氧氣體積：<strong>$V(\ce{O2})_{\text{耗}} = 100 - 20 = 80\text{ mL}$</strong>。</li>
+      </ul>
+      <p>設混合氣體中 $\ce{CH4} = x\text{ mL}$、$\ce{CO} = y\text{ mL}$、$\ce{C2H4} = z\text{ mL}$。寫出各成分完全燃燒反應式：</p>
+      <p>
+        $$\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}$$
+        $$\ce{CO(g) + \frac{1}{2}O2(g) -> CO2(g)}$$
+        $$\ce{C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)}$$
+      </p>
+      <p>依題意列聯立方程式：</p>
+      <ol>
+        <li><strong>混合氣體總體積：</strong>$x + y + z = 50$</li>
+        <li><strong>碳原子守恆（生成 $\ce{CO2}$ 體積）：</strong>$x + y + 2z = 60$</li>
+        <li><strong>耗氧體積關係：</strong>$2x + 0.5y + 3z = 80$</li>
+      </ol>
+      <p>由第 (2) 式減去第 (1) 式，直接消去 $x$ 與 $y$：<br>
+      $(x + y + 2z) - (x + y + z) = 60 - 50 \implies \mathbf{z = 10\text{ mL}}$。</p>
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法 / 考場秒殺】碳原子數差值法（5 秒破題）</div>
+      <p><strong>適用條件：</strong>同溫同壓下，氣體體積比等於莫耳數比。<br>
+      觀察三種氣體 $\ce{CH4}$、$\ce{CO}$、$\ce{C2H4}$ 的化學式：</p>
+      <ul>
+        <li>$\ce{CH4}$ 與 $\ce{CO}$ 皆為<strong>「1 碳氣體」</strong>（$1\text{ mL}$ 氣體產生 $1\text{ mL }\ce{CO2}$）。</li>
+        <li>只有 $\ce{C2H4}$ 為<strong>「2 碳氣體」</strong>（$1\text{ mL}$ 氣體產生 $2\text{ mL }\ce{CO2}$）。</li>
+      </ul>
+      <p>若 $50\text{ mL}$ 全為 1 碳氣體，應產生 $50\text{ mL }\ce{CO2}$。實際上卻產生了 $80 - 20 = 60\text{ mL }\ce{CO2}$！<br>
+      多出來的 $\ce{CO2}$ 體積完全來自 $\ce{C2H4}$ 的第 2 個碳原子：<br>
+      $$V(\ce{C2H4}) = V(\ce{CO2}) - V_{\text{混合}} = 60 - 50 = 10\text{ mL}$$
+      <strong>💡 破題關鍵：</strong>若僅求 $\ce{C2H4}$ 體積，只需用到混合氣體總體積（$50\text{ mL}$）與生成 $\ce{CO2}$ 體積（$60\text{ mL}$），題目給的「加入 $100\text{ mL }\ce{O2}$」與耗氧量其實是多餘資訊（僅在需要分別求出 $\ce{CH4}=20\text{ mL}$、$\ce{CO}=20\text{ mL}$ 時才會用到）！</p>
+    </div>
+
+    <div class="ans-box">【最終答案】(B)</div>
+  </div>
+
+  <!-- 第 2 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      2. 某二價金屬氧化物 4 克，以氫完全還原後得 2.4 克金屬，此金屬之原子量為何？<br>
+      (A) 12　(B) 24　(C) 48　(D) 60　(E) 72
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】化學式設定與質量守恆</div>
+      <p>設此二價金屬元素為 $\ce{M}$，原子量為 $M$。因其為二價金屬（$\ce{M^2+}$），氧為 $\ce{O^2-}$，故其氧化物化學式為 <strong>$\ce{MO}$</strong>。</p>
+      <p>以氫完全還原之反應式為：$\ce{MO(s) + H2(g) -> M(s) + H2O(g)}$</p>
+      <ul>
+        <li>金屬質量 $W_{\ce{M}} = 2.4\text{ g}$</li>
+        <li>氧化物中氧的質量 $W_{\ce{O}} = 4 - 2.4 = 1.6\text{ g}$</li>
+      </ul>
+      <p>在 $\ce{MO}$ 中，金屬與氧的莫耳數比為 $1 : 1$：</p>
+      $$\d \frac{2.4}{M} = \frac{1.6}{16} = 0.1\text{ mol} \implies M = \frac{2.4}{0.1} = 24$$
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法】定比定律質量比秒殺</div>
+      <p>在二價氧化物 $\ce{MO}$ 中，質量比 $W_{\ce{M}} : W_{\ce{O}} = 2.4 : 1.6 = 3 : 2$。<br>
+      因為原子個數比為 $1 : 1$，故原子量比 $M : 16 = 3 : 2 \implies M = 24$（即鎂 $\ce{Mg}$）。</p>
+    </div>
+
+    <div class="ans-box">【最終答案】(B)</div>
+  </div>
+
+  <!-- 第 3 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      3. 使用種類不同但重量相同的金屬製備氫氣時，下列反應中何者所產生的氫氣最多？<br>
+      （原子量：Mg＝24、Al＝27、Na＝23、Fe＝56、Zn＝65.4）<br>
+      (A) Mg 與 HCl 作用　(B) Al 與 HCl 作用　(C) Na 與 $\ce{H2O}$ 作用　(D) Zn 與 $\ce{H2SO4}$ 作用<br>
+      (E) Fe 與 $\ce{H2SO4}$ 作用
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】化學計量與生成氫氣莫耳數比較</div>
+      <p>設金屬質量皆為 $W\text{ g}$，寫出各金屬與足量酸或水反應生成 $\ce{H2}$ 的反應式（註：$\ce{Fe}$ 與稀硫酸反應生成亞鐵離子 $\ce{Fe^2+}$）：</p>
+      <table class="chem-table">
+        <tr>
+          <th>選項與金屬</th>
+          <th>離子反應式</th>
+          <th>$W\text{ g}$ 金屬生成 $\ce{H2}$ 莫耳數</th>
+          <th>每失去 $1\text{ mol }e^-$ 所需金屬質量（克當量重）</th>
+        </tr>
+        <tr>
+          <td>(A) $\ce{Mg}$</td>
+          <td>$\ce{Mg + 2H+ -> Mg^2+ + H2}$</td>
+          <td>$\d\frac{W}{24} \times 1 = \frac{W}{24}\text{ mol}$</td>
+          <td>$\d\frac{24}{2} = 12.0\text{ g}$</td>
+        </tr>
+        <tr style="background-color: var(--amber-bg); font-weight: bold;">
+          <td>(B) $\ce{Al}$</td>
+          <td>$\ce{2Al + 6H+ -> 2Al^3+ + 3H2}$</td>
+          <td>$\d\frac{W}{27} \times \frac{3}{2} = \frac{W}{18}\text{ mol}$（最多！）</td>
+          <td>$\d\frac{27}{3} = 9.0\text{ g}$（最小！）</td>
+        </tr>
+        <tr>
+          <td>(C) $\ce{Na}$</td>
+          <td>$\ce{2Na + 2H2O -> 2Na+ + 2OH- + H2}$</td>
+          <td>$\d\frac{W}{23} \times \frac{1}{2} = \frac{W}{46}\text{ mol}$</td>
+          <td>$\d\frac{23}{1} = 23.0\text{ g}$</td>
+        </tr>
+        <tr>
+          <td>(D) $\ce{Zn}$</td>
+          <td>$\ce{Zn + 2H+ -> Zn^2+ + H2}$</td>
+          <td>$\d\frac{W}{65.4} \times 1 = \frac{W}{65.4}\text{ mol}$</td>
+          <td>$\d\frac{65.4}{2} = 32.7\text{ g}$</td>
+        </tr>
+        <tr>
+          <td>(E) $\ce{Fe}$</td>
+          <td>$\ce{Fe + 2H+ -> Fe^2+ + H2}$</td>
+          <td>$\d\frac{W}{56} \times 1 = \frac{W}{56}\text{ mol}$</td>
+          <td>$\d\frac{56}{2} = 28.0\text{ g}$</td>
+        </tr>
+      </table>
+      <p>比較分母大小：$18 < 24 < 46 < 56 < 65.4$，分母愈小則數值愈大，故 <strong>$\ce{Al}$ 產生的氫氣最多</strong>。</p>
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法】當量數（得失電子守恆）秒判法</div>
+      <p><strong>適用條件：</strong>金屬完全反應（酸或水過量），生成 $\ce{H2}$ 的量取決於金屬提供的電子總莫耳數。<br>
+      產生 $1\text{ mol }\ce{H2}$ 需要 $2\text{ mol }e^-$。金屬每失去 $1\text{ mol}$ 電子所需的質量稱為<strong>「克當量重」</strong>$= \d\frac{\text{原子量}}{\text{價數}}$：<br>
+      <strong>$\ce{Al}: \d\frac{27}{3}=9$（最小！）</strong>，代表鋁每 9 克就能提供 $1\text{ mol}$ 電子，供電效率最高，相同質量下產生氫氣必然最多！</p>
+    </div>
+
+    <div class="ans-box">【最終答案】(B)</div>
+  </div>
+
+  <!-- 第 4 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      4. 將 A(s)與 B(g)兩元素置於定溫、定容的反應器中使其反應，當反應完成後容器中僅有產物 C(g)存在，經測量結果發現容器內氣體密度變為反應前的 4 倍，則元素 A 在 C(g)化合物中的質量百分比約為下列何者？　【大滿貫第 3 回】<br>
+      (A) 15%　(B) 25%　(C) 50%　(D) 75%　(E) 85%
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】氣體密度變化與質量守恆</div>
+      <p>注意關鍵狀態符號：<strong>$\ce{A(s)}$ 為固體（不計入氣體密度）</strong>，而 $\ce{B(g)}$ 與 $\ce{C(g)}$ 為氣體！</p>
+      <ul>
+        <li>反應前容器內的氣體僅有 $\ce{B(g)}$，設其質量為 $W_{\ce{B}}$，容器體積為 $V$，則反應前氣體密度 $d_1 = \d\frac{W_{\ce{B}}}{V}$。</li>
+        <li>反應完成後，容器中僅有產物 $\ce{C(g)}$ 存在，代表 $\ce{A(s)}$ 與 $\ce{B(g)}$ 恰好完全反應生成 $\ce{C(g)}$，設氣體質量為 $W_{\ce{C}}$，反應後氣體密度 $d_2 = \d\frac{W_{\ce{C}}}{V}$。</li>
+      </ul>
+      <p>由於定容（$V$ 不變），氣體密度比等於氣體總質量比：</p>
+      $$\d \frac{d_2}{d_1} = \frac{W_{\ce{C}}}{W_{\ce{B}}} = 4 \implies W_{\ce{C}} = 4 W_{\ce{B}}$$
+      <p>依據質量守恆定律，固體 $\ce{A(s)}$ 反應掉的質量 $W_{\ce{A}}$ 為：</p>
+      $$W_{\ce{A}} + W_{\ce{B}} = W_{\ce{C}} \implies W_{\ce{A}} = 4W_{\ce{B}} - W_{\ce{B}} = 3W_{\ce{B}}$$
+      <p>因此，元素 A 在產物 $\ce{C(g)}$ 中的質量百分比為：</p>
+      $$\d \text{A 的質量百分比} = \frac{W_{\ce{A}}}{W_{\ce{C}}} \times 100\% = \frac{3W_{\ce{B}}}{4W_{\ce{B}}} \times 100\% = 75\%$$
+    </div>
+
+    <div class="warn-box">
+      <strong>⚠️ 【易錯盲點】</strong><br>
+      許多同學看到「定溫、定容」就反射性想用 $P M = d R T$ 去算分子量，卻忽略了 <strong>$\ce{A(s)}$ 是固體</strong>，反應前後「氣體總質量」根本不守恆！定容下 $d = \d\frac{W_{\text{氣}}}{V}$，氣體密度變 4 倍直接代表氣體質量變 4 倍（原本 $\ce{B}$ 佔 1 份，加入固體 $\ce{A}$ 的 3 份變成 $\ce{C}$ 的 4 份），故 $\ce{A}$ 佔 $\d\frac{3}{4} = 75\%$。
+    </div>
+
+    <div class="ans-box">【最終答案】(D)</div>
+  </div>
+
+  <!-- 第 5 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      5. 若使用相同質量的下列四種氣體作為燃料，完全燃燒後，何者所產生的二氧化碳莫耳數最多？　【大滿貫第 3 回修改】<br>
+      (A)甲烷　(B)乙烷　(C)丙烷　(D)正丁烷　(E)四種一樣多
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】碳原子莫耳數計算</div>
+      <p>設四種烷類氣體（通式 $\ce{C_nH_{2n+2}}$）的質量皆為 $W\text{ g}$。完全燃燒時，所有的碳原子皆轉化為 $\ce{CO2}$，故產生 $\ce{CO2}$ 的莫耳數等於燃料中所含碳原子的莫耳數：</p>
+      <table class="chem-table">
+        <tr>
+          <th>選項</th>
+          <th>化學式（分子量）</th>
+          <th>單一碳原子平均分配式 $\ce{CH_{2+\frac{2}{n}}}$</th>
+          <th>含碳質量百分率</th>
+          <th>$W\text{ g}$ 燃料產生 $\ce{CO2}$ 莫耳數</th>
+        </tr>
+        <tr>
+          <td>(A) 甲烷</td>
+          <td>$\ce{CH4}$（$16$）</td>
+          <td>$\ce{CH4}$</td>
+          <td>$\d\frac{12}{16} = 75.0\%$</td>
+          <td>$\d\frac{W}{16} \times 1 = \frac{W}{16.0}\text{ mol}$</td>
+        </tr>
+        <tr>
+          <td>(B) 乙烷</td>
+          <td>$\ce{C2H6}$（$30$）</td>
+          <td>$\ce{CH3}$</td>
+          <td>$\d\frac{24}{30} = 80.0\%$</td>
+          <td>$\d\frac{W}{30} \times 2 = \frac{W}{15.0}\text{ mol}$</td>
+        </tr>
+        <tr>
+          <td>(C) 丙烷</td>
+          <td>$\ce{C3H8}$（$44$）</td>
+          <td>$\ce{CH_{2.67}}$</td>
+          <td>$\d\frac{36}{44} \approx 81.8\%$</td>
+          <td>$\d\frac{W}{44} \times 3 = \frac{W}{14.67}\text{ mol}$</td>
+        </tr>
+        <tr style="background-color: var(--amber-bg); font-weight: bold;">
+          <td>(D) 正丁烷</td>
+          <td>$\ce{C4H10}$（$58$）</td>
+          <td>$\ce{CH_{2.5}}$</td>
+          <td>$\d\frac{48}{58} \approx 82.8\%$（最高！）</td>
+          <td>$\d\frac{W}{58} \times 4 = \frac{W}{14.5}\text{ mol}$（最多！）</td>
+        </tr>
+      </table>
+      <p>分母愈小，莫耳數愈大，故<strong>正丁烷</strong>產生的二氧化碳莫耳數最多。</p>
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法】含碳質量百分率（C/H 比）秒殺法</div>
+      <p><strong>適用條件：</strong>純碳氫化合物完全燃燒，等質量下誰的<strong>「含碳質量比例最高」</strong>，誰產生的 $\ce{CO2}$ 就最多！<br>
+      將四種烷類通式 $\ce{C_nH_{2n+2}}$ 全部改寫為「單一碳原子對應的氫原子數」$\ce{CH_{2 + \frac{2}{n}}}$：<br>
+      (A) $\ce{CH4}$　(B) $\ce{CH3}$　(C) $\ce{CH_{2.67}}$　(D) $\ce{CH_{2.5}}$<br>
+      碳數 $n$ 愈大，每個 $\ce{C}$ 配到的 $\ce{H}$ 愈少，代表碳佔的質量比例愈高，故秒選碳數最多的 <strong>(D) 正丁烷</strong>！</p>
+    </div>
+
+    <div class="ans-box">【最終答案】(D)</div>
+  </div>
+
+  <!-- 第 6 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      6. 在硬試管內裝盛 4.90 克氯酸鉀和 2.00 克二氧化錳，加熱後依下列化學反應式反應：<br>
+      $$\ce{2 KClO3(s) ->[\ce{MnO2}] 2 KCl(s) + 3 O2(g)}$$
+      反應一段時間後，稱量硬試管內固體的重量為 5.46 克，求氯酸鉀的分解率？<br>
+      （原子量：O＝16，Mn＝55；式量：$\ce{KClO3}$＝122.5）<br>
+      (A) 80　(B) 75　(C) 70　(D) 50　(E) 30
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】固體減輕質量 ＝ 逸出氧氣質量</div>
+      <p>$\ce{MnO2}$ 為催化劑，反應前後質量不變（仍為 $2.00\text{ g}$）。</p>
+      <ul>
+        <li>反應前硬試管內固體總質量 $= 4.90 + 2.00 = 6.90\text{ g}$。</li>
+        <li>反應後硬試管內固體總質量 $= 5.46\text{ g}$。</li>
+        <li>根據質量守恆，固體減輕的質量即為生成並逸出的 $\ce{O2(g)}$ 質量：<br>
+            $$W(\ce{O2})_{\text{實際}} = 6.90 - 5.46 = 1.44\text{ g}$$</li>
+        <li>生成的氧氣莫耳數：$n(\ce{O2}) = \d\frac{1.44}{32} = 0.045\text{ mol}$。</li>
+      </ul>
+      <p>由反應式係數比 $\ce{KClO3} : \ce{O2} = 2 : 3$，可求出<strong>實際分解的 $\ce{KClO3}$ 莫耳數</strong>：</p>
+      $$n(\ce{KClO3})_{\text{分解}} = 0.045 \times \d\frac{2}{3} = 0.030\text{ mol}$$
+      <p>最初裝盛的 $\ce{KClO3}$ 總莫耳數為：</p>
+      $$n(\ce{KClO3})_{\text{原有}} = \d\frac{4.90}{122.5} = 0.040\text{ mol}$$
+      <p>因此，氯酸鉀的分解率為：</p>
+      $$\text{分解率} = \d\frac{0.030}{0.040} \times 100\% = 75\%$$
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法 / 考場秒殺】理論最大釋氧量比值法</div>
+      <p>在 $\ce{KClO3}$（式量 $122.5$）中，$3$ 個 $\ce{O}$ 原子佔質量 $16 \times 3 = 48$。<br>
+      若 $4.90\text{ g}$ 的 $\ce{KClO3}$ <strong>完全（100%）分解</strong>，理論上可釋出的最大氧氣質量為：<br>
+      $$W(\ce{O2})_{\text{理論}} = 4.90 \times \d\frac{48}{122.5} = 1.92\text{ g}$$
+      實際釋出氧氣（固體減重）為 $6.90 - 5.46 = 1.44\text{ g}$，故分解率為：<br>
+      $$\text{分解率} = \d\frac{1.44}{1.92} \times 100\% = 75\%$$</p>
+    </div>
+
+    <div class="ans-box">【最終答案】(B)</div>
+  </div>
+
+  <!-- 第 7 題 -->
+  <div class="q-card">
+    <div class="q-flex">
+      <div class="q-flex-main">
+        <div class="q-text">
+          7. 稱取 1.00 克含有草酸鎂晶體（$\ce{MgC2O4\cdot nH2O}$），由 25℃徐徐加熱至 700℃。在加熱的過程中，不斷通入一大氣壓的乾燥氮氣，其質量隨溫度的增高而減輕的情況如上表所示。已知在 100℃以上草酸鎂晶體才會逐漸失去結晶水，並約在 230℃時完全失去結晶水。若 Mg 的原子量為 24，$\ce{MgC2O4}$ 的式量為 112，列式計算 n 值。
+        </div>
+      </div>
+      <div class="q-flex-side">
+        <table class="chem-table">
+          <tr>
+            <th>溫度(℃)</th>
+            <td>25</td>
+            <td>170</td>
+            <td>230</td>
+            <td>400</td>
+            <td>450</td>
+            <td>700</td>
+          </tr>
+          <tr>
+            <th>質量(g)</th>
+            <td>1.00</td>
+            <td>0.88</td>
+            <td>0.76</td>
+            <td>0.76</td>
+            <td>0.27</td>
+            <td>0.27</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】熱重分析（TGA）階段判讀與結晶水計算</div>
+      <div class="svg-container">
+        <svg width="600" height="240" viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Title -->
+          <text x="300" y="18" fill="var(--text-muted)" font-size="12" font-weight="bold" text-anchor="middle">草酸鎂水合物熱重分析（TGA）階段變化示意圖</text>
+          <!-- Axes -->
+          <line x1="65" y1="195" x2="555" y2="195" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="65" y1="195" x2="65" y2="28" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <!-- Axis Labels -->
+          <text x="310" y="230" fill="var(--svg-stroke)" font-size="13" font-weight="bold" text-anchor="middle">溫度 (℃)</text>
+          <text x="20" y="110" fill="var(--svg-stroke)" font-size="13" font-weight="bold" text-anchor="middle" transform="rotate(-90 20,110)">固體質量 (g)</text>
+          <!-- Y ticks -->
+          <line x1="60" y1="45" x2="65" y2="45" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="55" y="49" fill="var(--svg-stroke)" font-size="12" text-anchor="end">1.00</text>
+          <line x1="60" y1="68" x2="65" y2="68" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="55" y="72" fill="var(--svg-stroke)" font-size="12" text-anchor="end">0.88</text>
+          <line x1="60" y1="91" x2="65" y2="91" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="55" y="95" fill="var(--svg-stroke)" font-size="12" text-anchor="end">0.76</text>
+          <line x1="60" y1="165" x2="65" y2="165" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="55" y="169" fill="var(--svg-stroke)" font-size="12" text-anchor="end">0.27</text>
+          <!-- X ticks -->
+          <text x="85" y="212" fill="var(--svg-stroke)" font-size="12" text-anchor="middle">25</text>
+          <text x="140" y="212" fill="var(--text-muted)" font-size="11" text-anchor="middle">(100)</text>
+          <text x="185" y="212" fill="var(--svg-stroke)" font-size="12" font-weight="bold" text-anchor="middle">170</text>
+          <text x="230" y="212" fill="var(--svg-stroke)" font-size="12" text-anchor="middle">230</text>
+          <text x="340" y="212" fill="var(--svg-stroke)" font-size="12" text-anchor="middle">400</text>
+          <text x="410" y="212" fill="var(--svg-stroke)" font-size="12" text-anchor="middle">450</text>
+          <text x="510" y="212" fill="var(--svg-stroke)" font-size="12" text-anchor="middle">700</text>
+          <!-- Dashed helper lines -->
+          <line x1="65" y1="68" x2="185" y2="68" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="185" y1="68" x2="185" y2="195" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="65" y1="91" x2="230" y2="91" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="230" y1="91" x2="230" y2="195" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="65" y1="165" x2="410" y2="165" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- TGA Curve -->
+          <polyline points="85,45 140,45 185,68 230,91 340,91 410,165 510,165" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <!-- Data points from table -->
+          <circle cx="85" cy="45" r="4.5" fill="#2563eb"/>
+          <circle cx="185" cy="68" r="4.5" fill="#d97706"/>
+          <circle cx="230" cy="91" r="4.5" fill="#ef4444"/>
+          <circle cx="340" cy="91" r="4.5" fill="#ef4444"/>
+          <circle cx="410" cy="165" r="4.5" fill="#16a34a"/>
+          <circle cx="510" cy="165" r="4.5" fill="#16a34a"/>
+          <!-- Annotations -->
+          <text x="115" y="36" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">MgC₂O₄·2H₂O (1.00 g)</text>
+          <text x="150" y="60" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">約100℃開始失水</text>
+          <text x="235" y="64" fill="#d97706" font-size="11" font-weight="bold" text-anchor="start">170℃: 0.88g (失水一半)</text>
+          <text x="285" y="83" fill="#ef4444" font-size="11.5" font-weight="bold" text-anchor="middle">無水 MgC₂O₄ (0.76 g)</text>
+          <text x="460" y="156" fill="#16a34a" font-size="11.5" font-weight="bold" text-anchor="middle">終點 MgO (0.27 g)</text>
+        </svg>
+      </div>
+      <p>由題幹敘述與表格數據分析加熱過程的階段變化：</p>
+      <ol>
+        <li><strong>第一階段（100℃ ～ 230℃）：失去結晶水</strong><br>
+            $$\ce{MgC2O4\cdot nH2O(s) ->[\Delta] MgC2O4(s) + n H2O(g)}$$
+            在 230℃ ～ 400℃ 質量維持在 $0.76\text{ g}$ 不變，代表此時已完全失去結晶水，剩餘固體為純的無水草酸鎂 $\ce{MgC2O4}$。
+            <ul>
+              <li>無水 $\ce{MgC2O4}$ 質量 $= 0.76\text{ g}$（式量 $= 112$）</li>
+              <li>失去的結晶水 $\ce{H2O}$ 質量 $= 1.00 - 0.76 = 0.24\text{ g}$（分子量 $= 18$）</li>
+            </ul>
+        </li>
+        <li><strong>列式計算 $n$ 值：</strong><br>
+            在 $\ce{MgC2O4\cdot nH2O}$ 中，無水鹽與結晶水的莫耳數比為 $1 : n$：
+            $$\d \frac{0.76}{112} : \frac{1.00 - 0.76}{18} = 1 : n$$
+            $$\d n = \frac{\frac{0.24}{18}}{\frac{0.76}{112}} = \frac{0.24}{18} \times \frac{112}{0.76} = \frac{112}{57} \approx 1.96 \approx 2$$</li>
+      </ol>
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【學霸另解 / 雙重驗證法】利用終點產物 $\ce{MgO}$ 反推與中間點檢驗</div>
+      <p>在大型考試非選題中，可利用第二階段熱分解（400℃ ～ 450℃）的終點產物 $\ce{MgO}$ 進行雙重驗證：</p>
+      $$\ce{MgC2O4(s) ->[\Delta] MgO(s) + CO(g) + CO2(g)}$$
+      <ul>
+        <li><strong>終點 $\ce{MgO}$ 莫耳數反推：</strong>450℃ ～ 700℃ 固體質量穩定在 $0.27\text{ g}$，此為最終殘留物 $\ce{MgO}$（式量 $= 24 + 16 = 40$）。<br>
+            依據<strong>鎂原子守恆</strong>，最初晶體的莫耳數等於最終 $\ce{MgO}$ 的莫耳數：
+            $$\d n(\text{晶體}) = n(\ce{MgO}) = \frac{0.27}{40} = 0.00675\text{ mol}$$
+            $$\d \text{晶體式量 } (112 + 18n) = \frac{1.00}{0.00675} \approx 148.15 \implies n = \frac{148.15 - 112}{18} \approx 2.01 \approx 2$$</li>
+        <li><strong>170℃ 中間點一致性驗證：</strong>170℃ 時固體質量為 $0.88\text{ g}$，失重 $1.00 - 0.88 = 0.12\text{ g}$，恰好為總失水量（$0.24\text{ g}$）的一半，對應一水合物中間體 $\ce{MgC2O4\cdot H2O}$，三個溫度區間數據完全吻合 $n = 2$！</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      【最終答案】列式：$\d \frac{0.76}{112} : \frac{1.00 - 0.76}{18} = 1 : n$（或 $\d \frac{1.00}{112+18n} = \frac{0.27}{40}$），求得 $n = 2$
+    </div>
+  </div>
+
+  <!-- 8~10 題組 -->
+  <div class="q-card">
+    <div class="q-group-header">
+      <strong>8〜10 題為題組</strong><br>
+      實驗室桌上有兩種金屬共 6 片，由於外觀皆是銀白色而無法分辨。因此將此 6 片金屬由甲至己分別標示，再將此 6 片金屬取不同質量進行燃燒，當完全燃燒後分別稱重各片氧化物的質量，所得資料如上表。
+      <table class="chem-table">
+        <tr>
+          <th></th>
+          <th>甲</th>
+          <th>乙</th>
+          <th>丙</th>
+          <th>丁</th>
+          <th>戊</th>
+          <th>己</th>
+        </tr>
+        <tr>
+          <th>金屬質量(克)</th>
+          <td>7.2</td>
+          <td>10.8</td>
+          <td>9.6</td>
+          <td>16.8</td>
+          <td>5.4</td>
+          <td>17.28</td>
+        </tr>
+        <tr>
+          <th>氧化物質量(克)</th>
+          <td>12.00</td>
+          <td>20.40</td>
+          <td>16.00</td>
+          <td>28.00</td>
+          <td>10.20</td>
+          <td>28.80</td>
+        </tr>
+      </table>
+      <span style="font-size:0.85rem; color:var(--text-muted);">（※ 校訂說明：紙本原卷第一列印為 72、108、96、168、54、172.8，係原稿排版漏印小數點所致；因金屬燃燒結合氧後質量必增加，且配合第 8 題甲取 14.40 克可得 24.00 克氧化物，此處已修正為正確數值 7.2～17.28 克。）</span>
+    </div>
+
+    <div class="q-text">
+      8. 若取甲金屬片 14.40 克完全燃燒，所得金屬氧化物的質量為若干克？<br>
+      (A) 24.00　(B) 27.00　(C) 31.20　(D) 36.80　(E) 44.00　【新大滿貫第 1 回】
+    </div>
+    <div class="q-text">
+      9. 由上表數據推斷，下列哪些與甲是相同的金屬？(應選 3 項)<br>
+      (A)乙　(B)丙　(C)丁　(D)戊　(E)己
+    </div>
+    <div class="q-flex">
+      <div class="q-flex-main">
+        <div class="q-text">
+          10. 若此兩金屬為同一週期元素，且甲的原子量較小，試推測此兩種金屬片可能為右表中哪兩種金屬？請以元素符號作答，並說明推測依據為何。
+        </div>
+      </div>
+      <div class="q-flex-side">
+        <table class="chem-table">
+          <tr>
+            <th>元素</th>
+            <td>Na</td>
+            <td>Mg</td>
+            <td>Al</td>
+            <td>K</td>
+            <td>Ca</td>
+            <td>Zn</td>
+            <td>Ga</td>
+          </tr>
+          <tr>
+            <th>原子量</th>
+            <td>23</td>
+            <td>24</td>
+            <td>27</td>
+            <td>39</td>
+            <td>40</td>
+            <td>65</td>
+            <td>70</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】定比定律與候選元素氧化物逐一比對</div>
+      <p><strong>第 8 題：</strong><br>
+      由表格可知，甲金屬取 $7.2\text{ g}$ 完全燃燒可生成 $12.00\text{ g}$ 氧化物。依據<strong>定比定律</strong>，當甲金屬取 $14.40\text{ g}$（即 $7.2\text{ g}$ 的 $2$ 倍）完全燃燒時，所得金屬氧化物的質量亦為 $2$ 倍：<br>
+      $$W_{\text{氧化物}} = 12.00 \times \d\frac{14.40}{7.2} = 24.00\text{ g}$$</p>
+
+      <p><strong>第 9 題：</strong><br>
+      相同金屬形成相同氧化物時，其 $\d\frac{\text{金屬質量}}{\text{氧化物質量}}$ 比值（以及金屬與氧的質量比 $W_{\text{M}} : W_{\ce{O}}$）必為定值。整理甲～己的數據如下表：</p>
+      <table class="chem-table">
+        <tr>
+          <th>金屬片</th>
+          <th>甲</th>
+          <th>乙</th>
+          <th>丙</th>
+          <th>丁</th>
+          <th>戊</th>
+          <th>己</th>
+        </tr>
+        <tr>
+          <th>金屬質量 $W_{\text{M}}$ (g)</th>
+          <td>$7.2$</td>
+          <td>$10.8$</td>
+          <td>$9.6$</td>
+          <td>$16.8$</td>
+          <td>$5.4$</td>
+          <td>$17.28$</td>
+        </tr>
+        <tr>
+          <th>化合氧質量 $W_{\ce{O}}$ (g)</th>
+          <td>$4.8$</td>
+          <td>$9.6$</td>
+          <td>$6.4$</td>
+          <td>$11.2$</td>
+          <td>$4.8$</td>
+          <td>$11.52$</td>
+        </tr>
+        <tr>
+          <th>質量比 $W_{\text{M}} : W_{\ce{O}}$</th>
+          <td>$\mathbf{3 : 2}$</td>
+          <td>$9 : 8$</td>
+          <td>$\mathbf{3 : 2}$</td>
+          <td>$\mathbf{3 : 2}$</td>
+          <td>$9 : 8$</td>
+          <td>$\mathbf{3 : 2}$</td>
+        </tr>
+      </table>
+      <p>故與甲相同金屬（$W_{\text{M}} : W_{\ce{O}} = 3 : 2$）者為 <strong>丙、丁、己</strong>，應選 <strong>(B)(C)(E)</strong>。</p>
+
+      <p><strong>第 10 題（方法一：候選金屬氧化物化學式逐一比對法）：</strong><br>
+      將題目右表所給的 7 種候選金屬，依其常見氧化數寫出氧化物化學式，並計算金屬與氧的質量比（$W_{\text{M}} : W_{\ce{O}}$）：</p>
+      <table class="chem-table">
+        <tr>
+          <th>候選元素</th>
+          <th>週期</th>
+          <th>常見氧化物</th>
+          <th>金屬與氧質量比 $W_{\text{M}} : W_{\ce{O}}$</th>
+          <th>比對結果</th>
+        </tr>
+        <tr>
+          <td>$\ce{Na}$（23）</td>
+          <td>第三週期</td>
+          <td>$\ce{Na2O}$</td>
+          <td>$(23 \times 2) : 16 = 46 : 16 = 23 : 8$</td>
+          <td>不符</td>
+        </tr>
+        <tr style="background-color: var(--primary-bg); font-weight: bold;">
+          <td>$\ce{Mg}$（24）</td>
+          <td>第三週期</td>
+          <td>$\ce{MgO}$</td>
+          <td>$24 : 16 = \mathbf{3 : 2}$</td>
+          <td><strong>吻合甲組（甲、丙、丁、己）！</strong></td>
+        </tr>
+        <tr style="background-color: var(--amber-bg); font-weight: bold;">
+          <td>$\ce{Al}$（27）</td>
+          <td>第三週期</td>
+          <td>$\ce{Al2O3}$</td>
+          <td>$(27 \times 2) : (16 \times 3) = 54 : 48 = \mathbf{9 : 8}$</td>
+          <td><strong>吻合乙組（乙、戊）！</strong></td>
+        </tr>
+        <tr>
+          <td>$\ce{K}$（39）</td>
+          <td>第四週期</td>
+          <td>$\ce{K2O}$</td>
+          <td>$(39 \times 2) : 16 = 78 : 16 = 39 : 8$</td>
+          <td>不符</td>
+        </tr>
+        <tr>
+          <td>$\ce{Ca}$（40）</td>
+          <td>第四週期</td>
+          <td>$\ce{CaO}$</td>
+          <td>$40 : 16 = 5 : 2$</td>
+          <td>不符</td>
+        </tr>
+        <tr>
+          <td>$\ce{Zn}$（65）</td>
+          <td>第四週期</td>
+          <td>$\ce{ZnO}$</td>
+          <td>$65 : 16$</td>
+          <td>不符</td>
+        </tr>
+        <tr>
+          <td>$\ce{Ga}$（70）</td>
+          <td>第四週期</td>
+          <td>$\ce{Ga2O3}$</td>
+          <td>$(70 \times 2) : (16 \times 3) = 140 : 48 = 35 : 12$</td>
+          <td>不符</td>
+        </tr>
+      </table>
+      <p>檢查週期與原子量條件：$\ce{Mg}$ 與 $\ce{Al}$ 同為第三週期元素，且甲（$\ce{Mg}=24$）的原子量小於乙（$\ce{Al}=27$），完全符合題意！</p>
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【學霸另解】第 10 題：克當量重法（無須預設化學式，直接鎖定價數與原子量）</div>
+      <p>在未知金屬價數（$+1, +2, +3$）時，可利用<strong>「每 $8\text{ g}$ 氧對應 $1\text{ mol }e^-$ 得失」</strong>（因 $\ce{O}$ 原子量 $16$、帶 $-2$ 價）直接求出金屬的<strong>克當量重 $E$</strong>（即每失去 $1\text{ mol }e^-$ 的金屬質量），再利用 $\text{原子量 } A_r = E \times \text{價數 } n$ 推論：</p>
+      <ul>
+        <li><strong>甲組金屬：</strong>$W_{\text{甲}} : W_{\ce{O}} = 3 : 2 = 12 : 8 \implies$ 甲的當量重 $E_{\text{甲}} = 12$。<br>
+            <ul>
+              <li>若為 $+1$ 價（$\ce{M2O}$）：原子量 $A_r = 12 \times 1 = 12$（此為非金屬碳 $\ce{C}$，表中無此元素）。</li>
+              <li>若為 $+2$ 價（$\ce{MO}$）：原子量 $A_r = 12 \times 2 = \mathbf{24} \implies$ <strong>對應表中 $\ce{Mg}$！</strong></li>
+              <li>若為 $+3$ 價（$\ce{M2O3}$）：原子量 $A_r = 12 \times 3 = 36$（表中無此元素）。</li>
+            </ul>
+        </li>
+        <li><strong>乙組金屬：</strong>$W_{\text{乙}} : W_{\ce{O}} = 9 : 8 \implies$ 乙的當量重 $E_{\text{乙}} = 9$。<br>
+            <ul>
+              <li>若為 $+1$ 價（$\ce{M2O}$）：原子量 $A_r = 9 \times 1 = 9$（表中無此元素）。</li>
+              <li>若為 $+2$ 價（$\ce{MO}$）：原子量 $A_r = 9 \times 2 = 18$（表中無此元素）。</li>
+              <li>若為 $+3$ 價（$\ce{M2O3}$）：原子量 $A_r = 9 \times 3 = \mathbf{27} \implies$ <strong>對應表中 $\ce{Al}$！</strong></li>
+            </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      【最終答案】<br>
+      8. (A)<br>
+      9. (B)(C)(E)<br>
+      10. 兩種金屬為 $\ce{Mg}$（甲、丙、丁、己）與 $\ce{Al}$（乙、戊）。<br>
+      推測依據：甲組金屬與氧質量比為 $3:2$（每 $8\text{ g}$ 氧結合 $12\text{ g}$ 金屬，當量重 $12$，為 $+2$ 價時原子量 $24$，即 $\ce{MgO}$ 中的 $\ce{Mg}$）；乙組金屬與氧質量比為 $9:8$（每 $8\text{ g}$ 氧結合 $9\text{ g}$ 金屬，當量重 $9$，為 $+3$ 價時原子量 $27$，即 $\ce{Al2O3}$ 中的 $\ce{Al}$）。且 $\ce{Mg}$ 與 $\ce{Al}$ 同為第三週期元素，甲（$\ce{Mg}$）原子量較小。
+    </div>
+  </div>
+
+  <!-- 第 11 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      11. 原子序 m 的原子 M，$\ce{M-}$ 核外有 a 個電子，原子序 n 的原子 N，$\ce{N^2+}$ 核外有 b 個電子，若 a＝b，則 m 與 n 的關係為下列何者？<br>
+      (A) m＝n－4　(B) m－n＝－3　(C) n－m＝2　(D) 1＋m＝n　(E) m＝n＋3
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】原子序、離子電荷與核外電子數關係</div>
+      <p>中性原子的核外電子數等於質子數（即原子序）。當形成離子時：</p>
+      <ul>
+        <li>陰離子 $\ce{M-}$（帶 $-1$ 電荷，代表得到 1 個電子）：核外電子數 $a = m + 1$。</li>
+        <li>陽離子 $\ce{N^2+}$（帶 $+2$ 電荷，代表失去 2 個電子）：核外電子數 $b = n - 2$。</li>
+      </ul>
+      <p>已知 $a = b$（等電子粒子）：</p>
+      $$m + 1 = n - 2 \implies m - n = -3$$
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法】實例代入秒殺法</div>
+      <p>直接拿最熟悉的 $10$ 電子等電子離子代入：設 $\ce{M-} = \ce{F-}$（$m = 9$，$a = 10$），$\ce{N^2+} = \ce{Mg^2+}$（$n = 12$，$b = 10$）。<br>
+      將 $m = 9, n = 12$ 代入選項：$m - n = 9 - 12 = -3$，秒選 <strong>(B)</strong>，絕對不會正負號移項看錯！</p>
+    </div>
+
+    <div class="ans-box">【最終答案】(B)</div>
+  </div>
+
+  <!-- 第 12 題 -->
+  <div class="q-card">
+    <div class="q-flex">
+      <div class="q-flex-main">
+        <div class="q-text">
+          12. 甲、乙、丙均為第二、三週期的元素，它們在週期表的位置如右圖。丙元素的原子序是甲元素原子序的 2 倍，則甲、乙、丙分別為何？<br>
+          (A) C、Al、P　(B) N、Si、S　(C) O、P、Cl　(D) F、S、Ar<br>
+          (E) Be、Na、Al
+        </div>
+      </div>
+      <div class="q-flex-side">
+        <!-- 原卷題目附圖（僅顯示甲、乙、丙） -->
+        <svg width="180" height="115" viewBox="0 0 180 115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="65" y="10" width="50" height="45" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <text x="90" y="38" fill="var(--svg-stroke)" font-size="18" font-weight="bold" text-anchor="middle">甲</text>
+          <rect x="15" y="55" width="50" height="45" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <text x="40" y="83" fill="var(--svg-stroke)" font-size="18" font-weight="bold" text-anchor="middle">乙</text>
+          <rect x="65" y="55" width="50" height="45" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <rect x="115" y="55" width="50" height="45" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <text x="140" y="83" fill="var(--svg-stroke)" font-size="18" font-weight="bold" text-anchor="middle">丙</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】短週期元素原子序差值關係</div>
+      <div class="q-flex">
+        <div class="q-flex-main">
+          <p>甲位於第二週期，乙、丙位於第三週期。設甲的原子序為 $x$：</p>
+          <ul>
+            <li>甲正下方同族元素的原子序為 $x + 8$。</li>
+            <li>乙在（甲正下方）左邊一格，故乙的原子序 $= (x + 8) - 1 = x + 7$。</li>
+            <li>丙在（甲正下方）右邊一格，故丙的原子序 $= (x + 8) + 1 = x + 9$。</li>
+          </ul>
+          <p>依題意「丙元素的原子序是甲元素原子序的 2 倍」：</p>
+          $$x + 9 = 2x \implies x = 9$$
+          <p>因此：<strong>甲</strong>為原子序 $9 \implies \ce{F}$（氟）、<strong>乙</strong>為原子序 $9 + 7 = 16 \implies \ce{S}$（硫）、<strong>丙</strong>為原子序 $9 + 9 = 18 \implies \ce{Ar}$（氬）。</p>
+        </div>
+        <div class="q-flex-side">
+          <svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="75" y="10" width="60" height="48" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="105" y="34" fill="var(--svg-stroke)" font-size="15" font-weight="bold" text-anchor="middle">甲 (x)</text>
+            <text x="105" y="51" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">9 F</text>
+
+            <rect x="15" y="58" width="60" height="48" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="45" y="82" fill="var(--svg-stroke)" font-size="14" font-weight="bold" text-anchor="middle">乙(x+7)</text>
+            <text x="45" y="99" fill="#16a34a" font-size="12" font-weight="bold" text-anchor="middle">16 S</text>
+
+            <rect x="75" y="58" width="60" height="48" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="105" y="86" fill="var(--text-muted)" font-size="13" text-anchor="middle">(x+8)</text>
+
+            <rect x="135" y="58" width="60" height="48" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="165" y="82" fill="var(--svg-stroke)" font-size="14" font-weight="bold" text-anchor="middle">丙(x+9)</text>
+            <text x="165" y="99" fill="#ef4444" font-size="12" font-weight="bold" text-anchor="middle">18 Ar</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ans-box">【最終答案】(D)</div>
+  </div>
+
+  <!-- 13~14 題組 -->
+  <div class="q-card">
+    <div class="q-group-header">
+      <div class="q-flex">
+        <div class="q-flex-main">
+          <strong>13、14 題為題組　【大滿貫第 4 回】</strong><br>
+          週期表中某 6 個元素相對位置如右圖所示，其中 a～f 代表原子序，甲～己代表元素符號，已知：<br>
+          ①甲為第二週期元素。<br>
+          ② 6 個元素的原子序總和為 60。<br>
+          試回答下列各題。
+        </div>
+        <div class="q-flex-side">
+          <svg width="240" height="120" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Row 1 -->
+            <rect x="10" y="15" width="55" height="42" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="37" y="42" fill="var(--svg-stroke)" font-size="16" font-weight="bold" text-anchor="middle">a 甲</text>
+            <rect x="65" y="15" width="55" height="42" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="92" y="42" fill="var(--svg-stroke)" font-size="16" font-weight="bold" text-anchor="middle">b 乙</text>
+            <rect x="120" y="15" width="55" height="42" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="147" y="42" fill="var(--svg-stroke)" font-size="16" font-weight="bold" text-anchor="middle">c 丙</text>
+            <rect x="175" y="15" width="55" height="42" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="202" y="42" fill="var(--svg-stroke)" font-size="16" font-weight="bold" text-anchor="middle">d 丁</text>
+            <!-- Row 2 -->
+            <rect x="10" y="57" width="55" height="42" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="37" y="84" fill="var(--svg-stroke)" font-size="16" font-weight="bold" text-anchor="middle">e 戊</text>
+            <rect x="120" y="57" width="55" height="42" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="147" y="84" fill="var(--svg-stroke)" font-size="16" font-weight="bold" text-anchor="middle">f 己</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-text">
+      13. 下列原子序的關係式，何者正確？<br>
+      (A) 2a＝e　(B) 2d＝f　(C) 2b＝a＋d　(D) 2f＝d＋e　(E) a＋b＋c＋d＝e＋f
+    </div>
+    <div class="q-text">
+      14. 下列關於此 6 個元素的敘述，哪些正確？（應選 2 項）<br>
+      (A)僅有 1 個元素為金屬<br>
+      (B)丙元素的某一同素異形體會破壞臭氧層<br>
+      (C)至少有 1 個元素為網狀固體<br>
+      (D)乙的氧化物與己的氧化物為造成酸雨的原因<br>
+      (E)丁為非常安定的元素，不易與其他原子反應
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】週期表定位與元素性質完整剖析</div>
+      <p><strong>步驟一：求出 $a \sim f$ 的原子序與元素身分</strong><br>
+      因為甲～丁為第二週期相鄰四元素，戊、己為第三週期對應同族元素，以 $a$ 表示各原子序：</p>
+      <ul>
+        <li>$b = a + 1$、$c = a + 2$、$d = a + 3$</li>
+        <li>$e = a + 8$、$f = c + 8 = a + 10$</li>
+      </ul>
+      <p>已知 6 個元素原子序總和為 60：</p>
+      $$a + (a+1) + (a+2) + (a+3) + (a+8) + (a+10) = 60$$
+      $$6a + 24 = 60 \implies 6a = 36 \implies \mathbf{a = 6}$$
+      <p>代入得 6 個元素的真實身分：</p>
+      <table class="chem-table">
+        <tr>
+          <th>代號</th>
+          <th>a 甲</th>
+          <th>b 乙</th>
+          <th>c 丙</th>
+          <th>d 丁</th>
+          <th>e 戊</th>
+          <th>f 己</th>
+        </tr>
+        <tr>
+          <th>原子序與元素</th>
+          <td>$6\text{ }\ce{C}$（碳）</td>
+          <td>$7\text{ }\ce{N}$（氮）</td>
+          <td>$8\text{ }\ce{O}$（氧）</td>
+          <td>$9\text{ }\ce{F}$（氟）</td>
+          <td>$14\text{ }\ce{Si}$（矽）</td>
+          <td>$16\text{ }\ce{S}$（硫）</td>
+        </tr>
+        <tr>
+          <th>分類與性質</th>
+          <td>非金屬（網狀固體）</td>
+          <td>非金屬（$\ce{NO_x}$ 致酸雨）</td>
+          <td>非金屬（$\ce{O2, O3}$）</td>
+          <td>鹵素（活性極強）</td>
+          <td>類金屬（網狀固體）</td>
+          <td>非金屬（$\ce{SO_x}$ 致酸雨）</td>
+        </tr>
+      </table>
+
+      <p><strong>第 13 題選項檢驗：</strong></p>
+      <ul>
+        <li>(A) $2a = 12 \neq e(14)$（錯）</li>
+        <li>(B) $2d = 18 \neq f(16)$（錯）</li>
+        <li>(C) $2b = 14$，而 $a + d = 6 + 9 = 15$（錯）</li>
+        <li>(D) $2f = 16 \times 2 = 32$，而 $d + e = 9 + 14 = 23$（錯）</li>
+        <li><strong>(E) $a + b + c + d = 6 + 7 + 8 + 9 = 30$，且 $e + f = 14 + 16 = 30$（正確！）</strong></li>
+      </ul>
+
+      <p><strong>第 14 題選項檢驗：</strong></p>
+      <ul>
+        <li>(A) 錯：$\ce{C, N, O, F, S}$ 為非金屬，$\ce{Si}$ 為類金屬（半導體），<strong>沒有任何一個是金屬元素</strong>。</li>
+        <li>(B) 錯：丙為氧（$\ce{O}$），其同素異形體為 $\ce{O2}$ 與臭氧 $\ce{O3}$；破壞臭氧層的是氟氯碳化物（CFCs）或氮氧化物 $\ce{NO_x}$，並非氧的同素異形體。</li>
+        <li><strong>(C) 正確：</strong>甲為碳（$\ce{C}$，鑽石、石墨皆為共價網狀固體），戊為矽（$\ce{Si}$，亦為共價網狀固體），故有 2 個元素可形成網狀固體。</li>
+        <li><strong>(D) 正確：</strong>乙為氮（氮氧化物 $\ce{NO_x}$ 溶於水形成硝酸型酸雨），己為硫（硫氧化物 $\ce{SO2, SO3}$ 溶於水形成亞硫酸/硫酸型酸雨），兩者皆為造成酸雨的主要原因。</li>
+        <li>(E) 錯：丁為氟（$\ce{F}$，原子序 9，鹵素），是活性極強、最容易與其他物質反應的非金屬元素（鈍氣 $\ce{Ne}$ 原子序為 10）。</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      【最終答案】13. (E)　｜　14. (C)(D)
+    </div>
+  </div>
+
+  <!-- 第 15 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      15. 在 80℃與 40℃時，硫酸銅對水的溶解度分別為 80 克/100 克水及 25 克/100 克水，則將 80℃的飽和溶液 900 克冷卻至 40℃時，可析出 $\ce{CuSO4\cdot 5H2O}$ 若干克？<br>
+      (莫耳質量：$\ce{CuSO4}$＝160 克)<br>
+      (A) 400　(B) 423　(C) 450　(D) 500　(E) 600
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】含結晶水晶體析出之溶質與溶劑守恆</div>
+      <p><strong>步驟一：求出 80℃ 飽和溶液 900 克中所含的 $\ce{CuSO4}$ 與 $\ce{H2O}$ 質量</strong><br>
+      80℃ 時溶解度為 $80\text{ g }\ce{CuSO4} / 100\text{ g }\ce{H2O}$，即每 $180\text{ g}$ 飽和溶液中含有 $80\text{ g }\ce{CuSO4}$ 與 $100\text{ g }\ce{H2O}$。<br>
+      故在 $900\text{ g}$ 飽和溶液中（剛好為 $180\text{ g}$ 的 $5$ 倍）：</p>
+      <ul>
+        <li>原有溶質 $W(\ce{CuSO4}) = 80 \times 5 = 400\text{ g}$</li>
+        <li>原有溶劑 $W(\ce{H2O}) = 100 \times 5 = 500\text{ g}$</li>
+      </ul>
+
+      <p><strong>步驟二：設冷卻至 40℃ 時析出 $\ce{CuSO4\cdot 5H2O}$ 晶體 $x\text{ g}$</strong><br>
+      計算結晶硫酸銅 $\ce{CuSO4\cdot 5H2O}$ 的式量 $= 160 + 5 \times 18 = 250$。整理冷卻前後的溶質、溶劑質量變化表：</p>
+      <table class="chem-table">
+        <tr>
+          <th>項目</th>
+          <th>無水溶質 $\ce{CuSO4}$ (g)</th>
+          <th>溶劑水 $\ce{H2O}$ (g)</th>
+          <th>總質量 (g)</th>
+          <th>$\ce{CuSO4} : \ce{H2O}$ 質量比</th>
+        </tr>
+        <tr>
+          <td>80℃ 原飽和溶液</td>
+          <td>$400$</td>
+          <td>$500$</td>
+          <td>$900$</td>
+          <td>$80 : 100$</td>
+        </tr>
+        <tr>
+          <td>析出 $\ce{CuSO4\cdot 5H2O}$ 晶體</td>
+          <td>$\d -\frac{160}{250}x = -\frac{16}{25}x$</td>
+          <td>$\d -\frac{90}{250}x = -\frac{9}{25}x$</td>
+          <td>$-x$</td>
+          <td>$160 : 90 = 16 : 9$</td>
+        </tr>
+        <tr>
+          <td>40℃ 剩餘飽和溶液</td>
+          <td>$\d 400 - \frac{16}{25}x$</td>
+          <td>$\d 500 - \frac{9}{25}x$</td>
+          <td>$900 - x$</td>
+          <td>$25 : 100 = 1 : 4$</td>
+        </tr>
+      </table>
+
+      <p><strong>步驟三：利用 40℃ 飽和溶液的溶解度列式</strong></p>
+      $$\d \frac{\text{剩餘溶質 }\ce{CuSO4}}{\text{剩餘溶劑 }\ce{H2O}} = \frac{400 - \frac{16}{25}x}{500 - \frac{9}{25}x} = \frac{25}{100} = \frac{1}{4}$$
+      $$4\left(400 - \frac{16}{25}x\right) = 500 - \frac{9}{25}x \implies 1600 - \frac{64}{25}x = 500 - \frac{9}{25}x \implies 1100 = \frac{55}{25}x \implies \mathbf{x = 500\text{ g}}$$
+
+      <p><strong>✅ 質量守恆與溶解度驗算：</strong><br>
+      當析出 $500\text{ g }\ce{CuSO4\cdot 5H2O}$ 時，晶體帶走無水 $\ce{CuSO4} = 500 \times \d\frac{160}{250} = 320\text{ g}$，帶走結晶水 $= 500 \times \d\frac{90}{250} = 180\text{ g}$。<br>
+      剩餘溶液中含有 $\ce{CuSO4} = 400 - 320 = 80\text{ g}$，含有水 $= 500 - 180 = 320\text{ g}$，則 $\d\frac{80}{320} \times 100 = 25\text{ g}/100\text{ g}$ 水，完美符合 40℃ 溶解度！</p>
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法】十字交乘法（重量百分濃度秒殺）</div>
+      <p><strong>適用條件：</strong>高溫飽和溶液分裂為「低溫飽和溶液」與「結晶水合物固體」兩個相，全系統 $\ce{CuSO4}$ 質量守恆。<br>
+      計算三者的無水 $\ce{CuSO4}$ 重量百分濃度：</p>
+      <ul>
+        <li>40℃ 飽和溶液：$w_1 = \d\frac{25}{125} = \frac{1}{5} = 20\%$</li>
+        <li>80℃ 原飽和溶液：$w_{\text{原}} = \d\frac{80}{180} = \frac{4}{9}$</li>
+        <li>$\ce{CuSO4\cdot 5H2O}$ 晶體：$w_2 = \d\frac{160}{250} = \frac{16}{25} = 64\%$</li>
+      </ul>
+      <p>由十字交乘法求「40℃ 飽和溶液」與「析出晶體」的質量比：<br>
+      $$\d W_{\text{40℃液}} : W_{\text{晶體}} = \left(\frac{16}{25} - \frac{4}{9}\right) : \left(\frac{4}{9} - \frac{1}{5}\right) = \frac{44}{225} : \frac{11}{45} = 44 : 55 = 4 : 5$$
+      總質量 $900\text{ g}$ 按 $4 : 5$ 分配，析出晶體質量 $= 900 \times \d\frac{5}{4+5} = \mathbf{500\text{ g}}$！</p>
+    </div>
+
+    <div class="ans-box">【最終答案】(D)</div>
+  </div>
+
+  <!-- 第 16 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      16. 桌上有兩杯溫度相同的溶液，分別是(甲)200 克硝酸鉀飽和溶液及(乙)500 克硝酸鉀飽和溶液，某生想要讓兩杯析出等質量的晶體，下列操作何者可行？(應選 2 項)<br>
+      (A)降溫至相同溫度<br>
+      (B)甲杯降溫至 5℃，乙杯降溫至 2℃<br>
+      (C)兩杯皆蒸發到剩 100 克溶液<br>
+      (D)甲杯蒸發到剩 100 克溶液，乙杯蒸發到剩 400 克溶液<br>
+      (E)兩杯皆蒸發掉 20 克的溶劑
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】飽和溶液析出晶體之定量公式分析</div>
+      <p>對於不含結晶水的飽和溶液（如 $\ce{KNO3(aq)}$，設在原溫度下溶解度為 $S\text{ g}/100\text{ g}$ 水），析出晶體的兩大定量公式為：</p>
+      <ol>
+        <li><strong>恆溫蒸發析出量：</strong>$\Delta W_{\text{析出}} = S \times \d\frac{\text{蒸發水量}}{100}$（與原溶液總量無關，僅取決於蒸發掉的水量！）</li>
+        <li><strong>降溫結晶析出量：</strong>$\Delta W_{\text{析出}} = \Delta S \times \d\frac{\text{杯中水量}}{100}$（其中 $\Delta S = S_{\text{高溫}} - S_{\text{低溫}}$）</li>
+      </ol>
+      <p>甲（$200\text{ g}$）與乙（$500\text{ g}$）為<strong>同溫下的飽和溶液</strong>，故乙杯的水量 $W_{\text{水,乙}}$ 為甲杯水量 $W_{\text{水,甲}}$ 的 $2.5$ 倍。逐一檢驗選項：</p>
+      <ul>
+        <li><strong>(A) 錯誤：</strong>降溫至相同溫度時，兩杯的 $\Delta S$ 相同；但因 $W_{\text{水,乙}} = 2.5 W_{\text{水,甲}}$，故乙杯析出晶體質量為甲杯的 $2.5$ 倍。</li>
+        <li><strong>(B) 錯誤：</strong>$\ce{KNO3}$ 溶解度隨溫度下降而減小。乙杯降溫至 $2^\circ\text{C}$ 比甲杯降溫至 $5^\circ\text{C}$ 的降溫幅度更大（即 $\Delta S_{\text{乙}} > \Delta S_{\text{甲}}$），且乙杯水量又是甲杯的 $2.5$ 倍，因此<strong>乙杯析出量 $> 2.5$ 倍甲杯析出量</strong>，不可能相等！（必須讓水量較少的甲杯降到更低溫度才可能相等）。</li>
+        <li><strong>(C) 錯誤：</strong>甲杯由 $200\text{ g}$ 蒸發到剩 $100\text{ g}$ 溶液（減少 $100\text{ g}$ 飽和溶液）；乙杯由 $500\text{ g}$ 蒸發到剩 $100\text{ g}$ 溶液（減少 $400\text{ g}$ 飽和溶液），乙杯析出量為甲杯的 $4$ 倍。</li>
+        <li><strong>(D) 正確：</strong>定溫蒸發後，剩餘的溶液依然是該溫度下的飽和溶液。甲杯減少的飽和溶液質量 $= 200 - 100 = 100\text{ g}$，乙杯減少的飽和溶液質量 $= 500 - 400 = 100\text{ g}$。兩杯減少了相同質量的同溫飽和溶液（代表蒸發掉等量的水並析出等量的溶質），故<strong>析出晶體質量必相等</strong>！</li>
+        <li><strong>(E) 正確：</strong>由公式 (1)，兩杯皆定溫蒸發掉 $20\text{ g}$ 的溶劑（水），析出晶體皆為 $S \times \d\frac{20}{100}\text{ g}$，故<strong>兩杯析出的晶體質量必完全相等</strong>！</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">【最終答案】(D)(E)</div>
+  </div>
+
+  <!-- 第 17 題 -->
+  <div class="q-card">
+    <div class="q-text">
+      17. 於 0.6 M 300.0mL 之 NaCl 水溶液中，加入 1.0 M $\ce{AgNO3}$ 水溶液 x mL，已知 x 小於 400；靜置待沉澱析出後，測知混合液中 $[\ce{NO3-}]＝0.4\text{M}$，則下列敘述哪些正確？（應選 3 項）　【大滿貫第 4 回】<br>
+      (A) x＝200.0　(B)該沉澱為黃色　(C)沉澱物為 $\ce{NaNO3}$<br>
+      (D)本反應中 NaCl 為限量試劑　(E)若完全沉澱可得 0.18 mol 之沉澱
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】旁觀離子稀釋計算與沉澱化學計量</div>
+      <p>混合時發生沉澱反應：$\ce{Ag+(aq) + Cl-(aq) -> AgCl(s) v}$，而 $\ce{Na+}$ 與 $\ce{NO3-}$ 為<strong>旁觀離子（不參與反應）</strong>。</p>
+      <ul>
+        <li><strong>(A) 正確：</strong>假設混合後溶液體積具加成性，總體積為 $(300.0 + x)\text{ mL}$。利用旁觀離子 $\ce{NO3-}$ 莫耳數守恆求 $x$：<br>
+            $$\d [\ce{NO3-}] = \frac{1.0 \times x}{300.0 + x} = 0.4 \implies x = 120.0 + 0.4x \implies 0.6x = 120.0 \implies \mathbf{x = 200.0}$$</li>
+        <li><strong>(B) 錯誤：</strong>沉澱物為氯化銀 $\ce{AgCl(s)}$，顏色為<strong>白色</strong>（$\ce{AgBr}$ 淡黃色、$\ce{AgI}$ 黃色）。</li>
+        <li><strong>(C) 錯誤：</strong>沉澱物為 <strong>$\ce{AgCl}$</strong>，$\ce{NaNO3}$ 易溶於水不沉澱。</li>
+        <li><strong>(D)(E) 皆正確：</strong>列出反應前後莫耳數變化表（ICE 表）：
+          <table class="chem-table">
+            <tr>
+              <th>反應式</th>
+              <th>$\ce{Ag+(aq)}$</th>
+              <th>$+$</th>
+              <th>$\ce{Cl-(aq)}$</th>
+              <th>$\ce{->}$</th>
+              <th>$\ce{AgCl(s) v}$</th>
+            </tr>
+            <tr>
+              <td><strong>初（mol）</strong></td>
+              <td>$1.0 \times 0.200 = 0.20$</td>
+              <td></td>
+              <td>$0.6 \times 0.300 = \mathbf{0.18}$（限量）</td>
+              <td></td>
+              <td>$0$</td>
+            </tr>
+            <tr>
+              <td><strong>變（mol）</strong></td>
+              <td>$-0.18$</td>
+              <td></td>
+              <td>$-0.18$</td>
+              <td></td>
+              <td>$+0.18$</td>
+            </tr>
+            <tr>
+              <td><strong>末（mol）</strong></td>
+              <td>$0.02$</td>
+              <td></td>
+              <td>$0$</td>
+              <td></td>
+              <td>$\mathbf{0.18}$</td>
+            </tr>
+          </table>
+          因為 $0.18 < 0.20$，故 <strong>$\ce{NaCl}$ 為限量試劑</strong>，完全沉澱可得 <strong>$0.18\text{ mol}$ 之 $\ce{AgCl}$ 沉澱</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">【最終答案】(A)(D)(E)</div>
+  </div>
+
+  <!-- 18~20 題組 -->
+  <div class="q-card">
+    <div class="q-group-header">
+      <div class="q-flex">
+        <div class="q-flex-main">
+          <strong>18〜20 題為題組【大滿貫第 4 回】</strong><br>
+          在 25℃時，進行下列實驗操作：<br>
+          ①取不含結晶水且不揮發的某化合物若干克，完全溶於水。<br>
+          ②將上述不飽和溶液分成甲、乙、丙三等份。<br>
+          ③以不同時間分別加熱此三溶液後，再降溫回到 25 ℃ 。<br>
+          ④分別量測此三個溶液減少的質量與析出固體的質量，資料如右上表。
+        </div>
+        <div class="q-flex-side">
+          <table class="chem-table">
+            <tr>
+              <th></th>
+              <th>甲</th>
+              <th>乙</th>
+              <th>丙</th>
+            </tr>
+            <tr>
+              <th>減少質量(克)</th>
+              <td>10</td>
+              <td>20</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <th>析出固體質量(克)</th>
+              <td>a</td>
+              <td>3</td>
+              <td>c</td>
+            </tr>
+            <tr>
+              <td colspan="4" style="text-align:center;">註：a ≠ 0</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-text">
+      18. 在操作③完成後，哪些溶液為飽和溶液？<br>
+      (A)僅甲溶液　(B)僅丙溶液　(C)僅甲、乙兩溶液　(D)僅乙、丙兩溶液<br>
+      (E)三個溶液皆為飽和溶液
+    </div>
+    <div class="q-text">
+      19. 下列關於本實驗之敘述，哪些正確？(應選 2 項)<br>
+      (A)此化合物必為電解質　(B)此化合物必為離子化合物<br>
+      (C)此化合物溶於水必為吸熱反應　(D)量測析出固體時，必須烘乾再稱重<br>
+      (E)加熱溶液時，可用燒杯盛裝，但不可用量筒盛裝
+    </div>
+    <div class="q-text">
+      20. 由操作④所得的數據表，試求 a＋c 之值，列出計算式並說明理由。
+    </div>
+
+    <div class="sol-regular">
+      <div class="sol-title">📘 【正規詳解】等間隔減量結晶之線性關係推導</div>
+      <!-- 雙視覺化圖表：左為平行分組實驗流程圖，右為析出固體與減少質量線性關係圖 -->
+      <div class="svg-container">
+        <svg width="780" height="270" viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Panel: Parallel Experiment Diagram -->
+          <text x="195" y="20" fill="var(--svg-stroke)" font-size="13" font-weight="bold" text-anchor="middle">【實驗操作②～④：分成三等份各自加熱後降溫回 25℃】</text>
+
+          <!-- Original Solution Box -->
+          <rect x="10" y="95" width="95" height="90" rx="6" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="10" y1="120" x2="105" y2="120" stroke="#2563eb" stroke-width="2"/>
+          <text x="57" y="145" fill="var(--svg-stroke)" font-size="11.5" font-weight="bold" text-anchor="middle">原不飽和液</text>
+          <text x="57" y="165" fill="var(--text-muted)" font-size="11" text-anchor="middle">(分成三等份)</text>
+
+          <!-- Branching Arrows -->
+          <!-- To 甲 -->
+          <path d="M 105,120 L 135,60 L 185,60" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <polygon points="185,60 177,56 177,64" fill="var(--svg-stroke)"/>
+          <text x="148" y="48" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">減少 10 g</text>
+
+          <!-- To 乙 -->
+          <line x1="105" y1="140" x2="185" y2="140" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <polygon points="185,140 177,136 177,144" fill="var(--svg-stroke)"/>
+          <text x="145" y="132" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">減少 20 g</text>
+
+          <!-- To 丙 -->
+          <path d="M 105,160 L 135,220 L 185,220" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <polygon points="185,220 177,216 177,224" fill="var(--svg-stroke)"/>
+          <text x="148" y="210" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">減少 30 g</text>
+
+          <!-- Beaker 甲 -->
+          <rect x="190" y="32" width="110" height="56" rx="5" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="225,86 265,86 245,76" fill="#d97706"/>
+          <text x="245" y="52" fill="var(--svg-stroke)" font-size="12" font-weight="bold" text-anchor="middle">甲 (25℃飽和)</text>
+          <text x="245" y="70" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="middle">析出 a g (a≠0)</text>
+
+          <!-- Beaker 乙 -->
+          <rect x="190" y="112" width="110" height="56" rx="5" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="218,166 272,166 245,152" fill="#d97706"/>
+          <text x="245" y="132" fill="var(--svg-stroke)" font-size="12" font-weight="bold" text-anchor="middle">乙 (25℃飽和)</text>
+          <text x="245" y="150" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="middle">析出 3 g</text>
+
+          <!-- Beaker 丙 -->
+          <rect x="190" y="192" width="110" height="56" rx="5" fill="var(--card-bg)" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="210,246 280,246 245,228" fill="#d97706"/>
+          <text x="245" y="212" fill="var(--svg-stroke)" font-size="12" font-weight="bold" text-anchor="middle">丙 (25℃飽和)</text>
+          <text x="245" y="230" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="middle">析出 c g</text>
+
+          <!-- Comparison Brackets between 甲, 乙, 丙 -->
+          <path d="M 305,60 L 325,60 L 325,135 L 305,135" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <text x="330" y="92" fill="#16a34a" font-size="11" font-weight="bold" text-anchor="start">多減少 10 g</text>
+          <text x="330" y="108" fill="#16a34a" font-size="11" font-weight="bold" text-anchor="start">析出 +(3-a) g</text>
+
+          <path d="M 305,145 L 325,145 L 325,220 L 305,220" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <text x="330" y="177" fill="#16a34a" font-size="11" font-weight="bold" text-anchor="start">多減少 10 g</text>
+          <text x="330" y="193" fill="#16a34a" font-size="11" font-weight="bold" text-anchor="start">析出 +(c-3) g</text>
+
+          <!-- Divider -->
+          <line x1="425" y1="15" x2="425" y2="255" stroke="var(--border-color)" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+          <!-- Right Panel: Linear Graph -->
+          <text x="605" y="20" fill="var(--svg-stroke)" font-size="13" font-weight="bold" text-anchor="middle">【析出固體質量 vs. 減少質量 線性關係圖】</text>
+          <!-- Axes -->
+          <line x1="475" y1="220" x2="755" y2="220" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <line x1="475" y1="220" x2="475" y2="40" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <!-- Axis Labels -->
+          <text x="615" y="255" fill="var(--svg-stroke)" font-size="12" font-weight="bold" text-anchor="middle">溶液減少質量 x (g)</text>
+          <text x="442" y="130" fill="var(--svg-stroke)" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 442,130)">析出固體質量 y (g)</text>
+
+          <!-- X ticks: 0=475, 10=555, 20=635, 30=715 -->
+          <text x="475" y="236" fill="var(--svg-stroke)" font-size="11.5" text-anchor="middle">0</text>
+          <line x1="555" y1="215" x2="555" y2="220" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="555" y="236" fill="var(--svg-stroke)" font-size="11.5" text-anchor="middle">10</text>
+          <line x1="635" y1="215" x2="635" y2="220" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="635" y="236" fill="var(--svg-stroke)" font-size="11.5" text-anchor="middle">20</text>
+          <line x1="715" y1="215" x2="715" y2="220" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="715" y="236" fill="var(--svg-stroke)" font-size="11.5" text-anchor="middle">30</text>
+
+          <!-- Y ticks: a=180, 3=130, c=80 -->
+          <line x1="470" y1="180" x2="475" y2="180" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="466" y="184" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="end">a</text>
+          <line x1="470" y1="130" x2="475" y2="130" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="466" y="134" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="end">3</text>
+          <line x1="470" y1="80" x2="475" y2="80" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="466" y="84" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="end">c</text>
+
+          <!-- Dashed grid lines -->
+          <line x1="475" y1="180" x2="555" y2="180" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="555" y1="180" x2="555" y2="220" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="475" y1="130" x2="635" y2="130" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="635" y1="130" x2="635" y2="220" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="475" y1="80" x2="715" y2="80" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="715" y1="80" x2="715" y2="220" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+          <!-- Piecewise Linear Plot: (475,220) to saturation intercept (507,220), then collinear through (555,180), (635,130), (715,80) -->
+          <line x1="475" y1="220" x2="507" y2="220" stroke="#64748b" stroke-width="3.5"/>
+          <line x1="507" y1="220" x2="739" y2="65" stroke="#ef4444" stroke-width="3"/>
+
+          <!-- Points -->
+          <circle cx="507" cy="220" r="4" fill="#16a34a"/>
+          <circle cx="555" cy="180" r="5" fill="#d97706"/>
+          <circle cx="635" cy="130" r="5" fill="#2563eb"/>
+          <circle cx="715" cy="80" r="5" fill="#d97706"/>
+
+          <!-- Point Labels -->
+          <text x="510" y="208" fill="#16a34a" font-size="10.5" font-weight="bold" text-anchor="middle">恰飽和點</text>
+          <text x="550" y="168" fill="var(--svg-stroke)" font-size="11.5" font-weight="bold" text-anchor="end">甲(10, a)</text>
+          <text x="630" y="118" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="end">乙(20, 3) 中點</text>
+          <text x="710" y="68" fill="var(--svg-stroke)" font-size="11.5" font-weight="bold" text-anchor="end">丙(30, c)</text>
+        </svg>
+      </div>
+
+      <p><strong>第 18 題：</strong><br>
+      注意表格下方最關鍵的條件：<strong>「註：$a \neq 0$」</strong>！<br>
+      這代表甲溶液在減少質量 $10\text{ g}$ 並降溫回 25℃ 後，<strong>已經有固體析出（$a > 0$）</strong>。只要杯中有未溶解的溶質固體與溶液共存，該溶液必定已達到<strong>飽和狀態</strong>！而乙、丙減少更多質量，析出更多固體，當然也維持在相同溫度的飽和狀態。故<strong>三個溶液皆為飽和溶液</strong>，選 <strong>(E)</strong>。</p>
+
+      <p><strong>第 19 題：</strong></p>
+      <ul>
+        <li>(A)(B)(C) 皆錯誤：題幹僅說明該化合物「不含結晶水且不揮發、完全溶於水」，它可能是非電解質／分子化合物（如蔗糖、葡萄糖、尿素），且溶解熱可能為吸熱或放熱，無法由此實驗斷定。</li>
+        <li><strong>(D) 正確（符合高中實驗預期）：</strong>量測析出固體質量時，應以適當方式除去表面附著的母液（水分），並乾燥至恆重後稱量；若該固體受熱不會分解，即可使用烘乾法再稱重，避免附著水分造成質量高估。</li>
+        <li><strong>(E) 正確：</strong>加熱溶液時可使用燒杯（墊陶瓷纖維網），但<strong>量筒為精密量測體積之容器，絕對不可加熱或盛裝熱溶液</strong>，以免玻璃熱脹冷縮變形影響刻度準確度甚至破裂。</li>
+      </ul>
+
+      <p><strong>第 20 題（嚴謹定義與線性推導）：</strong><br>
+      首先明確定義題目中的「減少質量」：不論是指<strong>「液相溶液質量的總減少量」</strong>或是<strong>「蒸發掉的水量」</strong>（以下採用「液相溶液質量減少量」之定義進行推導，兩種定義勿混用）：<br>
+      因為 $a \neq 0$，甲溶液已在 25℃ 達到飽和；乙、丙進一步減少質量，也都維持在 25℃ 的飽和狀態。<br>
+      <strong>同溫度下，飽和溶液的組成比例固定。因此，在飽和狀態下，每減少相同質量的液相溶液，析出的溶質質量也相同：</strong></p>
+      <ul>
+        <li>比較甲與乙：液相溶液質量多減少了 $20 - 10 = 10\text{ g}$，析出固體增加了 $(3 - a)\text{ g}$。</li>
+        <li>比較乙與丙：液相溶液質量亦多減少了 $30 - 20 = 10\text{ g}$，析出固體增加了 $(c - 3)\text{ g}$。</li>
+      </ul>
+      <p>兩次的液相溶液質量減少量相同（皆為 $10\text{ g}$），且都在飽和狀態下進行，因此析出固體的增加量必相等：</p>
+      $$3 - a = c - 3 \implies \mathbf{a + c = 6}$$
+    </div>
+
+    <div class="sol-pro">
+      <div class="sol-title">⚡ 【快速判斷法 / 幾何視角】三點共線與「等差中項」秒殺法</div>
+      <p>如上方【線性關係圖】所示，一旦溶液進入飽和狀態（越過 $x$ 軸上的恰飽和截距點），析出固體質量 $y$ 與溶液減少質量 $x$ 即呈<strong>嚴格線性關係（斜率固定）</strong>：<br>
+      因此，圖上的 <strong>甲 $(10, a)$、乙 $(20, 3)$、丙 $(30, c)$ 三點必共線</strong>！<br>
+      當橫座標 $x$ 成等差數列（$10, 20, 30$，等間隔為 $10\text{ g}$）時，縱座標析出固體質量 $y$（$a, 3, c$）必然也成<strong>「等差數列」</strong>！<br>
+      中間項乙的析出量 $3\text{ g}$ 即為 $a$ 與 $c$ 的<strong>等差中項</strong>：<br>
+      $$\d \frac{a + c}{2} = 3 \implies \mathbf{a + c = 2 \times 3 = 6}$$
+      <em>（註：因為原溶液最初為不飽和，需先減少一部分質量才會到達恰飽和截距點，故前 $10\text{ g}$ 的析出量 $a$ 必小於後 $10\text{ g}$ 的析出增量 $3-a$，可得 $0 < a < 1.5$；雖然無法單獨求出 $a$ 與 $c$，但兩者之和恆為 $6$！）</em></p>
+    </div>
+
+    <div class="ans-box">
+      【最終答案】<br>
+      18. (E)<br>
+      19. (D)(E)<br>
+      20. $a + c = 6$<br>
+      計算式與理由：因 $a \neq 0$，甲、乙、丙三溶液在 25℃ 下皆已達飽和狀態。同溫下飽和溶液組成比例固定，每多減少 $10\text{ g}$ 質量（甲與乙相差 $20-10=10\text{ g}$；乙與丙相差 $30-20=10\text{ g}$），所增加析出的固體質量必相同（即 $(10,a)$、$(20,3)$、$(30,c)$ 三點共線成等差數列），故 $3 - a = c - 3$，整理得 $a + c = 6$。
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function setTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }
+  function printDoc() {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise().then(() => {
+        window.print();
+      });
+    } else {
+      window.print();
+    }
+  }
+</script>
+</body>
+</html>
