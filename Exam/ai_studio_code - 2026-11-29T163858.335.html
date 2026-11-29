@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中山女高 115 學年度高三數甲(上) 第二次期中考 — 手寫草稿觀念與錯題深度檢討報告</title>
+
+<!-- MathJax 3 Configuration -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    macros: {
+      d: '\\displaystyle'
+    }
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<style>
+  :root {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --accent-primary: #1e40af;
+
+    /* Review Specific Colors */
+    --sol-reg-bg: #eff6ff;
+    --sol-reg-border: #2563eb;
+    --sol-alt-bg: #fffbeb;
+    --sol-alt-border: #d97706;
+    --tip-bg: #fef2f2;
+    --tip-border: #dc2626;
+    --ans-bg: #f0fdf4;
+    --ans-border: #16a34a;
+
+    --badge-err-bg: #fee2e2;
+    --badge-err-text: #991b1b;
+    --badge-warn-bg: #fef3c7;
+    --badge-warn-text: #92400e;
+    --badge-ok-bg: #dcfce7;
+    --badge-ok-text: #166534;
+
+    --svg-bg: #ffffff;
+    --svg-stroke: #1e293b;
+  }
+
+  body.dark-mode {
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --accent-primary: #60a5fa;
+
+    --sol-reg-bg: #172554;
+    --sol-reg-border: #3b82f6;
+    --sol-alt-bg: #451a03;
+    --sol-alt-border: #f59e0b;
+    --tip-bg: #450a0a;
+    --tip-border: #ef4444;
+    --ans-bg: #052e16;
+    --ans-border: #22c55e;
+
+    --badge-err-bg: #7f1d1d;
+    --badge-err-text: #fecaca;
+    --badge-warn-bg: #78350f;
+    --badge-warn-text: #fde68a;
+    --badge-ok-bg: #14532d;
+    --badge-ok-text: #bbf7d0;
+
+    --svg-bg: #0f172a;
+    --svg-stroke: #f1f5f9;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 72px 16px 48px 16px;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.75;
+    font-size: 16px;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  .toolbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+
+  .toolbar-title { font-weight: 700; font-size: 0.95rem; color: #e2e8f0; }
+  .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn-tool {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-tool:hover { background: #475569; transform: translateY(-1px); }
+  .btn-tool.active { background: #2563eb; border-color: #60a5fa; }
+
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  /* Header & Score Diagnostic Dashboard */
+  .exam-header {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-top: 6px solid #dc2626;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .exam-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 8px 0;
+    color: var(--accent-primary);
+  }
+
+  .exam-subtitle {
+    text-align: center;
+    font-weight: 700;
+    color: #dc2626;
+    margin: 0 0 16px 0;
+    font-size: 1.08rem;
+  }
+
+  .diag-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    margin-top: 12px;
+  }
+
+  .diag-table th, .diag-table td {
+    border: 1px solid var(--border-color);
+    padding: 9px 12px;
+    text-align: left;
+  }
+
+  .diag-table th {
+    background: var(--sol-reg-bg);
+    font-weight: 700;
+  }
+
+  .section-banner {
+    background: var(--bg-card);
+    border-left: 6px solid var(--accent-primary);
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 28px 0 16px 0;
+  }
+
+  .section-title { font-size: 1.15rem; font-weight: 800; margin: 0; }
+
+  /* Question Review Card */
+  .q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .q-card.card-error {
+    border: 2px solid #ef4444;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .q-num-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .badge-err { background: var(--badge-err-bg); color: var(--badge-err-text); }
+  .badge-warn { background: var(--badge-warn-bg); color: var(--badge-warn-text); }
+  .badge-ok { background: var(--badge-ok-bg); color: var(--badge-ok-text); }
+
+  .ans-compare {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    background: var(--bg-body);
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+  }
+
+  /* Review Boxes following System Specification */
+  .tip-box {
+    background: var(--tip-bg);
+    border: 2px solid var(--tip-border);
+    border-left: 8px solid var(--tip-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 12px;
+  }
+
+  .sol-box {
+    background: var(--sol-reg-bg);
+    border-left: 5px solid var(--sol-reg-border);
+    border-radius: 6px;
+    padding: 15px 18px;
+    margin-top: 12px;
+  }
+
+  .alt-box {
+    background: var(--sol-alt-bg);
+    border-left: 5px solid var(--sol-alt-border);
+    border-radius: 6px;
+    padding: 15px 18px;
+    margin-top: 12px;
+  }
+
+  .ans-box {
+    background: var(--ans-bg);
+    border: 2px solid var(--ans-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .box-header {
+    font-weight: 800;
+    font-size: 0.96rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tip-box .box-header { color: var(--tip-border); }
+  .sol-box .box-header { color: var(--sol-reg-border); }
+  .alt-box .box-header { color: var(--sol-alt-border); }
+
+  .aux-svg-wrap {
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--svg-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .svg-caption {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11pt;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .toolbar { display: none !important; }
+    .container { max-width: 100%; }
+    .q-card {
+      page-break-inside: auto;
+      border: 1px solid #94a3b8;
+      box-shadow: none;
+      margin-bottom: 16px;
+    }
+    .tip-box {
+      border: 3px solid #000000 !important;
+      border-left: 10px solid #000000 !important;
+      page-break-inside: avoid;
+    }
+    .ans-box {
+      border: 4px double #000000 !important;
+      page-break-inside: avoid;
+    }
+    .sol-box, .alt-box, .aux-svg-wrap {
+      page-break-inside: avoid;
+    }
+    strong {
+      font-weight: 800 !important;
+      text-decoration: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Interactive Toolbar -->
+<div class="toolbar">
+  <div class="toolbar-title">中山女高 115 學年度高三數甲(上) 第二次期中考 — 草稿觀念與錯題檢討報告</div>
+  <div class="toolbar-actions">
+    <button class="btn-tool active" id="btn-light" onclick="setMode('light')">📄 預設好讀</button>
+    <button class="btn-tool" id="btn-dark" onclick="setMode('dark')">🌙 護眼暗色</button>
+    <button class="btn-tool" onclick="handlePrint()">🖨️ 立即列印 (Ctrl+P)</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Executive Diagnostic Header -->
+  <div class="exam-header">
+    <h1 class="exam-title">臺北市立中山女子高級中學 115 學年度第 1 學期第二次期中考 高三數學甲(上)</h1>
+    <p class="exam-subtitle">🩺 考卷手寫草稿觀念盲點 ＆ 答案卷失分深度診斷報告（依題號逐題檢討）</p>
+
+    <div>
+      <strong>📊 成績結構總覽：實得 81 分 ／ 滿分 100 分（共失 19 分）</strong>
+      <table class="diag-table">
+        <thead>
+          <tr>
+            <th>失分題號</th>
+            <th>題型與扣分</th>
+            <th>考場作答 vs 標準答案</th>
+            <th>手寫草稿核心盲點摘要</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第 2 題</strong></td>
+            <td>單選題（<strong>-7 分</strong>）</td>
+            <td>作答：<code>(2)</code> ／ 正解：<code>(4)</code></td>
+            <td>忘記牛頓法迭代公式，草稿誤寫 $a_1 = f'(a_0)$，並將選項通分為 $\frac{9}{6}, \frac{10}{6}$ 後盲猜 (2) $\frac{5}{3}$。</td>
+          </tr>
+          <tr>
+            <td><strong>第 4 題</strong></td>
+            <td>多選題（<strong>-3 分</strong>）</td>
+            <td>作答：<code>124</code> ／ 正解：<code>1245</code><br><small>（答案卷之 <code>5</code> 為考後補寫於紅斜線上）</small></td>
+            <td>(1)~(4) 推導極佳，但卡在 (5) $b^2 > 4ac$（打問號），考場沒想到可作水平線 $y = d$ 消去 $d$。</td>
+          </tr>
+          <tr>
+            <td><strong>第 5 題</strong></td>
+            <td>多選題（<strong>-3 分</strong>）</td>
+            <td>作答：<code>13</code> ／ 正解：<code>135</code><br><small>（答案卷之 <code>5</code> 為考後補寫於紅斜線上）</small></td>
+            <td>草稿藍筆<strong>把 $y=f'(x)$ 與 $y=f(x)$ 圖形畫反</strong>（正負號標成 $+|-|+$），導致誤判 (5) 實根個數。</td>
+          </tr>
+          <tr>
+            <td><strong>第 15 題</strong></td>
+            <td>填充題（<strong>-6 分</strong>）</td>
+            <td>作答：<code>2</code> ／ 正解：<code>32/27</code></td>
+            <td>僅標出邊長 $x, 1-x, a$，未列出 $\triangle XYZ$ 面積代數式，直接用左方分割圖猜測端點特殊值 <code>2</code>。</td>
+          </tr>
+          <tr>
+            <td><strong>第 6、9 題</strong></td>
+            <td>隱性風險（<strong>扣 0 分</strong>）</td>
+            <td>作答完全正確，但草稿解法具高風險</td>
+            <td>第 6(5) 題代 $x=2, \frac{3}{2}, \frac{4}{3}$ 無法證明可微；第 9 題起初有理化分子導致根號內變 $\sqrt{x^3+4x^2}$ 險些算崩。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== 一、單選題檢討 ==================== -->
+  <div class="section-banner">
+    <h2 class="section-title">一、單選題草稿與作答檢討（第 1 題 ～ 第 2 題）</h2>
+  </div>
+
+  <!-- Q1 Review -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num-title">第 1 題：多項式乘積的導數 $f'(1)$</span>
+      <span class="badge badge-ok">✅ 答對（+7 分）｜草稿流暢</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>考場作答：</strong>(4)</span>
+      <span><strong>標準答案：</strong>(4)</span>
+    </div>
+    <div class="sol-box">
+      <div class="box-header">🔍 【手寫草稿診斷】</div>
+      草稿清楚寫出乘法微分公式：
+      \[ f'(x) = (2x)(2x^3-1) + (x^2+1)(6x^2) \implies f'(1) = 2(1) + (2)(6) = 2 + 12 = 14 \]
+      <strong>優點肯定</strong>：沒有把括號硬乘開再微分，且寫出導函數後立即代入 $x = 1$ 求值，步驟乾淨零失誤。
+    </div>
+  </div>
+
+  <!-- Q2 Review (ERROR) -->
+  <div class="q-card card-error">
+    <div class="q-header">
+      <span class="q-num-title">第 2 題：勘根定理與牛頓法求 $\sqrt[3]{6}$ 近似值 $a_1$</span>
+      <span class="badge badge-err">❌ 答錯（-7 分）｜公式遺忘與幾何直覺盲點</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>考場作答：</strong><span style="color:#dc2626;font-weight:bold;">(2) $\d\frac{5}{3}$</span></span>
+      <span><strong>標準答案：</strong><span style="color:#16a34a;font-weight:bold;">(4) $\d\frac{11}{6}$</span></span>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">🩺 【手寫草稿還原與錯誤病因診斷】</div>
+      1. <strong>公式記憶斷線</strong>：從考卷鉛筆痕跡可見，你正確寫出 $f(x) = x^3 - 6$ 及 $f'(x) = 3x^2$，但在求 $a_1$ 時寫了「<del>$a_1 = f'(a_0)$</del>」後塗掉，顯示考場上一時忘記牛頓法迭代公式 $a_1 = a_0 - \d\frac{f(a_0)}{f'(a_0)}$。<br>
+      2. <strong>通分盲猜方向錯誤</strong>：你在選項 (1) $\d\frac{3}{2}$ 旁寫了 $\d\frac{9}{6}$，在選項 (2) $\d\frac{5}{3}$ 旁寫了 $\d\frac{10}{6}$，最後猜了 $\d\frac{10}{6}$。此外，題目左下角鉛筆畫的三次曲線草圖在 $x > 0$ 處凹口方向畫得不夠精確，導致無法用幾何圖形輔助推導。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">🛠️ 【觀念重建：就算忘記公式，3 秒用「切線點斜式」自己推！】</div>
+      在考場上<strong>絕對不要死背牛頓法公式</strong>！只要畫出 $(a_0, f(a_0)) = (2, 2)$ 的切線（如下圖紅線）：<br>
+      切線通過點 $(a_0, f(a_0))$ 與 $x$ 軸交點 $(a_1, 0)$，這兩點連線的斜率就是導數 $f'(a_0)$：
+      \[ \text{切線斜率 } f'(a_0) = \d\frac{f(a_0) - 0}{a_0 - a_1} \implies a_0 - a_1 = \d\frac{f(a_0)}{f'(a_0)} \implies a_1 = a_0 - \d\frac{f(a_0)}{f'(a_0)} \]
+      代入 $a_0 = 2, f(2) = 2^3 - 6 = 2, f'(2) = 3(2^2) = 12$：
+      \[ a_1 = 2 - \d\frac{2}{12} = 2 - \d\frac{1}{6} = \d\frac{11}{6} \]
+
+      <div class="aux-svg-wrap">
+        <svg width="310" height="190" viewBox="0 0 310 190">
+          <!-- Axes -->
+          <line x1="25" y1="145" x2="290" y2="145" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="290,141.5 298,145 290,148.5" fill="#334155"/>
+          <line x1="55" y1="175" x2="55" y2="15" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="51.5,15 55,7 58.5,15" fill="#334155"/>
+
+          <!-- Curve y = x^3 - 6 -->
+          <path d="M 185 180 Q 212 135 245 25" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+
+          <!-- Right triangle for slope f'(a0) = f(a0) / (a0 - a1) -->
+          <polygon points="215,145 237,145 237,55" fill="rgba(220, 38, 38, 0.12)"/>
+          <line x1="237" y1="55" x2="237" y2="145" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="244" y1="26" x2="208" y2="173" stroke="#dc2626" stroke-width="2"/>
+
+          <!-- Points -->
+          <circle cx="237" cy="55" r="4" fill="#dc2626"/>
+          <circle cx="237" cy="145" r="3.5" fill="#334155"/>
+          <circle cx="215" cy="145" r="4" fill="#dc2626"/>
+
+          <!-- Annotations -->
+          <text x="243" y="58" font-size="11.5" font-weight="bold" fill="#dc2626">(a₀, f(a₀)) = (2, 2)</text>
+          <text x="242" y="105" font-size="11" font-weight="bold" fill="#334155">高 f(a₀)=2</text>
+          <text x="195" y="165" font-size="11" font-weight="bold" fill="#dc2626">a₁ = 11/6</text>
+          <text x="235" y="165" font-size="11" font-weight="bold" fill="#334155">a₀ = 2</text>
+          <text x="115" y="95" font-size="11.5" font-weight="bold" fill="#dc2626">斜率 12 = 高 2 / 底 (2 - a₁)</text>
+        </svg>
+        <div class="svg-caption">利用直角三角形「斜率 ＝ 高 ÷ 底」一秒還原牛頓法公式（註：兩軸刻度比例不同）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 二、多選題檢討 ==================== -->
+  <div class="section-banner">
+    <h2 class="section-title">二、多選題草稿與作答檢討（第 3 題 ～ 第 6 題）</h2>
+  </div>
+
+  <!-- Q3 Review -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num-title">第 3 題：四次多項式 $f(x), f'(x), f''(x)$ 圖形辨識</span>
+      <span class="badge badge-ok">✅ 全對（+8 分）｜圖形標記極佳</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>考場作答：</strong>3 4 5</span>
+      <span><strong>標準答案：</strong>3 4 5</span>
+    </div>
+    <div class="sol-box">
+      <div class="box-header">🔍 【手寫草稿診斷】</div>
+      你在圖上直接標出 <strong>$A \to f''(x)$、$C \to f'(x)$、$B \to f(x)$</strong>，並在選項 (3) 旁註記 $f''(x) < 0$、在選項 (4) 旁圈出「反曲點」並註記 $f''(x) = 0$。觀念非常紮實！
+    </div>
+  </div>
+
+  <!-- Q4 Review (ERROR) -->
+  <div class="q-card card-error">
+    <div class="q-header">
+      <span class="q-num-title">第 4 題：三次函數 $f(x) = ax^3+bx^2+cx+d$ 係數與判別式</span>
+      <span class="badge badge-err">❌ 漏選 (5)（-3 分，實得 5 分）｜差臨門一腳</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>考場作答：</strong><span style="color:#dc2626;font-weight:bold;">1 2 4</span>（答案卷上之 <code>5</code> 為考後補寫於紅斜線上）</span>
+      <span><strong>標準答案：</strong><span style="color:#16a34a;font-weight:bold;">1 2 4 5</span></span>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">🩺 【手寫草稿還原與錯誤病因診斷】</div>
+      1. <strong>前四項推導滿分</strong>：你在草稿中寫出 $-\d\frac{b}{3a} > 0, a < 0 \implies b > 0$，以及 $f'(x) = 3ax^2+2bx+c$、$c = f'(0) < 0$、$b^2 - 3ac > 0 \implies b^2 > 3ac$，基本功非常深厚。<br>
+      2. <strong>卡關盲點</strong>：你在選項 (5) $b^2 > 4ac$ 畫上螢光筆與問號「<code>?</code>」。因為平時習慣看到二次導函數 $f'(x) = 3ax^2+2bx+c$ 的判別式是 $b^2 - 3ac$，突然看到 $b^2 - 4ac$（沒有 $3$），一時不知道如何把常數項 $d$ 消掉並提出 $x$。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">🛠️ 【考場破題處方：看到 $b^2 - 4ac$，立刻畫水平線 $y = d$！】</div>
+      在三次函數 $f(x) = ax^3 + bx^2 + cx + d$ 中：
+      <ul>
+        <li>問 <strong>$b^2 - 3ac$</strong> $\implies$ 看導函數 $f'(x) = 3ax^2 + 2bx + c = 0$（即<strong>極值點個數</strong>）。</li>
+        <li>問 <strong>$b^2 - 4ac$</strong> $\implies$ 必須把 $d$ 消掉再除以 $x$！也就是解 <strong>$f(x) = d \implies x(ax^2 + bx + c) = 0$</strong>（即<strong>過 $y$ 軸截距點 $(0, d)$ 的水平線 $y = d$ 與圖形的交點個數</strong>）。</li>
+      </ul>
+      因為圖中極大值高於 $(0, d)$、極小值低於 $(0, d)$，水平線 $y = d$ 必與圖形交於<strong>三個相異點</strong>，故 $ax^2 + bx + c = 0$ 有兩相異非零實根 $\implies b^2 - 4ac > 0$！
+    </div>
+  </div>
+
+  <!-- Q5 Review (ERROR) -->
+  <div class="q-card card-error">
+    <div class="q-header">
+      <span class="q-num-title">第 5 題：由導函數 $y = f'(x)$ 拋物線反推三次函數 $f(x)$ 性質</span>
+      <span class="badge badge-err">❌ 漏選 (5)（-3 分，實得 5 分）｜草稿圖形畫反</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>考場作答：</strong><span style="color:#dc2626;font-weight:bold;">1 3</span>（答案卷上之 <code>5</code> 為考後補寫於紅斜線上）</span>
+      <span><strong>標準答案：</strong><span style="color:#16a34a;font-weight:bold;">1 3 5</span></span>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">🩺 【手寫草稿還原與錯誤病因診斷】</div>
+      正如你在考卷右上角用紅筆自省寫下的「<strong>圖畫錯 :(</strong>」：<br>
+      1. 題目明言 $y = f'(x)$ 是通過 $(-1,0), (3,0)$ 且<strong>開口向下</strong>的拋物線，因此導函數的正負號分布應為「<strong>負 $(-)$ $\to$ 正 $(+)$ $\to$ 負 $(-)$</strong>」。<br>
+      2. 但看你考場上的<strong>藍筆草圖</strong>：你在下方增減表誤標為「<strong>$+ \mid - \mid +$</strong>」，導致旁邊畫出的三次函數 $f(x)$ 變成「先遞增、再遞減、再遞增」（把 $x = -1$ 畫成極大值、$x = 3$ 畫成極小值）！<br>
+      3. <strong>連鎖反應</strong>：因為你把 $x = -1$ 當成極大值，那麼當「極大值 $f(-1) > 0$」時，圖形往上下平移確實可能產生 1 個、2 個或 3 個實根，導致你不敢選 (5)！
+
+      <!-- Side-by-side SVG comparing Student's Blue Sketch vs Correct Red Sketch -->
+      <div class="aux-svg-wrap">
+        <svg width="460" height="185" viewBox="0 0 460 185">
+          <!-- Left Box: Student's Wrong Blue Sketch -->
+          <rect x="10" y="10" width="210" height="165" rx="6" fill="rgba(220, 38, 38, 0.06)" stroke="#ef4444" stroke-width="1.4"/>
+          <text x="25" y="30" font-size="12" font-weight="bold" fill="#dc2626">❌ 考場藍筆誤畫圖 (+ | - | +)</text>
+          <line x1="25" y1="115" x2="205" y2="115" stroke="#64748b" stroke-width="1.2"/>
+          <!-- Wrong cubic: increasing then decreasing then increasing -->
+          <path d="M 35 155 C 55 80, 70 65, 85 65 C 105 65, 130 145, 150 145 C 165 145, 180 110, 195 55" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+          <circle cx="85" cy="65" r="3.5" fill="#2563eb"/>
+          <circle cx="150" cy="145" r="3.5" fill="#2563eb"/>
+          <text x="60" y="55" font-size="11" font-weight="bold" fill="#2563eb">誤當極大 f(-1)&gt;0</text>
+          <text x="45" y="168" font-size="10.5" fill="#dc2626">→ 誤以為可交 x 軸 3 點！</text>
+
+          <!-- Right Box: Correct Red Sketch -->
+          <rect x="240" y="10" width="210" height="165" rx="6" fill="rgba(22, 163, 74, 0.06)" stroke="#16a34a" stroke-width="1.4"/>
+          <text x="255" y="30" font-size="12" font-weight="bold" fill="#16a34a">✅ 正確導數對應圖 (- | + | -)</text>
+          <line x1="255" y1="135" x2="435" y2="135" stroke="#334155" stroke-width="1.2"/>
+          <!-- Correct cubic: decreasing to f(-1)>0, increasing to f(3)>0, decreasing to -inf -->
+          <path d="M 265 55 C 280 95, 295 110, 310 110 C 330 110, 355 55, 375 55 C 395 55, 415 115, 430 165" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+          <circle cx="310" cy="110" r="3.5" fill="#dc2626"/>
+          <circle cx="375" cy="55" r="3.5" fill="#16a34a"/>
+          <circle cx="416" cy="135" r="4" fill="#dc2626"/>
+          <text x="280" y="126" font-size="11" font-weight="bold" fill="#dc2626">極小 f(-1)&gt;0</text>
+          <text x="355" y="47" font-size="11" font-weight="bold" fill="#16a34a">極大 f(3)</text>
+          <text x="270" y="168" font-size="10.5" font-weight="bold" fill="#16a34a">→ 極小值已在 x 軸上方，必恰 1 實根！</text>
+        </svg>
+        <div class="svg-caption">考場藍筆草稿誤畫圖（左）與正確原函數圖形（右）之視覺化比對</div>
+      </div>
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">🛠️ 【考場防呆處方】</div>
+      畫 $f'(x)$ 與 $f(x)$ 對照圖時，務必遵守<strong>「首項係數同號定右端」</strong>：因為 $f'(x)$ 開口向下（首項係數為負），故三次函數 $f(x)$ 的<strong>最右端必定往右下掉（$\searrow$）</strong>！只要先確認右端往下掉，就絕不會把極大、極小值順序畫反。
+    </div>
+  </div>
+
+  <!-- Q6 Review -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num-title">第 6 題：分段函數、絕對值與高斯符號在 $x=1$ 處的可微性</span>
+      <span class="badge badge-warn">⚠️ 全對（+8 分）｜但選項 (5) 草稿代數字法有潛在風險</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>考場作答：</strong>1 5</span>
+      <span><strong>標準答案：</strong>1 5</span>
+    </div>
+    <div class="alt-box">
+      <div class="box-header">🔍 【手寫草稿診斷與升級建議】</div>
+      1. <strong>優點肯定</strong>：你在題幹上方寫出「<strong>連續、平滑</strong>」四大字，並快速淘汰不連續的 (4) 與左右斜率不等（$3 \ne 2$）的 (3)。<br>
+      2. <strong>草稿風險提示</strong>：在檢驗最難的選項 (5) $f(x) = (x-1)^2\left[\d\frac{1}{x-1}\right] + 2x - 1$（$x > 1$）時，你在下方代入了離散數值 $x = 2, \d\frac{3}{2}, \d\frac{4}{3}$ 計算函數值。<strong>請注意：代入有限個點只能看趨勢，不能嚴格證明在 $x = 1$ 的右導數等於 $3$！</strong><br>
+      3. <strong>學霸標準檢驗法</strong>：直接把高斯符號 $\left[\d\frac{1}{x-1}\right]$ 近似為 $\d\frac{1}{x-1}$（誤差小於 $1$，乘上 $(x-1)^2$ 後誤差小於 $(x-1)^2$，在 $x=1$ 導數為 $0$），因此當 $x \to 1^+$ 時：
+      \[ (x-1)^2\left[\d\frac{1}{x-1}\right] + 2x - 1 \approx (x-1)^2\cdot\d\frac{1}{x-1} + 2x - 1 = (x - 1) + (2x - 1) = 3x - 2 \]
+      一眼看出在 $x = 1^+$ 的切線斜率就是 <strong>$3$</strong>，與左導數 $\left.(3x^2)\right|_{x=1} = 3$ 相等，5 秒鐘嚴密秒殺！
+    </div>
+  </div>
+
+  <!-- ==================== 三、填充題檢討 ==================== -->
+  <div class="section-banner">
+    <h2 class="section-title">三、填充題草稿與作答檢討（第 7 題 ～ 第 15 題）</h2>
+  </div>
+
+  <!-- Q7 & Q8 Review -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num-title">第 7 題 ＆ 第 8 題：拋物線切點坐標、分式多項式在根處的導數</span>
+      <span class="badge badge-ok">✅ 全對（+12 分）｜解法完美</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>第 7 題作答：</strong>\((-3, 2)\)（正解）</span>
+      <span><strong>第 8 題作答：</strong>\(-\d\frac{1}{6}\)（正解）</span>
+    </div>
+    <div class="sol-box">
+      <div class="box-header">🔍 【手寫草稿診斷】</div>
+      <ul>
+        <li><strong>第 7 題</strong>：$f'(x) = 2x + 4 = -2 \implies x = -3, f(-3) = 2$，計算簡潔。</li>
+        <li><strong>第 8 題</strong>：非常聰明地使用導數定義 $f'(4) = \d\lim_{x \to 4}\frac{f(x)-f(4)}{x-4}$ 直接約掉分子的 $(x-4)$，完全沒有落入硬用除法微分公式的陷阱！</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q9 & Q10 Review -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num-title">第 9 題 ＆ 第 10 題：根式分式微分與一次近似估計</span>
+      <span class="badge badge-warn">⚠️ 全對（+12 分）｜第 9 題初期草稿走了一段冤枉路</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>第 9 題作答：</strong>\(-\d\frac{13}{150}\)（正解）</span>
+      <span><strong>第 10 題作答：</strong>\(0.6026\)（正解）</span>
+    </div>
+    <div class="alt-box">
+      <div class="box-header">🔍 【手寫草稿診斷：第 9 題為何一開始算到卡住？】</div>
+      觀察第 9 題下方的鉛筆草稿，你起初把 $f(x) = \d\frac{\sqrt{x+4}}{x}$ 進行「分子有理化」改寫成：
+      \[ f(x) = \d\frac{x+4}{x\sqrt{x+4}} = \d\frac{x+4}{(x^3+4x^2)^{1/2}} \]
+      結果一微分出現 $\d\frac{1(x\sqrt{x+4}) - (x+4)\cdot \frac{1}{2}(x^3+4x^2)^{-1/2}(3x^2+8x)}{\dots}$，式子瞬間暴增三倍長！<br>
+      幸好你及時煞車，改在上方直接對 $\d\frac{(x+4)^{1/2}}{x}$ 使用商的微分法則並直接代入 $x = 5$。<br>
+      <strong>經驗法則</strong>：微分時<strong>分母越簡單越好（單項式 $x$ 最佳）</strong>，切勿為了消去分子根號而把根號塞進分母！
+    </div>
+  </div>
+
+  <!-- Q11, Q12, Q13, Q14 Review -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num-title">第 11 題 ～ 第 14 題：切線、三次函數極值、曲線最近點、閉區間動端點</span>
+      <span class="badge badge-ok">✅ 全對（+24 分）｜展現學霸級解題素養</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>第 11 題：</strong>\((6, -7)\)</span>
+      <span><strong>第 12 題：</strong>\(-10\)</span>
+      <span><strong>第 13 題：</strong>\((1, 2)\)</span>
+      <span><strong>第 14 題：</strong>\([-1, 5]\)</span>
+    </div>
+    <div class="sol-box">
+      <div class="box-header">🔍 【手寫草稿亮點肯定與微調建議】</div>
+      <ul>
+        <li><strong>第 11 題（過曲線外一點切線）</strong>：草稿設切點 $P(t, t^2+2)$，利用切線方程式 $y + 1 = 2t(x - 1)$ 代入切點解得 $t = 3$ 或 $-1$，並依斜率為正選出 $t = 3 \implies 6x - y - 7 = 0$，邏輯嚴密。</li>
+        <li><strong>第 12 題（三次函數極小值）</strong>：草稿第一行展開時寫成 $x^3 - bx - ax^2 + ab$，你立刻警覺並將它劃掉，重寫為降冪排列 $x^3 - ax^2 - bx + ab$ 以免微分看錯係數；且算出 $f(5) = (-1)(10) = -10$ 後，還在右下角用展開式 $25(5-6) - 75 + 90 = -10$ 進行雙重驗算，這是非常優秀的考場習慣！</li>
+        <li><strong>第 13 題（拋物線與定點最近距離）</strong>：草稿直接畫出切線斜率 $m_1 = 2t$ 與法線段斜率 $m_2 = \d\frac{t^2+1}{t-5}$，利用<strong>垂直條件 $m_1 m_2 = -1$</strong> 解出 $t = 1 \implies P(1, 2)$，比展開四次距離平方函數快上一倍！</li>
+        <li><strong>第 14 題（區間最大值反求 $t$ 範圍）</strong>：草稿準確畫出三次函數波浪圖與水平線 $y = 7$，並用綜合除法分解 $(x+1)^2(x-5) = 0$ 得 $[-1, 5]$。（💡 <em>小升級</em>：下次可用三次函數「四等分對稱性」：極大 $-1$、反曲 $1$、極小 $3$、等高交點必為 $5$，連綜合除法都能省下來！）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q15 Review (ERROR) -->
+  <div class="q-card card-error">
+    <div class="q-header">
+      <span class="q-num-title">第 15 題：長方形內接三角形面積限制下之線段比值最大值</span>
+      <span class="badge badge-err">❌ 答錯（-6 分）｜未列面積目標函數、誤猜端點值</span>
+    </div>
+    <div class="ans-compare">
+      <span><strong>考場作答：</strong><span style="color:#dc2626;font-weight:bold;">\(2\)</span></span>
+      <span><strong>標準答案：</strong><span style="color:#16a34a;font-weight:bold;">\(\d\frac{32}{27}\)</span></span>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">🩺 【手寫草稿還原與錯誤病因診斷】</div>
+      1. <strong>草稿停留在標示變數</strong>：你在題目右方長方形標出了 $\overline{PY} = x$、$\overline{SY} = 1 - x$、$\overline{PX} = a$、$\overline{PQ} = 2$，但<strong>沒有寫出任何一條與 $\overline{SZ}$ 有關的面積方程式</strong>！<br>
+      2. <strong>被特殊分割圖誤導</strong>：你在左方畫了一個長方形分割草圖，標示面積 $\d\frac{1}{2}$，試圖用幾何特例（以為當 $\overline{PY} = \d\frac{1}{2}$、$\overline{SZ} = 1$ 時比值 $\d\frac{\overline{SZ}}{\overline{PY}} = \d\frac{1}{1/2} = 2$ 最大）直接猜答案。<br>
+      3. <strong>為何比值不可能是 $2$？</strong><br>
+      當 $\overline{PY} = \d\frac{1}{2}$ 時，為了使 $\triangle PXY$ 面積為 $\d\frac{1}{2}$，底邊 $\overline{PX}$ 必須等於 $2$（即 $X$ 點與 $Q$ 點重合）。此時 $\triangle PXY$ 的面積已經是 $\d\frac{1}{2}$，而 $\overline{XY}$ 就是對角線 $\overline{QY}$；若要使 $\triangle XYZ$（即 $\triangle QYZ$）面積也等於 $\d\frac{1}{2}$，點 $Z$ <strong>必須退化到與 $S$ 點重合（即 $\overline{SZ} = 0$）</strong>！此時 $\d\frac{\overline{SZ}}{\overline{PY}} = \d\frac{0}{1/2} = 0$，根本不是 $2$！
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">🛠️ 【正確破題三部曲：把幾何面積轉化為單變數多項式微分】</div>
+      遇到「給定面積求極值」的幾何壓軸題，千萬不可猜端點，只需三步列式：<br>
+      <strong>Step 1（由 $\triangle PXY = \frac{1}{2}$ 消去一個變數）</strong>：<br>
+      沿用你草稿的設法，設 $\overline{PY} = x \in \left[\d\frac{1}{2}, 1\right]$，$\overline{PX} = a \in [1, 2]$，設 $\overline{SZ} = z$。由 $\d\frac{1}{2}ax = \d\frac{1}{2} \implies a = \d\frac{1}{x}$。<br>
+      <strong>Step 2（由梯形 $PXZS$ 扣除兩直角三角形求 $z$）</strong>：<br>
+      \[ \text{梯形 } PXZS = \d\frac{a + z}{2} = \triangle PXY + \triangle XYZ + \triangle SYZ = \d\frac{1}{2} + \d\frac{1}{2} + \d\frac{(1 - x)z}{2} \]
+      兩邊同乘 $2$：
+      \[ a + z = 2 + z - xz \implies xz = 2 - a \implies z = \d\frac{2 - a}{x} = a(2 - a) \]
+      <strong>Step 3（寫出目標比值並微分）</strong>：
+      \[ \d\frac{\overline{SZ}}{\overline{PY}} = \d\frac{z}{x} = az = a^2(2 - a) = 2a^2 - a^3, \qquad a \in [1, 2] \]
+      令 $g(a) = 2a^2 - a^3$，微分得 $g'(a) = 4a - 3a^2 = 0 \implies a = \d\frac{4}{3}$，代入立得最大值 $2\left(\d\frac{4}{3}\right)^2 - \left(\d\frac{4}{3}\right)^3 = \d\frac{32}{27}$！
+    </div>
+
+    <div class="ans-box">
+      <span>🎯 總結處方：修正「第 2 題切線推導牛頓法」、「第 4 題水平線消常數項」、「第 5 題導函數與原函數右端同號檢查」與「第 15 題梯形面積列式」，本卷實力即可從 81 分直衝 100 分滿分！</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function setMode(mode) {
+    const body = document.body;
+    const btnLight = document.getElementById('btn-light');
+    const btnDark = document.getElementById('btn-dark');
+    if (mode === 'dark') {
+      body.classList.add('dark-mode');
+      btnDark.classList.add('active');
+      btnLight.classList.remove('active');
+    } else {
+      body.classList.remove('dark-mode');
+      btnLight.classList.add('active');
+      btnDark.classList.remove('active');
+    }
+  }
+
+  function handlePrint() {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise().then(() => {
+        window.print();
+      });
+    } else {
+      window.print();
+    }
+  }
+</script>
+
+</body>
+</html>

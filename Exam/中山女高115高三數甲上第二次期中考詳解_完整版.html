@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺北市立中山女子高級中學 115 學年度第 1 學期第二次期中考 高三數學甲(上) 完整詳解</title>
+
+<!-- MathJax 3 Configuration -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    macros: {
+      d: '\\displaystyle'
+    }
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<style>
+  :root {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --accent-primary: #1e40af;
+    --accent-secondary: #0284c7;
+
+    /* Solution boxes */
+    --sol-reg-bg: #eff6ff;
+    --sol-reg-border: #2563eb;
+    --sol-alt-bg: #fffbeb;
+    --sol-alt-border: #d97706;
+    --tip-bg: #fef2f2;
+    --tip-border: #dc2626;
+    --guide-bg: #f5f3ff;
+    --guide-border: #7c3aed;
+    --ans-bg: #f0fdf4;
+    --ans-border: #16a34a;
+
+    /* SVG adaptive colors */
+    --svg-bg: #ffffff;
+    --svg-stroke: #1e293b;
+    --svg-grid: #e2e8f0;
+    --svg-axis: #334155;
+    --svg-halo: #ffffff;
+  }
+
+  body.dark-mode {
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --accent-primary: #60a5fa;
+    --accent-secondary: #38bdf8;
+
+    --sol-reg-bg: #172554;
+    --sol-reg-border: #3b82f6;
+    --sol-alt-bg: #451a03;
+    --sol-alt-border: #f59e0b;
+    --tip-bg: #450a0a;
+    --tip-border: #ef4444;
+    --guide-bg: #2e1065;
+    --guide-border: #a78bfa;
+    --ans-bg: #052e16;
+    --ans-border: #22c55e;
+
+    --svg-bg: #0f172a;
+    --svg-stroke: #f1f5f9;
+    --svg-grid: #1e293b;
+    --svg-axis: #94a3b8;
+    --svg-halo: #0f172a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    margin: 0;
+    padding: 72px 16px 48px 16px;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.75;
+    font-size: 16px;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  /* Floating Toolbar */
+  .toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+    color: #e2e8f0;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-tool {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn-tool:hover {
+    background: #475569;
+    transform: translateY(-1px);
+  }
+
+  .btn-tool.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  /* Exam Header */
+  .exam-header {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-top: 6px solid var(--accent-primary);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  .exam-title {
+    font-size: 1.48rem;
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 12px 0;
+    color: var(--accent-primary);
+  }
+
+  .exam-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--border-color);
+    padding-top: 12px;
+  }
+
+  /* Quick Answer Summary Table */
+  .summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+
+  .summary-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .summary-hint {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .ans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 8px;
+  }
+
+  .ans-cell {
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px 10px;
+    text-align: center;
+    background: var(--bg-body);
+    transition: all 0.18s;
+  }
+
+  .ans-cell:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+  }
+
+  .ans-cell .q-num {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .ans-cell .q-val {
+    font-weight: 700;
+    color: var(--accent-primary);
+    font-size: 0.95rem;
+  }
+
+  /* Section Banner */
+  .section-banner {
+    background: var(--bg-card);
+    border-left: 6px solid var(--accent-primary);
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin: 32px 0 18px 0;
+  }
+
+  .section-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+  }
+
+  .section-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Question Card */
+  .q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  .q-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .q-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .q-figure {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--svg-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .q-layout {
+      flex-direction: column;
+    }
+    .q-figure {
+      width: 100%;
+    }
+  }
+
+  .q-stem {
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    word-break: break-word;
+  }
+
+  .q-group-header {
+    display: inline-block;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-bottom: 6px;
+    color: var(--accent-primary);
+  }
+
+  .options-horiz {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin: 10px 0 18px 0;
+  }
+
+  .options-vert {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 18px 0;
+  }
+
+  /* Solution Blocks */
+  .sol-box {
+    background: var(--sol-reg-bg);
+    border-left: 5px solid var(--sol-reg-border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+
+  .alt-box {
+    background: var(--sol-alt-bg);
+    border-left: 5px solid var(--sol-alt-border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 14px;
+  }
+
+  .guide-box {
+    background: var(--guide-bg);
+    border-left: 5px solid var(--guide-border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 14px;
+  }
+
+  .tip-box {
+    background: var(--tip-bg);
+    border: 2px solid var(--tip-border);
+    border-left: 8px solid var(--tip-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 14px;
+  }
+
+  .ans-box {
+    background: var(--ans-bg);
+    border: 2px solid var(--ans-border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-top: 16px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .box-header {
+    font-weight: 800;
+    font-size: 0.99rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sol-box .box-header { color: var(--sol-reg-border); }
+  .alt-box .box-header { color: var(--sol-alt-border); }
+  .guide-box .box-header { color: var(--guide-border); }
+  .tip-box .box-header { color: var(--tip-border); }
+
+  .sub-method {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px dashed var(--border-color);
+  }
+
+  body.dark-mode .sub-method {
+    background: rgba(15, 23, 42, 0.45);
+  }
+
+  .sub-method-title {
+    font-weight: 800;
+    color: var(--accent-primary);
+    margin-bottom: 6px;
+  }
+
+  .svg-caption {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  .aux-svg-wrap {
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--svg-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .svg-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .svg-label {
+    paint-order: stroke;
+    stroke: var(--svg-halo);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+
+  .hl-red {
+    color: #dc2626;
+    font-weight: 800;
+  }
+
+  body.dark-mode .hl-red {
+    color: #f87171;
+  }
+
+  .hl-blue {
+    color: #1d4ed8;
+    font-weight: 800;
+  }
+
+  body.dark-mode .hl-blue {
+    color: #60a5fa;
+  }
+
+  .exam-footer {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.08rem;
+    margin: 32px 0 16px 0;
+    padding: 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-card);
+  }
+
+  ul {
+    margin: 6px 0 6px 0;
+    padding-left: 22px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  /* Print Media Styles */
+  @media print {
+    body {
+      padding: 0;
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11pt;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .toolbar {
+      display: none !important;
+    }
+    .container {
+      max-width: 100%;
+    }
+    .q-card {
+      page-break-inside: auto;
+      border: 1px solid #94a3b8;
+      box-shadow: none;
+      margin-bottom: 16px;
+    }
+    .tip-box {
+      border: 3px solid #000000 !important;
+      border-left: 10px solid #000000 !important;
+      page-break-inside: avoid;
+    }
+    .ans-box {
+      border: 4px double #000000 !important;
+      page-break-inside: avoid;
+    }
+    .sol-box, .alt-box, .guide-box, .q-figure, .aux-svg-wrap, .sub-method {
+      page-break-inside: avoid;
+    }
+    .ans-cell {
+      color: #000000 !important;
+    }
+    strong {
+      font-weight: 800 !important;
+      text-decoration: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Interactive Toolbar -->
+<div class="toolbar">
+  <div class="toolbar-title">臺北市立中山女高 115 學年度高三數學甲(上) 第二次期中考完整詳解</div>
+  <div class="toolbar-actions">
+    <button class="btn-tool active" id="btn-light" onclick="setMode('light')">📄 預設好讀</button>
+    <button class="btn-tool" id="btn-dark" onclick="setMode('dark')">🌙 護眼暗色</button>
+    <button class="btn-tool" onclick="handlePrint()">🖨️ 立即列印 (Ctrl+P)</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Exam Header -->
+  <div class="exam-header" id="top">
+    <h1 class="exam-title">臺北市立中山女子高級中學 115 學年度第 1 學期第二次期中考 高三數學甲(上) 試題</h1>
+    <div class="exam-meta">
+      <span>範圍：第 2 章 微分（全卷 15 題完整詳解・觀念辨析・考場另解全集）</span>
+      <span>班級：<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 座號：<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 姓名：<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></span>
+    </div>
+  </div>
+
+  <!-- Quick Answer Reference Table -->
+  <div class="summary-card">
+    <div class="summary-title">
+      <span>⚡ 全卷標準答案速查表</span>
+      <span class="summary-hint">（點擊任一題號可快速跳轉）</span>
+    </div>
+    <div class="ans-grid">
+      <a class="ans-cell" href="#q1"><span class="q-num">第 1 題</span><span class="q-val">(4)</span></a>
+      <a class="ans-cell" href="#q2"><span class="q-num">第 2 題</span><span class="q-val">(4)</span></a>
+      <a class="ans-cell" href="#q3"><span class="q-num">第 3 題</span><span class="q-val">(3)(4)(5)</span></a>
+      <a class="ans-cell" href="#q4"><span class="q-num">第 4 題</span><span class="q-val">(1)(2)(4)(5)</span></a>
+      <a class="ans-cell" href="#q5"><span class="q-num">第 5 題</span><span class="q-val">(1)(3)(5)</span></a>
+      <a class="ans-cell" href="#q6"><span class="q-num">第 6 題</span><span class="q-val">(1)(5)</span></a>
+      <a class="ans-cell" href="#q7"><span class="q-num">第 7 題</span><span class="q-val">\((-3, 2)\)</span></a>
+      <a class="ans-cell" href="#q8"><span class="q-num">第 8 題</span><span class="q-val">\(-\frac{1}{6}\)</span></a>
+      <a class="ans-cell" href="#q9"><span class="q-num">第 9 題</span><span class="q-val">\(-\frac{13}{150}\)</span></a>
+      <a class="ans-cell" href="#q10"><span class="q-num">第 10 題</span><span class="q-val">\(0.6026\)</span></a>
+      <a class="ans-cell" href="#q11"><span class="q-num">第 11 題</span><span class="q-val">\((6, -7)\)</span></a>
+      <a class="ans-cell" href="#q12"><span class="q-num">第 12 題</span><span class="q-val">\(-10\)</span></a>
+      <a class="ans-cell" href="#q13"><span class="q-num">第 13 題</span><span class="q-val">\((1, 2)\)</span></a>
+      <a class="ans-cell" href="#q14"><span class="q-num">第 14 題</span><span class="q-val">\([-1, 5]\)</span></a>
+      <a class="ans-cell" href="#q15"><span class="q-num">第 15 題</span><span class="q-val">\(\frac{32}{27}\)</span></a>
+    </div>
+  </div>
+
+  <!-- ==================== 一、單選題 ==================== -->
+  <div class="section-banner">
+    <h2 class="section-title">一、單選題（共 14 分）</h2>
+    <p class="section-desc">說明：第 1 題至第 2 題，每題 7 分。</p>
+  </div>
+
+  <!-- Question 1 -->
+  <div class="q-card" id="q1">
+    <div class="q-stem">
+      1. 設 $f(x) = (x^2+1)(2x^3-1)$，則 $f'(1)$ 的值為下列哪一個選項？
+    </div>
+    <div class="options-horiz">
+      <span>(1) $2$</span>
+      <span>(2) $10$</span>
+      <span>(3) $12$</span>
+      <span>(4) $14$</span>
+      <span>(5) $20$</span>
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】乘法微分法則</div>
+      利用<strong>乘法微分公式</strong> $(uv)' = u'v + uv'$：
+      \[ f'(x) = (2x)(2x^3-1) + (x^2+1)(6x^2) \]
+      將 $x = 1$ 代入得：
+      \[ f'(1) = 2(1)\cdot(2 - 1) + (1 + 1)\cdot 6(1)^2 = 2\times 1 + 2\times 6 = 14 \]
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【學霸另解與考場驗算】展開直接微分</div>
+      項數少（兩項乘兩項）時，直接展開只需 3 秒：$f(x) = 2x^5 + 2x^3 - x^2 - 1$，求導得 $f'(x) = 10x^4 + 6x^2 - 2x$。<br>
+      代入 $x = 1$ 驗算：$f'(1) = 10 + 6 - 2 = 14$，與乘法公式互為雙重驗證。
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【易錯點提醒】</div>
+      乘法微分常見失誤為<span class="hl-red">只微各別括號直接相乘</span>（誤寫成 $(2x)(6x^2)=12x^3$ 而錯選 (3)），或將 $(2x^3-1)'$ 錯寫為 $6x$；第一題送分題務必養成代入前後雙法驗算的習慣。
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：(4)</span>
+    </div>
+  </div>
+
+  <!-- Question 2 -->
+  <div class="q-card" id="q2">
+    <div class="q-stem">
+      2. 已知 $\sqrt[3]{6}$ 為 $x^3-6=0$ 的正實根，且由勘根定理可知 $\sqrt[3]{6}$ 介於相鄰整數 $n-1$ 與 $n$ 之間。若取 $a_0 = n$，利用牛頓法求 $\sqrt[3]{6}$ 的下一個近似值為 $a_1$，則 $a_1$ 的值為下列哪一個選項？
+    </div>
+    <div class="options-horiz">
+      <span>(1) $\d\frac{3}{2}$</span>
+      <span>(2) $\d\frac{5}{3}$</span>
+      <span>(3) $\d\frac{7}{6}$</span>
+      <span>(4) $\d\frac{11}{6}$</span>
+      <span>(5) $\d\frac{13}{6}$</span>
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】勘根定理與牛頓切線法</div>
+      令 $f(x) = x^3 - 6$，則 $f'(x) = 3x^2$。<br>
+      1. <strong>勘根定位</strong>：因為 $f(1) = 1^3 - 6 = -5 < 0$，$f(2) = 2^3 - 6 = 2 > 0$，故 $1 < \sqrt[3]{6} < 2$，得 $n - 1 = 1, n = 2$，即起始值 $a_0 = 2$。<br>
+      2. <strong>牛頓法迭代公式</strong>：在點 $(a_0, f(a_0)) = (2, 2)$ 作切線，切線斜率為 $f'(2) = 3(2)^2 = 12$。<br>
+      切線交 $x$ 軸於 $(a_1, 0)$，由<strong>牛頓法公式</strong>：
+      \[ a_1 = a_0 - \d\frac{f(a_0)}{f'(a_0)} = 2 - \d\frac{2}{12} = 2 - \d\frac{1}{6} = \d\frac{11}{6} \]
+
+      <!-- Proactive SVG for Newton's Method -->
+      <div class="aux-svg-wrap">
+        <svg width="320" height="210" viewBox="0 0 320 210">
+          <!-- Grid -->
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="40" y1="30" x2="290" y2="30"/>
+            <line x1="40" y1="70" x2="290" y2="70"/>
+            <line x1="40" y1="110" x2="290" y2="110"/>
+            <line x1="40" y1="150" x2="290" y2="150"/>
+            <line x1="120" y1="20" x2="120" y2="190"/>
+            <line x1="200" y1="20" x2="200" y2="190"/>
+            <line x1="260" y1="20" x2="260" y2="190"/>
+          </g>
+          <!-- Axes -->
+          <line x1="30" y1="150" x2="295" y2="150" stroke="var(--svg-axis)" stroke-width="1.6"/>
+          <polygon points="295,146 303,150 295,154" fill="var(--svg-axis)"/>
+          <line x1="60" y1="195" x2="60" y2="18" stroke="var(--svg-axis)" stroke-width="1.6"/>
+          <polygon points="56,18 60,10 64,18" fill="var(--svg-axis)"/>
+
+          <!-- Curve y = x^3 - 6 -->
+          <path d="M 228 198 Q 245 140 268 30" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+          <!-- Dashed drop line from (2, 2) to (2, 0) -->
+          <line x1="260" y1="70" x2="260" y2="150" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+          <!-- Tangent Line at (2, 2) -->
+          <line x1="270.4" y1="20" x2="235" y2="190" stroke="#dc2626" stroke-width="2"/>
+
+          <!-- Points -->
+          <circle cx="260" cy="70" r="4" fill="#dc2626"/>
+          <circle cx="260" cy="150" r="3.5" fill="var(--svg-axis)"/>
+          <circle cx="243.3" cy="150" r="4" fill="#dc2626"/>
+          <circle cx="241.7" cy="150" r="3.5" fill="#16a34a"/>
+
+          <!-- Labels -->
+          <text x="292" y="168" font-size="12" fill="var(--svg-axis)" class="svg-label">x</text>
+          <text x="45" y="22" font-size="12" fill="var(--svg-axis)" class="svg-label">y</text>
+          <text x="175" y="45" font-size="12" fill="#2563eb" font-weight="bold" class="svg-label">y = x³ - 6</text>
+          <text x="266" y="74" font-size="12" fill="#dc2626" font-weight="bold" class="svg-label">(2, 2)</text>
+          <text x="255" y="168" font-size="11.5" fill="var(--svg-axis)" font-weight="bold" class="svg-label">a₀=2</text>
+          <text x="208" y="170" font-size="11.5" fill="#dc2626" font-weight="bold" class="svg-label">a₁=11/6</text>
+          <text x="195" y="142" font-size="11" fill="#16a34a" font-weight="bold" class="svg-label">³√6</text>
+        </svg>
+        <div class="svg-caption">牛頓法切線逼近示意圖（註：兩軸刻度比例不同）</div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【觀念辨析、易錯點與考場防呆驗算】</div>
+      <ul>
+        <li><strong>防背反口訣（幾何本質）</strong>：牛頓法即求切線的 $x$ 截距。由斜率定義 $f'(a_0) = \d\frac{f(a_0) - 0}{a_0 - a_1}$，移項即得 $a_1 = a_0 - \d\frac{f(a_0)}{f'(a_0)}$，靠圖形記憶絕不會把減號背成加號（若誤加會錯選 (5) $\frac{13}{6}$），也不會將分子分母顛倒。</li>
+        <li><strong>審題細節</strong>：看清楚題目指定起始值取右端點 $a_0 = n = 2$，而非左端點 $n - 1 = 1$。</li>
+        <li><strong>精準範圍鎖定驗算</strong>：因 $f(x) = x^3 - 6$ 在 $x > 0$ 時<strong>嚴格遞增且凹口向上</strong>（$f''(x) = 6x > 0$），從 $a_0 = 2$ 出發的切線必位於曲線下方，故恆滿足 $\sqrt[3]{6} < a_1 < 2$。心算 $1.8^3 = 5.832 < 6 \implies 1.8 < \sqrt[3]{6} < a_1 < 2$，五個選項中（(1) $1.5$、(2) $1.67$、(3) $1.17$、(4) $1.833$、(5) $2.17$）<span class="hl-red">唯有 (4) $\d\frac{11}{6}$ 落在此精確區間內</span>，零失誤鎖定答案！</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：(4)</span>
+    </div>
+  </div>
+
+  <!-- ==================== 二、多選題 ==================== -->
+  <div class="section-banner">
+    <h2 class="section-title">二、多選題（共 32 分）</h2>
+    <p class="section-desc">說明：第 3 題至第 6 題，每題 8 分。所有選項均答對者，得 8 分；答錯 1 個選項者，得 5 分；答錯 2 個選項者，得 2 分；答錯多於 2 個選項或所有選項均未作答者，該題以零分計算。</p>
+  </div>
+
+  <!-- Question 3 -->
+  <div class="q-card" id="q3">
+    <div class="q-layout">
+      <div class="q-main">
+        <div class="q-stem">
+          3. 設 $f(x)$ 為實係數四次多項式函數。右圖中的三條曲線 $A, B, C$ 為 $y = f(x)$，$y = f'(x)$，$y = f''(x)$ 的圖形（但順序未知），其中曲線 $A$ 通過 $(-1,0)$，$(1,0)$，曲線 $C$ 通過 $(-2,0)$，$(1,0)$。試選出正確的選項。
+        </div>
+        <div class="options-vert">
+          <span>(1) 曲線 $C$ 為 $y = f(x)$ 的圖形</span>
+          <span>(2) $f(-1)$ 是 $f(x)$ 的極大值</span>
+          <span>(3) 在區間 $(-1,1)$ 上，$y = f(x)$ 圖形的凹口向下</span>
+          <span>(4) $y = f(x)$ 圖形有兩個相異的反曲點</span>
+          <span>(5) $y = f'(x)$ 圖形的對稱中心在 $y$ 軸上</span>
+        </div>
+      </div>
+
+      <!-- Fixed Original Figure SVG for Q3 (exact match to exam paper: A dashed, B solid with horizontal inflection above x-axis, C dotted) -->
+      <div class="q-figure">
+        <svg width="275" height="245" viewBox="0 0 275 245">
+          <!-- Axes: Origin O at (140, 130), 1 unit = 42px (1:1 ratio) -->
+          <line x1="12" y1="130" x2="258" y2="130" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+          <polygon points="258,126.5 266,130 258,133.5" fill="var(--svg-stroke)"/>
+          <line x1="140" y1="235" x2="140" y2="14" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+          <polygon points="136.5,14 140,6 143.5,14" fill="var(--svg-stroke)"/>
+
+          <!-- Curve B: y = f(x) [SOLID quartic, local min at x=-2, horizontal inflection at x=1 ABOVE x-axis] -->
+          <path d="M 9.8,85.2 L 11.8,98.0 L 13.7,110.1 L 15.7,121.3 L 17.6,131.7 L 19.6,141.4 L 21.6,150.3 L 23.5,158.6 L 25.5,166.2 L 27.4,173.1 L 29.4,179.4 L 31.3,185.1 L 33.3,190.3 L 35.3,194.9 L 37.2,198.9 L 39.2,202.5 L 41.1,205.6 L 43.1,208.2 L 45.1,210.4 L 47.0,212.2 L 49.0,213.6 L 50.9,214.6 L 52.9,215.3 L 54.9,215.6 L 56.8,215.7 L 58.8,215.4 L 60.7,214.8 L 62.7,214.0 L 64.6,213.0 L 66.6,211.7 L 68.6,210.3 L 70.5,208.6 L 72.5,206.8 L 74.4,204.8 L 76.4,202.6 L 78.4,200.4 L 80.3,198.0 L 82.3,195.5 L 84.2,192.9 L 86.2,190.3 L 88.2,187.6 L 90.1,184.8 L 92.1,182.0 L 94.0,179.1 L 96.0,176.3 L 97.9,173.4 L 99.9,170.5 L 101.9,167.7 L 103.8,164.8 L 105.8,162.0 L 107.7,159.2 L 109.7,156.5 L 111.7,153.8 L 113.6,151.1 L 115.6,148.6 L 117.5,146.0 L 119.5,143.6 L 121.5,141.2 L 123.4,139.0 L 125.4,136.8 L 127.3,134.6 L 129.3,132.6 L 131.2,130.7 L 133.2,128.9 L 135.2,127.1 L 137.1,125.5 L 139.1,124.0 L 141.0,122.5 L 143.0,121.2 L 145.0,120.0 L 146.9,118.8 L 148.9,117.8 L 150.8,116.9 L 152.8,116.0 L 154.8,115.3 L 156.7,114.6 L 158.7,114.0 L 160.6,113.5 L 162.6,113.1 L 164.5,112.7 L 166.5,112.4 L 168.5,112.2 L 170.4,112.0 L 172.4,111.9 L 174.3,111.8 L 176.3,111.8 L 178.3,111.7 L 180.2,111.7 L 182.2,111.7 L 184.1,111.7 L 186.1,111.7 L 188.1,111.7 L 190.0,111.6 L 192.0,111.5 L 193.9,111.4 L 195.9,111.1 L 197.8,110.8 L 199.8,110.4 L 201.8,109.9 L 203.7,109.3 L 205.7,108.6 L 207.6,107.7 L 209.6,106.6 L 211.6,105.4 L 213.5,104.0 L 215.5,102.4 L 217.4,100.5 L 219.4,98.4 L 221.4,96.1 L 223.3,93.5 L 225.3,90.6 L 227.2,87.3 L 229.2,83.8 L 231.1,79.8 L 233.1,75.5 L 235.1,70.9 L 237.0,65.8 L 239.0,60.2 L 240.9,54.2 L 242.9,47.8" fill="none" stroke="var(--svg-stroke)" stroke-width="2.1"/>
+
+          <!-- Curve A: y = f''(x) [DASHED parabola passing (-1,0) and (1,0)] -->
+          <path d="M 66.5,34.7 L 68.4,42.0 L 70.3,49.1 L 72.2,56.0 L 74.2,62.7 L 76.1,69.2 L 78.0,75.5 L 79.9,81.6 L 81.8,87.5 L 83.7,93.3 L 85.6,98.8 L 87.6,104.2 L 89.5,109.3 L 91.4,114.3 L 93.3,119.1 L 95.2,123.7 L 97.1,128.0 L 99.0,132.3 L 101.0,136.3 L 102.9,140.1 L 104.8,143.7 L 106.7,147.1 L 108.6,150.4 L 110.5,153.4 L 112.4,156.3 L 114.3,159.0 L 116.3,161.4 L 118.2,163.7 L 120.1,165.8 L 122.0,167.7 L 123.9,169.4 L 125.8,170.9 L 127.7,172.3 L 129.7,173.4 L 131.6,174.3 L 133.5,175.1 L 135.4,175.6 L 137.3,176.0 L 139.2,176.2 L 141.1,176.2 L 143.1,176.0 L 145.0,175.6 L 146.9,175.0 L 148.8,174.2 L 150.7,173.2 L 152.6,172.0 L 154.5,170.7 L 156.5,169.1 L 158.4,167.4 L 160.3,165.4 L 162.2,163.3 L 164.1,161.0 L 166.0,158.5 L 167.9,155.8 L 169.9,152.9 L 171.8,149.8 L 173.7,146.5 L 175.6,143.0 L 177.5,139.4 L 179.4,135.5 L 181.3,131.5 L 183.2,127.2 L 185.2,122.8 L 187.1,118.2 L 189.0,113.3 L 190.9,108.3 L 192.8,103.1 L 194.7,97.7 L 196.6,92.2 L 198.6,86.4 L 200.5,80.4 L 202.4,74.3 L 204.3,67.9 L 206.2,61.4 L 208.1,54.6 L 210.0,47.7 L 212.0,40.6 L 213.9,33.3 L 215.8,25.8 L 217.7,18.1" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+          <!-- Curve C: y = f'(x) [DOTTED cubic passing (-2,0), local max at x=-1, tangent at (1,0)] -->
+          <path d="M 34.9,224.7 L 37.0,213.2 L 39.0,202.2 L 41.0,191.8 L 43.1,181.8 L 45.1,172.4 L 47.2,163.4 L 49.2,155.0 L 51.2,147.0 L 53.3,139.4 L 55.3,132.3 L 57.3,125.7 L 59.4,119.5 L 61.4,113.6 L 63.4,108.2 L 65.5,103.2 L 67.5,98.6 L 69.6,94.4 L 71.6,90.5 L 73.6,87.0 L 75.7,83.8 L 77.7,80.9 L 79.7,78.4 L 81.8,76.2 L 83.8,74.3 L 85.8,72.6 L 87.9,71.3 L 89.9,70.2 L 92.0,69.4 L 94.0,68.8 L 96.0,68.5 L 98.1,68.4 L 100.1,68.5 L 102.1,68.8 L 104.2,69.3 L 106.2,70.0 L 108.2,70.9 L 110.3,72.0 L 112.3,73.2 L 114.4,74.5 L 116.4,76.0 L 118.4,77.6 L 120.5,79.3 L 122.5,81.1 L 124.5,83.0 L 126.6,84.9 L 128.6,87.0 L 130.6,89.1 L 132.7,91.2 L 134.7,93.4 L 136.8,95.6 L 138.8,97.9 L 140.8,100.1 L 142.9,102.3 L 144.9,104.6 L 146.9,106.8 L 149.0,108.9 L 151.0,111.0 L 153.0,113.1 L 155.1,115.1 L 157.1,117.0 L 159.2,118.8 L 161.2,120.5 L 163.2,122.1 L 165.3,123.6 L 167.3,125.0 L 169.3,126.2 L 171.4,127.3 L 173.4,128.2 L 175.4,128.9 L 177.5,129.5 L 179.5,129.8 L 181.6,130.0 L 183.6,129.9 L 185.6,129.6 L 187.7,129.1 L 189.7,128.4 L 191.7,127.3 L 193.8,126.0 L 195.8,124.5 L 197.8,122.6 L 199.9,120.4 L 201.9,118.0 L 204.0,115.2 L 206.0,112.1 L 208.0,108.6 L 210.1,104.8 L 212.1,100.6 L 214.1,96.1 L 216.2,91.1 L 218.2,85.8 L 220.2,80.1 L 222.3,73.9 L 224.3,67.3 L 226.4,60.3 L 228.4,52.9 L 230.4,45.0 L 232.5,36.6 L 234.5,27.7" fill="none" stroke="var(--svg-stroke)" stroke-width="2.1" stroke-dasharray="2,3"/>
+
+          <!-- Key Tick Points on x-axis -->
+          <circle cx="56" cy="130" r="2.8" fill="var(--svg-stroke)"/>
+          <circle cx="98" cy="130" r="2.8" fill="var(--svg-stroke)"/>
+          <circle cx="182" cy="130" r="2.8" fill="var(--svg-stroke)"/>
+
+          <!-- Labels -->
+          <text x="256" y="146" font-size="12" font-style="italic" fill="var(--svg-stroke)" class="svg-label">x</text>
+          <text x="148" y="18" font-size="12" font-style="italic" fill="var(--svg-stroke)" class="svg-label">y</text>
+          <text x="126" y="144" font-size="11.5" fill="var(--svg-stroke)" class="svg-label">O</text>
+          <text x="45" y="147" font-size="11.5" fill="var(--svg-stroke)" class="svg-label">-2</text>
+          <text x="88" y="147" font-size="11.5" fill="var(--svg-stroke)" class="svg-label">-1</text>
+          <text x="179" y="147" font-size="11.5" fill="var(--svg-stroke)" class="svg-label">1</text>
+
+          <!-- Curve Letter Labels matching original exam paper -->
+          <text x="206" y="21" font-size="13" font-weight="bold" font-style="italic" fill="var(--svg-stroke)" class="svg-label">A</text>
+          <text x="237" y="27" font-size="13" font-weight="bold" font-style="italic" fill="var(--svg-stroke)" class="svg-label">C</text>
+          <text x="247" y="54" font-size="13" font-weight="bold" font-style="italic" fill="var(--svg-stroke)" class="svg-label">B</text>
+        </svg>
+        <div class="svg-caption">原題附圖精準還原：實線 $B$、虛線 $A$、點線 $C$（1:1 比例）</div>
+      </div>
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】多項式次數與導函數圖形判讀</div>
+      已知 $f(x)$ 為四次多項式，故 $f'(x)$ 為三次多項式，$f''(x)$ 為二次多項式（拋物線）：<br>
+      <ul>
+        <li><strong>辨識三條曲線</strong>：
+          <ul>
+            <li>虛線 $A$ 為開口向上的拋物線（二次），故 <strong>$A$ 為 $y = f''(x)$</strong>。</li>
+            <li>點線 $C$ 在 $x = -1$ 與 $x = 1$ 處有水平切線（極值點對應 $f''(x) = 0$ 的兩根），故 <strong>$C$ 為 $y = f'(x)$</strong>。</li>
+            <li>實線 $B$ 在 $x = -2$ 處有極小值、在 $x = 1$ 處有水平反曲點（對應 $f'(x) = 0$ 的單根 $-2$ 與二重根 $1$），故 <strong>$B$ 為 $y = f(x)$</strong>。</li>
+          </ul>
+        </li>
+        <li><strong>(1) 錯誤</strong>：曲線 $B$ 才是 $y = f(x)$ 的圖形，曲線 $C$ 為 $y = f'(x)$。</li>
+        <li><strong>(2) 錯誤</strong>：$x = -1$ 是導函數 $f'(x)$ 的極大值點，對應原函數 $f(x)$ 的<strong>反曲點</strong>，而非極大值。</li>
+        <li><strong>(3) 正確</strong>：在區間 $(-1, 1)$ 上，曲線 $A$ 在 $x$ 軸下方，即 $f''(x) < 0$，故 $y = f(x)$ 圖形的凹口向下。</li>
+        <li><strong>(4) 正確</strong>：$f''(x) = 0$ 有兩相異實根 $x = -1$ 與 $x = 1$，且 $f''(x)$ 在這兩點左右異號，故 $y = f(x)$ 有兩個相異的反曲點。</li>
+        <li><strong>(5) 正確</strong>：三次函數 $y = f'(x)$ 的對稱中心（反曲點）發生在 $(f'(x))'' = f'''(x) = 0$ 處，即二次函數 $y = f''(x)$ 的頂點處。因拋物線 $A$ 通過 $(-1,0)$ 與 $(1,0)$，其對稱軸為 $x = 0$（$y$ 軸），故 $y = f'(x)$ 的對稱中心必在 $y$ 軸上。</li>
+      </ul>
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【考場神技】次數＋反推解析式秒驗證</div>
+      由拋物線 $A$ 通過 $(-1,0), (1,0)$ 且開口向上，直接設 $f''(x) = 12a(x^2 - 1)$（$a > 0$）。<br>
+      反導函數得 $f'(x) = 4a(x^3 - 3x) + k$，由曲線 $C$ 通過 $(1, 0)$ 代入得 $k = 8a$，故：
+      \[ f'(x) = 4a(x^3 - 3x + 2) = 4a(x - 1)^2(x + 2) \]
+      一眼可見：① 恰好通過 $(-2,0)$ 並與 $x$ 軸相切於 $(1,0)$；② <strong>缺少 $x^2$ 項</strong>，立刻秒證選項 (5)「$y = f'(x)$ 對稱中心在 $y$ 軸上」！
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【易錯觀念辨析：水平反曲點 $\neq$ 極值點】</div>
+      <ul>
+        <li>切勿混淆「$f'(x)$ 的極值點」與「$f(x)$ 的極值點」：$x = -1$ 是 $f'(x)$ 的波峰，但對 $f(x)$ 而言只是切線斜率最大的<strong>反曲點</strong>。</li>
+        <li><strong>經典陷阱</strong>：在 $x = 1$ 處雖然 $f'(1) = 0$，但因為曲線 $C$（$f'(x)$）在 $x = 1$ 左右<strong>恆為正</strong>（相切而不穿過 $x$ 軸），所以 $f(x)$ 在 $x = 1$ 兩側皆遞增，$x = 1$ 是「<span class="hl-red">水平反曲點</span>」，<strong>不是極值點</strong>！本題四次函數 $f(x)$ 其實只有 $x = -2$ 一個極小值。</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：(3)(4)(5)</span>
+    </div>
+  </div>
+
+  <!-- Question 4 -->
+  <div class="q-card" id="q4">
+    <div class="q-layout">
+      <div class="q-main">
+        <div class="q-stem">
+          4. 右圖為三次函數 $f(x) = ax^3 + bx^2 + cx + d$ 的圖形。試選出正確的選項。
+        </div>
+        <div class="options-vert">
+          <span>(1) $a < 0$</span>
+          <span>(2) $b > 0$</span>
+          <span>(3) $c > 0$</span>
+          <span>(4) $b^2 > 3ac$</span>
+          <span>(5) $b^2 > 4ac$</span>
+        </div>
+      </div>
+
+      <!-- Original Figure SVG for Q4 (1:1 scale) -->
+      <div class="q-figure">
+        <svg width="240" height="220" viewBox="0 0 240 220">
+          <!-- Axes: Origin at (65, 145) -->
+          <line x1="20" y1="145" x2="220" y2="145" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+          <polygon points="220,141.5 228,145 220,148.5" fill="var(--svg-stroke)"/>
+          <line x1="65" y1="205" x2="65" y2="20" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+          <polygon points="61.5,20 65,12 68.5,20" fill="var(--svg-stroke)"/>
+
+          <!-- Cubic curve -->
+          <path d="M 45 25 C 62 92, 82 154, 101 154 C 120 154, 136 82, 155 82 C 174 82, 190 140, 200 198" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+
+          <!-- Labels -->
+          <text x="216" y="160" font-size="12" font-style="italic" fill="var(--svg-stroke)" class="svg-label">x</text>
+          <text x="72" y="22" font-size="12" font-style="italic" fill="var(--svg-stroke)" class="svg-label">y</text>
+          <text x="52" y="159" font-size="11.5" fill="var(--svg-stroke)" class="svg-label">O</text>
+        </svg>
+        <div class="svg-caption">原題附圖（兩軸單位長 1:1 精準比例）</div>
+      </div>
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】三次函數係數與極值幾何判定</div>
+      求導函數得 $f'(x) = 3ax^2 + 2bx + c$，$f''(x) = 6ax + 2b$：<br>
+      <ul>
+        <li><strong>(1) 正確</strong>：當 $x \to \infty$ 時，$f(x) \to -\infty$（圖形右端向下），故首項係數 <strong>$a < 0$</strong>。</li>
+        <li><strong>(2) 正確</strong>：圖形的兩個極值點橫坐標 $x_1, x_2$ 皆為正數，故反曲點橫坐標 $-\d\frac{b}{3a} = \d\frac{x_1+x_2}{2} > 0$。因為 $a < 0$，所以 <strong>$b > 0$</strong>。</li>
+        <li><strong>(3) 錯誤</strong>：$c = f'(0)$ 代表圖形在 $y$ 軸交點 $(0, d)$ 處的切線斜率。由圖可知 $f(x)$ 在 $x = 0$ 處正在遞減，故切線斜率 <strong>$c = f'(0) < 0$</strong>。</li>
+        <li><strong>(4) 正確</strong>：三次函數有兩個相異極值點，代表 $f'(x) = 3ax^2 + 2bx + c = 0$ 有兩相異實根，其判別式 $\Delta = (2b)^2 - 4(3a)(c) = 4(b^2 - 3ac) > 0 \implies$ <strong>$b^2 > 3ac$</strong>。</li>
+        <li><strong>(5) 正確</strong>：過 $y$ 軸截距點 $(0, d)$ 作水平線 $y = d$（如下方輔助圖紅線所示）。因為極小值 $f(x_1) < 0 < d$ 且極大值 $f(x_2) > d$，故水平線 $y = d$ 與 $y = f(x)$ 圖形有<strong>三個相異交點</strong>！<br>
+        解聯立方程式 $f(x) = d \implies ax^3 + bx^2 + cx = 0 \implies x(ax^2 + bx + c) = 0$ 有三相異實根，代表二次方程式 $ax^2 + bx + c = 0$ 有兩個非零相異實根，故判別式 $b^2 - 4ac > 0 \implies$ <strong>$b^2 > 4ac$</strong>。</li>
+      </ul>
+
+      <!-- Proactive SVG for y = d horizontal line intersection -->
+      <div class="aux-svg-wrap">
+        <svg width="260" height="210" viewBox="0 0 260 210">
+          <!-- Axes -->
+          <line x1="20" y1="140" x2="235" y2="140" stroke="var(--svg-axis)" stroke-width="1.4"/>
+          <polygon points="235,136.5 243,140 235,143.5" fill="var(--svg-axis)"/>
+          <line x1="65" y1="195" x2="65" y2="18" stroke="var(--svg-axis)" stroke-width="1.4"/>
+          <polygon points="61.5,18 65,10 68.5,18" fill="var(--svg-axis)"/>
+
+          <!-- Cubic curve -->
+          <path d="M 45 20 C 62 87, 82 149, 101 149 C 120 149, 136 77, 155 77 C 174 77, 190 135, 200 193" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+
+          <!-- Horizontal line y = d -->
+          <line x1="25" y1="91.6" x2="225" y2="91.6" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+
+          <!-- 3 intersection points with y = d -->
+          <circle cx="65" cy="91.6" r="4" fill="#dc2626"/>
+          <circle cx="137" cy="91.6" r="4" fill="#dc2626"/>
+          <circle cx="171" cy="91.6" r="4" fill="#dc2626"/>
+
+          <!-- Labels -->
+          <text x="180" y="84" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">y = d (三交點)</text>
+          <text x="26" y="88" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">(0, d)</text>
+          <text x="52" y="154" font-size="11.5" fill="var(--svg-axis)" class="svg-label">O</text>
+        </svg>
+        <div class="svg-caption">選項 (5) 破題關鍵：水平線 $y = d$ 與圖形交於相異三點（1:1 比例）</div>
+      </div>
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【考場另解與雙重驗證技巧】</div>
+      <ul>
+        <li><strong>用「根與係數」判定 $b, c$ 正負（零目測誤差）</strong>：設兩極值點為 $x_1, x_2$（由圖皆在 $y$ 軸右側，故 $x_1 > 0, x_2 > 0$），它們是 $f'(x) = 3ax^2 + 2bx + c = 0$ 的兩正根：
+          <ul>
+            <li>兩根之和 $x_1 + x_2 = -\d\frac{2b}{3a} > 0$，配合 $a < 0 \implies \mathbf{b > 0}$。</li>
+            <li>兩根之積 $x_1 x_2 = \d\frac{c}{3a} > 0$，配合 $a < 0 \implies \mathbf{c < 0}$（比肉眼看 $(0,d)$ 切線斜率更不易看走眼）。</li>
+          </ul>
+        </li>
+        <li><strong>選項 (5) 圖形平移法</strong>：將原圖形向下平移 $d$ 單位得 $g(x) = f(x) - d = x(ax^2 + bx + c)$。平移後圖形通過原點，且原極小值 $< 0$、原極大值 $> d$，故平移後兩極值仍一負一正 $\implies g(x)=0$ 有三相異實根 $\implies ax^2+bx+c=0$ 有兩相異非零實根 $\implies b^2 - 4ac > 0$。</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【易錯盲點提醒】</div>
+      切勿在選項 (4) 誤以為「$a, c$ 異號所以 $b^2 > 3ac$ 恆成立」——本題中 $a < 0$ 且 $c < 0$，因此 $ac > 0$！$b^2 > 3ac$ 必須依靠「<strong>三次函數有兩個相異極值 $\iff f'(x)=0$ 判別式大於 $0$</strong>」才能嚴格推出。
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：(1)(2)(4)(5)</span>
+    </div>
+  </div>
+
+  <!-- Question 5 -->
+  <div class="q-card" id="q5">
+    <div class="q-stem">
+      5. 設 $f'(x)$ 表示實係數多項式函數 $f(x)$ 的導函數，已知 $y = f'(x)$ 的圖形是一個通過點 $(-1,0)$ 和點 $(3,0)$ 且開口向下的拋物線。試選出正確的選項。
+    </div>
+    <div class="options-vert">
+      <span>(1) $f(x)$ 的首項係數（最高次項係數）為負</span>
+      <span>(2) $f(x)$ 在 $x > 3$ 的範圍內必為遞增</span>
+      <span>(3) $f(x)$ 一定恰有兩個極值</span>
+      <span>(4) 若 $f(x) = 0$ 有三個相異實根，則 $f(1) = 0$</span>
+      <span>(5) 若 $f(-1) > 0$，則 $f(x) = 0$ 恰有一個實根</span>
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】導函數拋物線與原函數增減對照</div>
+      因為 $y = f'(x)$ 為通過 $(-1,0), (3,0)$ 且開口向下的拋物線，可設 $f'(x) = 3a(x+1)(x-3)$，其中 $a < 0$。則 $f(x)$ 為首項係數是 $a$ 的三次多項式函數。
+
+      <!-- Proactive SVG aligning f'(x) and f(x) -->
+      <div class="aux-svg-wrap">
+        <svg width="340" height="240" viewBox="0 0 340 240">
+          <!-- Vertical alignment lines at x = -1 (110), x = 1 (170), x = 3 (230) -->
+          <line x1="110" y1="15" x2="110" y2="225" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="170" y1="15" x2="170" y2="225" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="230" y1="15" x2="230" y2="225" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+          <!-- Top Graph: y = f'(x) -->
+          <line x1="30" y1="75" x2="310" y2="75" stroke="var(--svg-axis)" stroke-width="1.4"/>
+          <polygon points="310,71.5 318,75 310,78.5" fill="var(--svg-axis)"/>
+          <path d="M 85 112 Q 170 -10 255 112" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+          <circle cx="110" cy="75" r="3.5" fill="#2563eb"/>
+          <circle cx="230" cy="75" r="3.5" fill="#2563eb"/>
+          <text x="100" y="92" font-size="11.5" font-weight="bold" fill="var(--svg-axis)" class="svg-label">-1</text>
+          <text x="234" y="92" font-size="11.5" font-weight="bold" fill="var(--svg-axis)" class="svg-label">3</text>
+          <text x="165" y="55" font-size="13" font-weight="bold" fill="#2563eb" class="svg-label">+</text>
+          <text x="75" y="95" font-size="13" font-weight="bold" fill="#dc2626" class="svg-label">-</text>
+          <text x="260" y="95" font-size="13" font-weight="bold" fill="#dc2626" class="svg-label">-</text>
+          <text x="255" y="38" font-size="12" font-weight="bold" fill="#2563eb" class="svg-label">y = f'(x)</text>
+
+          <!-- Bottom Graph: y = f(x) when f(-1) > 0 -->
+          <line x1="30" y1="205" x2="310" y2="205" stroke="var(--svg-axis)" stroke-width="1.4"/>
+          <polygon points="310,201.5 318,205 310,208.5" fill="var(--svg-axis)"/>
+          <path d="M 65 130 C 85 170, 95 182, 110 182 C 140 182, 200 128, 230 128 C 255 128, 275 175, 295 225" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+          <circle cx="110" cy="182" r="4" fill="#dc2626"/>
+          <circle cx="170" cy="155" r="3.5" fill="#16a34a"/>
+          <circle cx="230" cy="128" r="4" fill="#dc2626"/>
+          <circle cx="284" cy="205" r="4" fill="#16a34a"/>
+          <text x="78" y="198" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">極小 f(-1)&gt;0</text>
+          <text x="208" y="118" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">極大 f(3)</text>
+          <text x="142" y="148" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">反曲點 x=1</text>
+          <text x="255" y="155" font-size="12" font-weight="bold" fill="#dc2626" class="svg-label">y = f(x)</text>
+        </svg>
+        <div class="svg-caption">導函數 $y = f'(x)$ 正負號與原函數 $y = f(x)$ 極值及實根個數對照圖</div>
+      </div>
+
+      <ul>
+        <li><strong>(1) 正確</strong>：$y = f'(x)$ 開口向下，代表 $3a < 0 \implies a < 0$，即 $f(x)$ 的首項係數為負。</li>
+        <li><strong>(2) 錯誤</strong>：當 $x > 3$ 時，$f'(x) < 0$，故 $f(x)$ 在 $x > 3$ 的範圍內必為<strong>嚴格遞減</strong>。</li>
+        <li><strong>(3) 正確</strong>：$f'(x)$ 在 $x = -1$ 由負變正（有極小值 $f(-1)$），在 $x = 3$ 由正變負（有極大值 $f(3)$），故一定恰有兩個極值。</li>
+        <li><strong>(4) 錯誤</strong>：$x = \d\frac{-1+3}{2} = 1$ 為 $f(x)$ 的反曲點橫坐標。$f(x) = 0$ 有三相異實根只需極小值 $f(-1) < 0$ 且極大值 $f(3) > 0$，反曲點 $(1, f(1))$ 不必落在 $x$ 軸上（即 $f(1)$ 不一定為 $0$）。</li>
+        <li><strong>(5) 正確</strong>：若極小值 $f(-1) > 0$，則極大值 $f(3) > f(-1) > 0$（兩極值皆在 $x$ 軸上方）。因此當 $x \le 3$ 時恆有 $f(x) \ge f(-1) > 0$；僅在 $x > 3$ 時，$f(x)$ 由 $f(3) > 0$ 嚴格遞減至 $-\infty$，恰與 $x$ 軸交於一點。故 $f(x) = 0$ 恰有一個實根。</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【觀念辨析與考場草圖技巧】</div>
+      <ul>
+        <li><strong>選項 (4) 觀念辨析</strong>：很多同學因為記熟「三次函數對稱中心」而誤選 (4)。記住：唯有當「<span class="hl-red">三個實根成等差數列</span>」時，中間那根才會剛好是反曲點（即 $f(1) = 0$）；一般情況下只要兩極值異號 $f(-1)f(3) < 0$ 即可有三相異實根！</li>
+        <li><strong>考場 5 秒草圖法</strong>：列出 $f'(x)$ 在 $-1, 3$ 處的正負表（$-$ / $+$ / $-$），對齊畫出「$\searrow \nearrow \searrow$」波浪圖，標上左低谷 $f(-1)$ 與右高峰 $f(3)$，再拿筆當作 $x$ 軸上下平移掃描，選項 (2)(3)(4)(5) 一眼看穿。</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：(1)(3)(5)</span>
+    </div>
+  </div>
+
+  <!-- Question 6 -->
+  <div class="q-card" id="q6">
+    <div class="q-stem">
+      6. 下列各函數中，試選出在 $x = 1$ 處可微分的選項。（$|\ |$ 為絕對值；$[\ ]$ 為高斯符號）
+    </div>
+    <div class="options-vert">
+      <span>(1) $f(x) = (x-1)|x-1|$</span>
+      <span>(2) $f(x) = (x-1)[x-1]$</span>
+      <span>(3) $f(x) = \begin{cases} x^3 & , x \le 1 \\ 2x-1 & , x > 1 \end{cases}$</span>
+      <span>(4) $f(x) = \begin{cases} x^2 & , x \le 1 \\ 2x & , x > 1 \end{cases}$</span>
+      <span>(5) $f(x) = \begin{cases} x^3 & , x \le 1 \\ (x-1)^2\left[\d\frac{1}{x-1}\right] + 2x - 1 & , x > 1 \end{cases}$</span>
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】導數定義與夾擠定理檢驗可微性</div>
+      <ul>
+        <li><strong>(1) 可微分</strong>：$f(1) = 0$。由導數定義：
+          \[ f'(1) = \d\lim_{x \to 1} \frac{(x-1)|x-1| - 0}{x - 1} = \d\lim_{x \to 1} |x - 1| = 0 \]
+          極限存在，故在 $x = 1$ 處可微分。</li>
+        <li><strong>(2) 不可微分</strong>：$f(1) = 0$。差商為 $\d\frac{f(x)-f(1)}{x-1} = [x-1]$。<br>
+          右導數 $f'_+(1) = \d\lim_{x \to 1^+} [x-1] = 0$，左導數 $f'_-(1) = \d\lim_{x \to 1^-} [x-1] = -1$。左右導數不相等，故不可微分。</li>
+        <li><strong>(3) 不可微分</strong>：在 $x = 1$ 處連續（左右極限皆為 $1$），但左導數 $f'_-(1) = \left.(3x^2)\right|_{x=1} = 3$，右導數 $f'_+(1) = 2$。因 $3 \ne 2$，故不可微分。</li>
+        <li><strong>(4) 不可微分</strong>：$\d\lim_{x \to 1^-} f(x) = 1^2 = 1 \ne \d\lim_{x \to 1^+} f(x) = 2(1) = 2$，在 $x = 1$ 處<strong>不連續</strong>，必不可微分。</li>
+        <li><strong>(5) 可微分</strong>：$f(1) = 1^3 = 1$。<br>
+          ① 先驗連續：當 $x > 1$ 時，由 $\d\frac{1}{x-1} - 1 < \left[\d\frac{1}{x-1}\right] \le \d\frac{1}{x-1}$，同乘 $(x-1)^2 > 0$ 得 $(x-1) - (x-1)^2 < (x-1)^2\left[\d\frac{1}{x-1}\right] \le x - 1$，由夾擠定理知 $x \to 1^+$ 時該項趨近 $0$，故 $\d\lim_{x \to 1^+} f(x) = 0 + 2(1) - 1 = 1 = f(1)$，連續成立。<br>
+          ② 左導數：$f'_-(1) = \left.(3x^2)\right|_{x=1} = 3$。<br>
+          ③ 右導數：
+          \[ f'_+(1) = \d\lim_{x \to 1^+} \frac{(x-1)^2\left[\frac{1}{x-1}\right] + 2x - 1 - 1}{x - 1} = \d\lim_{x \to 1^+} \left\{ (x-1)\left[\d\frac{1}{x-1}\right] + 2 \right\} \]
+          取 $u = \d\frac{1}{x-1} > 0$ 代入 $u - 1 < [u] \le u$，同乘 $(x - 1) > 0$ 得：
+          \[ 1 - (x - 1) < (x - 1)\left[\d\frac{1}{x-1}\right] \le 1 \]
+          當 $x \to 1^+$ 時，由<strong>夾擠定理</strong>知 $\d\lim_{x \to 1^+} (x-1)\left[\d\frac{1}{x-1}\right] = 1$，故 $f'_+(1) = 1 + 2 = 3$。<br>
+          因為 $f'_-(1) = f'_+(1) = 3$，故在 $x = 1$ 處可微分！</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">💡 【觀念辨析與考場秒殺定理（精確修正版）】</div>
+      <ul>
+        <li><strong>秒殺定理 1（乘積消尖點）</strong>：只要 $g(x)$ 在 $x = a$ 處<strong>連續</strong>（<span class="hl-blue">不需 $g(a)=0$</span>），則 $h(x) = (x - a)g(x)$ 在 $x = a$ 處必可微分，且 $h'(a) = g(a)$！<br>
+        → 選項 (1) 中 $|x-1|$ 在 $x=1$ 連續，直接秒選；選項 (2) 中 $[x-1]$ 在 $x=1$ 不連續，直接淘汰！</li>
+        <li><strong>秒殺定理 2（高斯經典極限）</strong>：當 $t \to 0$ 時，$t\left[\d\frac{1}{t}\right] \to 1$（左右極限皆為 $1$），故 $(x-1)^2\left[\d\frac{1}{x-1}\right]$ 在 $x=1$ 處的導數貢獻恆為 $1$，加上 $2x-1$ 的斜率 $2$ 恰為 $1 + 2 = 3$，與左導數 $3(1)^2 = 3$ 完美銜接！</li>
+        <li><strong>兩大致命易錯陷阱</strong>：
+          <br>① <strong>分段函數第一步必先驗連續</strong>：選項 (4) 若忘記驗連續就直接把上下兩段微分，會誤看到 $(x^2)'|_{x=1} = 2$ 與 $(2x)' = 2$ 相等而踩雷！
+          <br>② <strong>選項 (5) 禁止先微分再代 $1$（亦不可用羅必達）</strong>：在 $x = 1 + \frac{1}{n}$（$n \in \mathbb{N}$）處有無窮多個斷點逼近 $1$，故 $x=1$ 右側任意小開區間內都不存在導函數，卻能在<strong>單點 $x=1$</strong> 可微，必須回歸「導數定義＋夾擠定理」。</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：(1)(5)</span>
+    </div>
+  </div>
+
+  <!-- ==================== 三、填充題 ==================== -->
+  <div class="section-banner">
+    <h2 class="section-title">三、填充題（共 54 分）</h2>
+    <p class="section-desc">說明：第 7 題至第 15 題，每題 6 分。每題須完全答對才給分，答錯不倒扣。分數值需化為最簡分數，根式亦需化為最簡根式。</p>
+  </div>
+
+  <!-- Question 7 -->
+  <div class="q-card" id="q7">
+    <div class="q-stem">
+      7. 在函數 $f(x) = x^2 + 4x + 5$ 圖形上，切線斜率為 $-2$ 的點坐標為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】導數即切線斜率</div>
+      求導函數得 $f'(x) = 2x + 4$。令切線斜率 $f'(x) = -2$：
+      \[ 2x + 4 = -2 \implies 2x = -6 \implies x = -3 \]
+      將 $x = -3$ 代回原函數求 $y$ 坐標：
+      \[ f(-3) = (-3)^2 + 4(-3) + 5 = 9 - 12 + 5 = 2 \]
+      故所求切點坐標為 $(-3, 2)$。
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【考場另解（驗算用）】重根配方法</div>
+      設切線為 $y = -2x + k$，與拋物線聯立得 $x^2 + 6x + (5 - k) = 0$。相切必為重根，故重根位置直接為 $x = -\d\frac{6}{2} = -3$，代回得 $y = 2$。
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【易錯提醒】</div>
+      求出 $x = -3$ 後務必代回「原函數 $f(x)$」求 $y$ 坐標，切勿誤代回 $f'(x)$ 或忘記寫成坐標形式 $(-3, 2)$。
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：\((-3, 2)\)</span>
+    </div>
+  </div>
+
+  <!-- Question 8 -->
+  <div class="q-card" id="q8">
+    <div class="q-stem">
+      8. 設 $f(x) = \d\frac{(x-3)(x-4)(x-5)}{(x-1)(x-2)}$，求 $f'(4) =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】利用導數定義消去零因式</div>
+      觀察發現分子含有 $(x-4)$ 因式，故 $f(4) = 0$。直接使用<strong>導數定義</strong>計算最快：
+      \[ f'(4) = \d\lim_{x \to 4} \frac{f(x) - f(4)}{x - 4} = \d\lim_{x \to 4} \frac{(x-3)(x-5)}{(x-1)(x-2)} = \d\frac{(4-3)(4-5)}{(4-1)(4-2)} = \d\frac{1 \times (-1)}{3 \times 2} = -\d\frac{1}{6} \]
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚡ 【考場秒殺技巧：遮蓋法（切忌硬展開）】</div>
+      若函數可寫成 $f(x) = (x - a) \cdot g(x)$ 且 $g(x)$ 在 $x = a$ 處連續，則 <strong>$f'(a) = g(a)$</strong>！<br>
+      遇到求根處的導數 $f'(4)$，千萬不要硬用商的微分法則展開（極易算錯又耗時），直接用手遮住 $(x-4)$，把剩下的部分代入 $x = 4$，3 秒得 $-\d\frac{1}{6}$！
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：\(-\d\frac{1}{6}\)</span>
+    </div>
+  </div>
+
+  <!-- Questions 9 & 10 -->
+  <div class="q-card" id="q9">
+    <div id="q10"></div>
+    <div class="q-group-header">9–10 題為題組</div>
+    <div class="q-stem">
+      設 $f(x) = \d\frac{\sqrt{x+4}}{x}$。<br>
+      9. 求 $f'(5) =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。<br>
+      10. 已知 $f(5) = 0.6$。利用 $f(x)$ 在 $x = 5$ 的一次近似（一次估計），求 $f(4.97)$ 的近似值為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。（請以小數作答；此題利用一次近似公式所得之近似值為四位小數，請完整寫出）
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】商的微分法則與一次近似估計</div>
+      <strong>第 9 題：</strong><br>
+      將分子寫為 $(x+4)^{1/2}$，由<strong>除法微分公式</strong> $\left(\d\frac{u}{v}\right)' = \d\frac{u'v - uv'}{v^2}$：
+      \[ f'(x) = \d\frac{\d\frac{1}{2}(x+4)^{-1/2} \cdot x - \sqrt{x+4} \cdot 1}{x^2} \]
+      直接代入 $x = 5$（此時 $\sqrt{5+4} = 3$）：
+      \[ f'(5) = \d\frac{\d\frac{1}{2 \times 3} \times 5 - 3}{5^2} = \d\frac{\d\frac{5}{6} - 3}{25} = \d\frac{-\d\frac{13}{6}}{25} = -\d\frac{13}{150} \]
+      <hr style="border:0; border-top:1px dashed var(--border-color); margin:12px 0;">
+      <strong>第 10 題：</strong><br>
+      函數 $f(x)$ 在 $x = 5$ 處的<strong>一次近似公式</strong>（切線估計）為：
+      \[ f(x) \approx f(5) + f'(5)(x - 5) \]
+      代入 $x = 4.97$、$f(5) = 0.6$ 與 $f'(5) = -\d\frac{13}{150}$：
+      \[ f(4.97) \approx 0.6 + \left(-\d\frac{13}{150}\right)(4.97 - 5) = 0.6 + \left(-\d\frac{13}{150}\right)(-0.03) \]
+      \[ = 0.6 + \d\frac{13}{150} \times \d\frac{3}{100} = 0.6 + \d\frac{13}{5000} = 0.6 + 0.0026 = 0.6026 \]
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【第 9 題學霸另解】平方隱微分法（完全免商法則與根號微分！）</div>
+      將 $f(x) = \d\frac{\sqrt{x+4}}{x}$ 兩邊平方並拆項，瞬間消滅根號與分式：
+      \[ [f(x)]^2 = \d\frac{x+4}{x^2} = x^{-1} + 4x^{-2} \]
+      兩邊同時對 $x$ 微分：
+      \[ 2f(x)f'(x) = -x^{-2} - 8x^{-3} \]
+      直接代入 $x = 5$ 以及題組第 10 題現成送的 $f(5) = 0.6 = \d\frac{3}{5}$：
+      \[ 2 \cdot \d\frac{3}{5} f'(5) = -\d\frac{1}{25} - \d\frac{8}{125} = -\d\frac{13}{125} \implies f'(5) = -\d\frac{13}{150} \]
+      乾淨俐落，完全避開商法則分子正負次序搞反的風險！
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【易錯點與 1 秒正負號防呆檢查】</div>
+      <ul>
+        <li><strong>第 9 題</strong>：使用商法則時，切記「上微下不微 <strong>減</strong> 上不微下微」，次序顛倒會錯算成正號。</li>
+        <li><strong>第 10 題防呆</strong>：$\Delta x = 4.97 - 5 = -0.03$ 最容易漏掉負號（誤算成 $0.6 - 0.0026 = 0.5974$）。利用<strong>增減直覺防呆</strong>：因為 $f'(5) < 0$ 代表函數在 $x=5$ 附近<strong>遞減</strong>，往左退到 $4.97$ 時，函數值必<span class="hl-red">略大於 $0.6$</span>，一眼確認答案是 $0.6026$ 而非 $0.5974$！</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：第 9 題 \(-\d\frac{13}{150}\) ／ 第 10 題 \(0.6026\)</span>
+    </div>
+  </div>
+
+  <!-- Question 11 -->
+  <div class="q-card" id="q11">
+    <div class="q-stem">
+      11. 坐標平面上，通過點 $(1,-1)$ 且與函數 $y = x^2 + 2$ 圖形相切的直線中，斜率為正數的直線方程式為 $ax - y + b = 0$（其中 $a, b$ 為實數），試求數對 $(a, b) =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】設切點參數求曲線外一點切線</div>
+      先檢驗點 $(1, -1)$：代入 $x^2 + 2 = 1^2 + 2 = 3 \ne -1$，確認此點在<strong>曲線外</strong>。<br>
+      設切點為 $P(t, t^2 + 2)$。因為 $y' = 2x$，所以在點 $P$ 處的切線斜率為 $m = 2t$。<br>
+      又切線通過點 $(1, -1)$，利用兩點斜率公式列式：
+      \[ \d\frac{(t^2 + 2) - (-1)}{t - 1} = 2t \implies t^2 + 3 = 2t^2 - 2t \implies t^2 - 2t - 3 = 0 \implies (t - 3)(t + 1) = 0 \]
+      解得 $t = 3$ 或 $t = -1$。<br>
+      因為題目要求切線斜率 $m = 2t > 0$，故取 $t = 3$，此時切線斜率 $m = 6$。<br>
+      由點斜式得切線方程式：
+      \[ y - (-1) = 6(x - 1) \implies 6x - y - 7 = 0 \]
+      對照 $ax - y + b = 0$，得數對 $(a, b) = (6, -7)$。
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【學霸另解全集】判別式法 ＋ 切點弦（極線）法 ＋ 中點驗算</div>
+      <ul>
+        <li><strong>另解 1（二次曲線判別式法）</strong>：設過 $(1, -1)$ 的切線為 $y + 1 = m(x - 1) \implies y = mx - m - 1$，代入 $y = x^2 + 2$ 得 $x^2 - mx + (m + 3) = 0$。相切即判別式 $\Delta = m^2 - 4(m + 3) = (m - 6)(m + 2) = 0$，取正斜率 $m = 6$，代回得 $6x - y - 7 = 0 \implies (a, b) = (6, -7)$。</li>
+        <li><strong>另解 2（拋物線切點弦／極線公式）</strong>：過外點 $(x_0, y_0) = (1, -1)$ 作 $y = x^2 + 2$ 兩切線，兩切點連線方程式為 $\d\frac{y + y_0}{2} = x_0 x + 2 \implies \d\frac{y - 1}{2} = x + 2 \implies y = 2x + 5$。與 $y = x^2 + 2$ 聯立得 $x^2 - 2x - 3 = 0 \implies x = 3, -1$。</li>
+        <li><strong>考場 1 秒驗算（中點性質）</strong>：過二次函數 $y = Ax^2 + Bx + C$ 外一點 $(x_0, y_0)$ 作兩切線，兩切點橫坐標 $t_1, t_2$ 的中點<strong>必等於 $x_0$</strong>！檢驗 $\d\frac{3 + (-1)}{2} = 1 = x_0$，立即確認切點無誤。</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【兩大常見失誤提醒】</div>
+      1. <strong>經典陷阱</strong>：看到「過點 $(1,-1)$ 的切線」千萬別沒檢查就直接代 $y'(1) = 2$，務必先確認該點在曲線上還是曲線外！<br>
+      2. <strong>最後一步抄寫防呆</strong>：化簡 $y = 6x - 7 \implies 6x - y - 7 = 0$ 後，對照 $ax - y + b = 0$ 得 $(a, b) = (6, -7)$，抄上答案卷時務必覆核符號與數字（切勿誤抄為 $(6, -1)$ 或 $(6, 7)$）。
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：\((6, -7)\)</span>
+    </div>
+  </div>
+
+  <!-- Question 12 -->
+  <div class="q-card" id="q12">
+    <div class="q-stem">
+      12. 若函數 $f(x) = (x-a)(x^2-b)$ 在 $x = -1$ 有極值，且 $y = f(x)$ 圖形的反曲點 $x$ 坐標為 $2$，則 $f(x)$ 的極小值為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】一階導數定極值、二階導數定反曲點</div>
+      將 $f(x)$ 展開並求一階、二階導函數：
+      \[ f(x) = x^3 - ax^2 - bx + ab \]
+      \[ f'(x) = 3x^2 - 2ax - b, \qquad f''(x) = 6x - 2a \]
+      1. <strong>利用反曲點求 $a$</strong>：因為反曲點的 $x$ 坐標為 $2$，所以 $f''(2) = 0 \implies 6(2) - 2a = 0 \implies a = 6$。<br>
+      2. <strong>利用極值位置求 $b$</strong>：因為在 $x = -1$ 有極值，所以 $f'(-1) = 0 \implies 3(-1)^2 - 2(6)(-1) - b = 0 \implies 3 + 12 - b = 0 \implies b = 15$。<br>
+      3. <strong>求極小值</strong>：將 $a = 6, b = 15$ 代回導函數：
+      \[ f'(x) = 3x^2 - 12x - 15 = 3(x^2 - 4x - 5) = 3(x + 1)(x - 5) = 0 \implies x = -1 \text{ 或 } 5 \]
+      因為三次函數 $f(x)$ 的首項係數為 $1 > 0$（或檢驗二階導數 $f''(5) = 30 - 12 = 18 > 0$），故在 $x = 5$ 處有<strong>極小值</strong>：
+      \[ f(5) = (5 - 6)(5^2 - 15) = (-1) \times 10 = -10 \]
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【學霸另解】三次函數極值點與反曲點中點對稱法</div>
+      三次函數的<strong>反曲點橫坐標必為兩極值點橫坐標的中點</strong>！<br>
+      已知反曲點在 $x = 2$，其中一個極值點在 $x_1 = -1$，設另一極值點為 $x_2$，則：
+      \[ \d\frac{-1 + x_2}{2} = 2 \implies x_2 = 5 \]
+      因此 $f'(x) = 3(x + 1)(x - 5) = 3x^2 - 12x - 15$。對照 $f'(x) = 3x^2 - 2ax - b$，立即讀出 $a = 6, b = 15$；因首項係數為正（波浪形狀 $\nearrow \searrow \nearrow$），右極值點 $x = 5$ 即為極小值點，代入原式（免展開！）得 $f(5) = (5 - 6)(25 - 15) = -10$，全程不到 10 秒！
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【易錯提醒】</div>
+      題目只說「在 $x = -1$ 有極值」，<strong>並沒有說是極大還是極小</strong>！切忌求出 $a, b$ 後就順手代入 $f(-1) = (-7)(-14) = 98$，誤把極大值當成極小值填答。
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：\(-10\)</span>
+    </div>
+  </div>
+
+  <!-- Question 13 -->
+  <div class="q-card" id="q13">
+    <div class="q-stem">
+      13. 坐標平面上，求二次函數 $y = x^2 + 1$ 上與點 $A(5, 0)$ 距離最近的點坐標為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】距離平方函數微分求極小值</div>
+      設拋物線 $y = x^2 + 1$ 上的動點為 $P(t, t^2 + 1)$，考慮 $\overline{PA}^2$ 的距離平方函數 $g(t)$：
+      \[ g(t) = \overline{PA}^2 = (t - 5)^2 + (t^2 + 1 - 0)^2 = (t^2 - 10t + 25) + (t^4 + 2t^2 + 1) = t^4 + 3t^2 - 10t + 26 \]
+      對 $t$ 微分求臨界點：
+      \[ g'(t) = 4t^3 + 6t - 10 = 2(2t^3 + 3t - 5) \]
+      觀察係數和 $2 + 3 - 5 = 0$，知有因式 $(t - 1)$，因式分解得：
+      \[ g'(t) = 2(t - 1)(2t^2 + 2t + 5) \]
+      其中二次式 $2t^2 + 2t + 5 = 2\left(t + \d\frac{1}{2}\right)^2 + \d\frac{9}{2} > 0$ 恆成立，故 $g'(t) = 0$ 僅有唯一實根 $t = 1$。<br>
+      當 $t < 1$ 時 $g'(t) < 0$；當 $t > 1$ 時 $g'(t) > 0$。故當 $t = 1$ 時距離最小，此時點坐標為 $P(1, 2)$。
+
+      <!-- Proactive SVG for Q13 (1:1 aspect ratio) -->
+      <div class="aux-svg-wrap">
+        <svg width="280" height="215" viewBox="0 0 280 215">
+          <!-- Grid -->
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="38" y1="15" x2="38" y2="195"/>
+            <line x1="102" y1="15" x2="102" y2="195"/>
+            <line x1="134" y1="15" x2="134" y2="195"/>
+            <line x1="166" y1="15" x2="166" y2="195"/>
+            <line x1="198" y1="15" x2="198" y2="195"/>
+            <line x1="230" y1="15" x2="230" y2="195"/>
+            <line x1="20" y1="143" x2="260" y2="143"/>
+            <line x1="20" y1="111" x2="260" y2="111"/>
+            <line x1="20" y1="79" x2="260" y2="79"/>
+            <line x1="20" y1="47" x2="260" y2="47"/>
+          </g>
+
+          <!-- Axes -->
+          <line x1="15" y1="175" x2="262" y2="175" stroke="var(--svg-axis)" stroke-width="1.5"/>
+          <polygon points="262,171.5 270,175 262,178.5" fill="var(--svg-axis)"/>
+          <line x1="70" y1="202" x2="70" y2="15" stroke="var(--svg-axis)" stroke-width="1.5"/>
+          <polygon points="66.5,15 70,7 73.5,15" fill="var(--svg-axis)"/>
+
+          <!-- Parabola y = x^2 + 1 -->
+          <path d="M 12.4 39.32 Q 70 246.68 127.6 39.32" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+
+          <!-- Tangent line at P(1,2): y = 2x -->
+          <line x1="60.4" y1="194.2" x2="140.4" y2="34.2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+
+          <!-- Normal segment PA -->
+          <line x1="102" y1="111" x2="230" y2="175" stroke="#16a34a" stroke-width="2.2"/>
+
+          <!-- Right-angle symbol at P -->
+          <path d="M 106.5 102.1 L 115.4 106.6 L 110.9 115.5" fill="none" stroke="var(--svg-axis)" stroke-width="1.4"/>
+
+          <!-- Points -->
+          <circle cx="102" cy="111" r="4" fill="#dc2626"/>
+          <circle cx="230" cy="175" r="4" fill="#16a34a"/>
+
+          <!-- Labels -->
+          <text x="258" y="191" font-size="12" fill="var(--svg-axis)" class="svg-label">x</text>
+          <text x="55" y="18" font-size="12" fill="var(--svg-axis)" class="svg-label">y</text>
+          <text x="57" y="190" font-size="11.5" fill="var(--svg-axis)" class="svg-label">O</text>
+          <text x="12" y="28" font-size="12" font-weight="bold" fill="#2563eb" class="svg-label">y = x² + 1</text>
+          <text x="112" y="103" font-size="12" font-weight="bold" fill="#dc2626" class="svg-label">P(1, 2)</text>
+          <text x="210" y="194" font-size="12" font-weight="bold" fill="#16a34a" class="svg-label">A(5, 0)</text>
+          <text x="142" y="45" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">切線 m = 2</text>
+          <text x="155" y="135" font-size="11.5" font-weight="bold" fill="#16a34a" class="svg-label">法線段 m = -1/2</text>
+        </svg>
+        <div class="svg-caption">最近點幾何意義：連線 $\overline{PA}$ 必垂直於該點切線（兩軸單位長 1:1 精準比例）</div>
+      </div>
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【學霸另解】法線垂直切線（斜率法 &amp; 向量內積法）</div>
+      當曲線上動點 $P(t, t^2 + 1)$ 與定點 $A(5, 0)$ 距離最近時，<strong>連線 $\overline{PA}$ 必與 $P$ 點處的切線垂直</strong>：
+      <ul>
+        <li><strong>另解 1（斜率相乘 $=-1$）</strong>：切線斜率 $m_{\text{切}} = 2t$，連線斜率 $m_{PA} = \d\frac{t^2 + 1}{t - 5}$。由 $2t \cdot \d\frac{t^2+1}{t-5} = -1 \implies 2t^3 + 3t - 5 = 0$，得唯一實根 $t = 1$，即 $P(1, 2)$。</li>
+        <li><strong>另解 2（向量內積為零，更簡潔免分母！）</strong>：切線方向向量 $\vec{v} = (1, 2t)$，連線向量 $\overrightarrow{PA} = (5 - t, -t^2 - 1)$。直接列 $\vec{v} \cdot \overrightarrow{PA} = 0$：
+          \[ (5 - t) - 2t(t^2 + 1) = 0 \implies 2t^3 + 3t - 5 = 0 \implies t = 1 \]
+          完全不必擔心分母為 $0$（鉛直連線）或水平切線的額外討論，也省去交叉相乘！</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【觀念辨析】</div>
+      使用「法線垂直切線」解出的根，在幾何上代表「距離函數的平穩點」（可能是局部極小，也可能是局部極大）。若遇到三次方程式有<strong>三個相異實根</strong>（例如定點在拋物線內部開口較高處），務必把各實根代回比較距離大小！本題因 $2t^2 + 2t + 5 > 0$ 僅有唯一實根 $t = 1$，故必為全域最近點。
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：\((1, 2)\)</span>
+    </div>
+  </div>
+
+  <!-- Question 14 -->
+  <div class="q-card" id="q14">
+    <div class="q-stem">
+      14. 設函數 $f(x) = x^3 - 3x^2 - 9x + 2$，$t$ 為實數。若 $f(x)$ 在區間 $[-2, t]$ 上的最大值為 $7$，則 $t$ 的最大可能範圍為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+    </div>
+
+    <div class="sol-box">
+      <div class="box-header">📘 【正規詳解】極值定位與動區間視窗法</div>
+      1. <strong>求導數與極值點</strong>：
+      \[ f'(x) = 3x^2 - 6x - 9 = 3(x^2 - 2x - 3) = 3(x + 1)(x - 3) \]
+      令 $f'(x) = 0$ 得 $x = -1$ 或 $x = 3$。計算關鍵點函數值：
+      <ul>
+        <li>左端點：$f(-2) = (-2)^3 - 3(-2)^2 - 9(-2) + 2 = -8 - 12 + 18 + 2 = 0$</li>
+        <li>極大值：$f(-1) = (-1)^3 - 3(-1)^2 - 9(-1) + 2 = -1 - 3 + 9 + 2 = 7$</li>
+        <li>極小值：$f(3) = 3^3 - 3(3)^2 - 9(3) + 2 = 27 - 27 - 27 + 2 = -25$</li>
+      </ul>
+      2. <strong>求與極大值等高（$f(x) = 7$）的另一交點</strong>：
+      \[ x^3 - 3x^2 - 9x + 2 = 7 \implies x^3 - 3x^2 - 9x - 5 = 0 \]
+      因為在 $x = -1$ 處與水平線 $y = 7$ 相切，必有二重因式 $(x + 1)^2$：
+      \[ (x + 1)^2(x - 5) = 0 \implies x = -1 \text{ 或 } x = 5 \]
+
+      <!-- Proactive SVG for Q14 Moving Window -->
+      <div class="aux-svg-wrap">
+        <svg width="340" height="225" viewBox="0 0 340 225">
+          <!-- Shaded valid range for t in [-1, 5] -->
+          <rect x="95" y="25" width="180" height="175" fill="rgba(22, 163, 74, 0.12)" />
+
+          <!-- Horizontal line y = 7 -->
+          <line x1="25" y1="55" x2="315" y2="55" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+          <!-- Axes -->
+          <line x1="25" y1="86" x2="318" y2="86" stroke="var(--svg-axis)" stroke-width="1.4"/>
+          <polygon points="318,82.5 326,86 318,89.5" fill="var(--svg-axis)"/>
+          <line x1="125" y1="205" x2="125" y2="18" stroke="var(--svg-axis)" stroke-width="1.4"/>
+          <polygon points="121.5,18 125,10 128.5,18" fill="var(--svg-axis)"/>
+
+          <!-- Vertical dashed guides -->
+          <line x1="65" y1="55" x2="65" y2="86" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="95" y1="55" x2="95" y2="86" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="215" y1="86" x2="215" y2="196" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="275" y1="55" x2="275" y2="86" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Cubic Curve -->
+          <path d="M 55 112 C 68 72, 80 55, 95 55 C 130 55, 180 196, 215 196 C 245 196, 265 100, 282 15" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+
+          <!-- Key Points -->
+          <circle cx="65" cy="86" r="4" fill="var(--svg-axis)"/>
+          <circle cx="95" cy="55" r="4.5" fill="#dc2626"/>
+          <circle cx="155" cy="125.6" r="3.5" fill="#2563eb"/>
+          <circle cx="215" cy="196" r="4" fill="#2563eb"/>
+          <circle cx="275" cy="55" r="4.5" fill="#dc2626"/>
+
+          <!-- Double arrow showing valid range of t -->
+          <line x1="95" y1="36" x2="275" y2="36" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="95,36 102,32 102,40" fill="#16a34a"/>
+          <polygon points="275,36 268,32 268,40" fill="#16a34a"/>
+
+          <!-- Labels -->
+          <text x="135" y="31" font-size="11.5" font-weight="bold" fill="#16a34a" class="svg-label">t 的可移動範圍 [-1, 5]</text>
+          <text x="28" y="51" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">y = 7</text>
+          <text x="42" y="102" font-size="11" font-weight="bold" fill="var(--svg-axis)" class="svg-label">(-2, 0)</text>
+          <text x="73" y="48" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">(-1, 7)</text>
+          <text x="195" y="213" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">(3, -25)</text>
+          <text x="279" y="60" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">(5, 7)</text>
+          <text x="90" y="101" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">-1</text>
+          <text x="272" y="101" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">5</text>
+        </svg>
+        <div class="svg-caption">動區間 $[-2, t]$ 最大值維持 $7$ 之右端點 $t$ 範圍視覺化（註：兩軸刻度比例不同）</div>
+      </div>
+
+      3. <strong>決定右端點 $t$ 的範圍</strong>：<br>
+      區間左端點固定在 $x = -2$（$f(-2) = 0 < 7$）：
+      <ul>
+        <li>右端點 $t$ 至少需涵蓋極大值點 $x = -1$，區間內才會有最大值 $7$，故 <strong>$t \ge -1$</strong>。</li>
+        <li>當 $t > 5$ 時，$f(t) > 7$，區間最大值將超過 $7$，故 <strong>$t \le 5$</strong>。</li>
+      </ul>
+      綜上，$t$ 的最大可能範圍為 $[-1, 5]$（或寫為 $-1 \le t \le 5$）。
+    </div>
+
+    <div class="alt-box">
+      <div class="box-header">⚡ 【學霸雙秒殺另解】四等分格法 &amp; 韋達定理三根和</div>
+      <ul>
+        <li><strong>另解 1（三次函數四等分格／箱型對稱）</strong>：極大點 $x_1 = -1$、反曲點 $x_2 = 1$、極小點 $x_3 = 3$、以及過極大點的水平切線與曲線的右側交點 $x_4$，這四個橫坐標必成<strong>等差數列</strong>（公差 $d = 2$），直接秒得 $x_4 = 3 + 2 = 5$！</li>
+        <li><strong>另解 2（韋達定理三根和，連反曲點都免算！）</strong>：聯立 $f(x) = 7$ 在 $x = -1$ 相切必有<strong>二重根 $-1$</strong>，而常數項改變不影響 $x^2$ 項係數，由三次方程式三根之和 $= -\d\frac{-3}{1} = 3$，立刻得 $(-1) + (-1) + x_4 = 3 \implies x_4 = 5$！</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【易錯提醒】</div>
+      1. 切勿誤以為 $t$ 的上限只到極小值點 $x = 3$（$x > 3$ 後曲線回升，要到 $x = 5$ 才會再次追平高度 $7$）。<br>
+      2. 檢驗端點開閉：當 $t = -1$ 或 $t = 5$ 時，區間 $[-2, t]$ 的最大值仍恰好等於 $7$，故兩端皆為<strong>閉區間（含等號）</strong>。
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：\([-1, 5]\)（或 \(-1 \le t \le 5\)）</span>
+    </div>
+  </div>
+
+  <!-- ==================== Question 15 (Grand Finale) ==================== -->
+  <div class="q-card" id="q15">
+    <div class="q-layout">
+      <div class="q-main">
+        <div class="q-stem">
+          15. 長方形 $PQRS$ 中，$\overline{PQ} = 2$，$\overline{PS} = 1$，點 $X, Y, Z$ 分別在 $\overline{PQ}, \overline{PS}, \overline{RS}$ 上，且 $X, Y$ 皆不與 $P$ 點重合。若 $\triangle PXY$ 與 $\triangle XYZ$ 的面積皆為 $\d\frac{1}{2}$，則 $\d\frac{\overline{SZ}}{\overline{PY}}$ 的最大值為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+        </div>
+      </div>
+
+      <!-- Geometric Figure SVG for Q15 (1:1 exact ratio, 1 unit = 100px) -->
+      <div class="q-figure">
+        <svg width="260" height="165" viewBox="0 0 260 165">
+          <!-- Shaded Triangle PXY -->
+          <polygon points="30,130 163.3,130 30,55" fill="rgba(37, 99, 235, 0.14)" stroke="none"/>
+          <!-- Shaded Triangle XYZ -->
+          <polygon points="163.3,130 30,55 118.9,30" fill="rgba(220, 38, 38, 0.14)" stroke="none"/>
+
+          <!-- Outer Rectangle PQRS -->
+          <rect x="30" y="30" width="200" height="100" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+          <!-- Internal Triangle Sides -->
+          <line x1="30" y1="55" x2="163.3" y2="130" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="30" y1="55" x2="118.9" y2="30" stroke="#dc2626" stroke-width="1.8"/>
+          <line x1="163.3" y1="130" x2="118.9" y2="30" stroke="#dc2626" stroke-width="1.8"/>
+
+          <!-- Vertices -->
+          <circle cx="163.3" cy="130" r="3.5" fill="#2563eb"/>
+          <circle cx="30" cy="55" r="3.5" fill="#2563eb"/>
+          <circle cx="118.9" cy="30" r="3.5" fill="#dc2626"/>
+
+          <!-- Labels -->
+          <text x="15" y="142" font-size="12" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">P</text>
+          <text x="234" y="142" font-size="12" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">Q</text>
+          <text x="234" y="28" font-size="12" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">R</text>
+          <text x="15" y="28" font-size="12" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">S</text>
+
+          <text x="158" y="148" font-size="12" font-weight="bold" fill="#2563eb" class="svg-label">X</text>
+          <text x="14" y="60" font-size="12" font-weight="bold" fill="#2563eb" class="svg-label">Y</text>
+          <text x="114" y="22" font-size="12" font-weight="bold" fill="#dc2626" class="svg-label">Z</text>
+
+          <text x="90" y="147" font-size="11" font-style="italic" fill="#2563eb" class="svg-label">x</text>
+          <text x="16" y="96" font-size="11" font-style="italic" fill="#2563eb" class="svg-label">y</text>
+          <text x="70" y="22" font-size="11" font-style="italic" fill="#dc2626" class="svg-label">z</text>
+
+          <text x="52" y="112" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">1/2</text>
+          <text x="92" y="75" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">1/2</text>
+        </svg>
+        <div class="svg-caption">長方形分割示意圖（1:1 精準比例）</div>
+      </div>
+    </div>
+
+    <!-- Four-Step Exam SOP Guide -->
+    <div class="guide-box">
+      <div class="box-header">🧭 【壓軸題考場四步審題 SOP（打通「幾何轉代數」的橋樑）】</div>
+      <ol style="margin:6px 0; padding-left:22px;">
+        <li><strong>見名設未知數，先鎖定目標</strong>：設 $\overline{PX} = x$、$\overline{PY} = y$，看到題目求 $\d\frac{\overline{SZ}}{\overline{PY}}$，第一時間必須標出 $\overline{SZ} = z$，並在旁寫下目標「<strong>最大化 $\d\frac{z}{y}$</strong>」。</li>
+        <li><strong>先吃掉最簡單條件，順手鎖定定義域</strong>：由 $\triangle PXY$ 面積 $= \d\frac{1}{2}xy = \d\frac{1}{2} \implies xy = 1 \implies y = \d\frac{1}{x}$。搭配邊長限制 $0 < x \le 2$、$0 < y \le 1$，立刻鎖定定義域 <strong>$x \in [1, 2]$</strong>（對應 $y \in \left[\d\frac{1}{2}, 1\right]$）。</li>
+        <li><strong>破除斜三角形心魔——嚴禁對斜邊 $\overline{XY}$ 作高！</strong>長方形內的斜三角形一旦從 $Z$ 往 $\overline{XY}$ 畫高，底邊 $\sqrt{x^2+y^2}$ 帶根號且高歪斜極難列式。請直接套用下方「<strong>第一階段 4 種標準建模法</strong>」之一，15 秒算出 $yz = 2 - x$！</li>
+        <li><strong>化為單變數多項式，進入求極值舒適圈</strong>：代換 $y = \d\frac{1}{x}$ 得目標函數 $g(x) = \d\frac{z}{y} = \d\frac{yz}{y^2} = x^2(2 - x) = 2x^2 - x^3$（$x \in [1, 2]$），再任選下方「<strong>第二階段 5 種求極值法</strong>」收尾！</li>
+      </ol>
+    </div>
+
+    <!-- Stage 1: All 4 Modeling Methods -->
+    <div class="sol-box">
+      <div class="box-header">📘 【第一階段：4 種考場建模法全集】（目標：快速導出 $yz = 2 - x$）</div>
+
+      <!-- Visual comparison SVG for Method A (Diagonal PZ) and Method D (Midpoint M on XY) -->
+      <div class="aux-svg-wrap">
+        <div class="svg-row">
+          <div style="text-align:center;">
+            <svg width="245" height="150" viewBox="0 0 245 150">
+              <polygon points="25,120 158.3,120 113.9,20" fill="rgba(22, 163, 74, 0.16)" stroke="none"/>
+              <polygon points="25,120 25,45 113.9,20" fill="rgba(245, 158, 11, 0.22)" stroke="none"/>
+              <rect x="25" y="20" width="200" height="100" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <line x1="25" y1="45" x2="113.9" y2="20" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+              <line x1="158.3" y1="120" x2="113.9" y2="20" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+              <line x1="25" y1="120" x2="113.9" y2="20" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+              <text x="11" y="132" font-size="11.5" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">P</text>
+              <text x="155" y="136" font-size="11.5" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">X</text>
+              <text x="11" y="48" font-size="11.5" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">Y</text>
+              <text x="110" y="14" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">Z</text>
+              <text x="85" y="102" font-size="11" font-weight="bold" fill="#15803d" class="svg-label">△PXZ = x/2</text>
+              <text x="32" y="65" font-size="10.5" font-weight="bold" fill="#b45309" class="svg-label">△PYZ=yz/2</text>
+            </svg>
+            <div class="svg-caption"><strong>建模法 A</strong>：連對角線 $\overline{PZ}$，面積和 $= 1$</div>
+          </div>
+
+          <div style="text-align:center;">
+            <svg width="245" height="150" viewBox="0 0 245 150">
+              <rect x="25" y="20" width="200" height="100" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <line x1="25" y1="45" x2="158.3" y2="120" stroke="#2563eb" stroke-width="2"/>
+              <line x1="25" y1="45" x2="113.9" y2="20" stroke="#94a3b8" stroke-width="1.3"/>
+              <line x1="158.3" y1="120" x2="113.9" y2="20" stroke="#94a3b8" stroke-width="1.3"/>
+              <line x1="25" y1="120" x2="113.9" y2="20" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <line x1="25" y1="70" x2="69.4" y2="70" stroke="#16a34a" stroke-width="2"/>
+              <circle cx="69.4" cy="70" r="4" fill="#dc2626"/>
+              <circle cx="25" cy="70" r="3" fill="#16a34a"/>
+              <text x="11" y="132" font-size="11.5" font-weight="bold" fill="var(--svg-stroke)" class="svg-label">P</text>
+              <text x="155" y="136" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">X</text>
+              <text x="11" y="48" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">Y</text>
+              <text x="110" y="14" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">Z</text>
+              <text x="11" y="74" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">K</text>
+              <text x="74" y="67" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">M(z/2, 1/2)</text>
+              <text x="36" y="83" font-size="10.5" font-weight="bold" fill="#16a34a" class="svg-label">z/2</text>
+            </svg>
+            <div class="svg-caption"><strong>建模法 D</strong>：$\overline{PZ}$ 中點 $M$ 必落在 $\overline{XY}$ 上</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">🔥 建模法 A（最神速！零坐標、免梯形、免扣減）：連對角線 $\overline{PZ}$ 切割四邊形 $PXZY$</div>
+        四邊形 $PXZY$ 的總面積 $= \triangle PXY + \triangle XYZ = \d\frac{1}{2} + \d\frac{1}{2} = 1$。改沿對角線 $\overline{PZ}$ 切開成兩塊：
+        <ul>
+          <li>$\triangle PXZ$ 以 $\overline{PX} = x$ 為底，高為長方形寬 $\overline{PS} = 1 \implies \text{面積} = \d\frac{1}{2}x$。</li>
+          <li>$\triangle PYZ$ 以 $\overline{PY} = y$ 為底，高為 $Z$ 到 $\overline{PS}$ 之距離 $\overline{SZ} = z \implies \text{面積} = \d\frac{1}{2}yz$。</li>
+        </ul>
+        兩塊相加等於 $1$，一行收工：
+        \[ \d\frac{x}{2} + \d\frac{yz}{2} = 1 \implies x + yz = 2 \implies \mathbf{yz = 2 - x} \]
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">📐 建模法 B（正規最穩健）：外框直角梯形 $PXZS$ 削角法</div>
+        直角梯形 $PXZS$ 面積為 $\d\frac{(x + z)\times 1}{2} = \d\frac{x + z}{2}$，它剛好被切成「四邊形 $PXZY$（面積 $= \frac{1}{2}+\frac{1}{2}=1$）」與左上角直角 $\triangle SYZ$（面積 $= \frac{1}{2}(1-y)z$）：
+        \[ \d\frac{x + z}{2} = 1 + \d\frac{(1 - y)z}{2} \implies x + z = 2 + z - yz \]
+        兩邊的 $+z$ 直接漂亮消掉，立即得到 $\mathbf{yz = 2 - x}$！（此寫法比再減兩次 $\frac{1}{2}$ 更精簡。）
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">📊 建模法 C（完全免想輔助線）：坐標向量二階行列式法</div>
+        以 $P(0, 0)$ 為原點，則 $X(x, 0), Y(0, y), Z(z, 1)$。取向量 $\overrightarrow{YX} = (x, -y)$、$\overrightarrow{YZ} = (z, 1 - y)$，代入三角形行列式面積公式：
+        \[ \text{Area}(\triangle XYZ) = \d\frac{1}{2}\left|\begin{matrix} x & -y \\ z & 1-y \end{matrix}\right| = \d\frac{1}{2}\bigl[x(1-y) + yz\bigr] = \d\frac{1}{2} \]
+        展開並代入 $xy = 1$：$x - 1 + yz = 1 \implies \mathbf{yz = 2 - x}$。
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">✨ 建模法 D（共底等高幾何神技）：$\overline{PZ}$ 中點 $M$ 必落在直線 $XY$ 上</div>
+        $\triangle PXY$ 與 $\triangle XYZ$ 共底邊 $\overline{XY}$ 且面積皆為 $\frac{1}{2}$，$P, Z$ 分居 $\overline{XY}$ 兩側，故 $P$ 與 $Z$ 到直線 $XY$ 等距 $\iff$ <strong>$\overline{PZ}$ 中點 $M$ 必在直線 $XY$ 上</strong>：
+        <ul>
+          <li><strong>截距式版</strong>：$M\left(\d\frac{z}{2}, \d\frac{1}{2}\right)$ 代入直線 $XY$ 截距式 $\d\frac{X}{x} + \d\frac{Y}{y} = 1 \implies \d\frac{z/2}{x} + \d\frac{1/2}{y} = 1 \implies \d\frac{z}{x} + \d\frac{1}{y} = 2$。代入 $\d\frac{1}{y} = x$ 立得 $z = x(2 - x)$。</li>
+          <li><strong>純幾何相似版</strong>：過 $M$ 作水平線交 $\overline{PS}$ 於 $K$（高 $\frac{1}{2}$），由中位線性質 $\overline{KM} = \d\frac{z}{2}$。再由 $\triangle YKM \sim \triangle YPX$ 得 $\d\frac{z/2}{x} = \d\frac{y - 1/2}{y} = 1 - \d\frac{1}{2y}$，整理同樣得 $\d\frac{z}{x} + \d\frac{1}{y} = 2$。</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:10px; font-size:0.95rem;">
+        ✅ <strong>邊界存在性預檢</strong>：由 $yz = 2 - x$ 與 $y = \d\frac{1}{x}$，得 $z = x(2 - x)$。當 $x \in [1, 2]$ 時，$z \in [0, 1] \subseteq [0, 2]$，確保點 $Z$ 恆落在線段 $\overline{RS}$ 上！
+      </div>
+    </div>
+
+    <!-- Stage 2: All 5 Optimization Methods -->
+    <div class="alt-box">
+      <div class="box-header">⚡ 【第二階段：5 種考場求極值法全集】（最大化 $\d\frac{\overline{SZ}}{\overline{PY}} = \d\frac{z}{y} = x^2(2 - x),\ x \in [1, 2]$）</div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">① 極值法 1（正規標準）：以 $x$ 為主變數多項式微分</div>
+        目標函數 $g(x) = \d\frac{z}{y} = \d\frac{yz}{y^2} = x^2(2 - x) = 2x^2 - x^3$，$x \in [1, 2]$。<br>
+        求導得 $g'(x) = 4x - 3x^2 = x(4 - 3x)$，在 $[1, 2]$ 內有唯一臨界點 $x = \d\frac{4}{3}$。<br>
+        左側 $g'(x) > 0$（遞增）、右側 $g'(x) < 0$（遞減），故 $x = \d\frac{4}{3}$ 時有最大值（<span class="hl-blue">計算小技巧：保留因式 $x^2(2-x)$ 代入，免去減法通分！</span>）：
+        \[ g\left(\d\frac{4}{3}\right) = \left(\d\frac{4}{3}\right)^2\left(2 - \d\frac{4}{3}\right) = \d\frac{16}{9} \times \d\frac{2}{3} = \d\frac{32}{27} \]
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">② 極值法 2（考場最快秒殺！免微分、免算幾）：三次函數 $m:n$ 內分點黃金比例</div>
+        形如 $g(x) = c(x - \alpha)^m(x - \beta)^n$ 的多項式，在區間 $(\alpha, \beta)$ 內的唯一極值點必在 $\alpha, \beta$ 的 <strong>$m:n$ 內分點</strong>（亦等同第 14 題四等分格將 $[0, 2]$ 三等分）！<br>
+        本題 $g(x) = x^2(2 - x)$ 中 $\alpha = 0$（二重根 $m = 2$）、$\beta = 2$（一重根 $n = 1$），心算秒讀極大值點：
+        \[ x = \d\frac{1 \cdot 0 + 2 \cdot 2}{2 + 1} = \d\frac{4}{3} \in [1, 2] \implies g\left(\d\frac{4}{3}\right) = \left(\d\frac{4}{3}\right)^2 \cdot \d\frac{2}{3} = \d\frac{32}{27} \]
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">③ 極值法 3（免微分經典）：三元算幾不等式配係數法</div>
+        為使三正數之和消去 $x$ 成定值，將 $x^2(2-x)$ 拆為 $4 \cdot \left(\d\frac{x}{2}\right)\left(\d\frac{x}{2}\right)(2-x)$：
+        \[ \d\frac{\d\frac{x}{2} + \d\frac{x}{2} + (2 - x)}{3} = \d\frac{2}{3} \ge \sqrt[3]{\d\frac{x^2(2 - x)}{4}} \implies x^2(2 - x) \le 4 \times \left(\d\frac{2}{3}\right)^3 = \d\frac{32}{27} \]
+        檢驗等號成立條件：$\d\frac{x}{2} = 2 - x \implies x = \d\frac{4}{3} \in [1, 2]$，吻合！
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">④ 極值法 4（順應設 $\overline{PY} = y$）：負次方拆項微分（避開除法公式）</div>
+        若習慣直接以 $y = \overline{PY} \in \left[\d\frac{1}{2}, 1\right]$ 為主變數，則 $x = \d\frac{1}{y}$、$z = \d\frac{2 - 1/y}{y} = \d\frac{2y - 1}{y^2}$，目標函數為：
+        \[ h(y) = \d\frac{z}{y} = \d\frac{2y - 1}{y^3} = 2y^{-2} - y^{-3} \]
+        直接用冪次法則微分：$h'(y) = -4y^{-3} + 3y^{-4} = y^{-4}(3 - 4y) = 0 \implies y = \d\frac{3}{4} \in \left[\d\frac{1}{2}, 1\right]$，代回得 $h\left(\d\frac{3}{4}\right) = \d\frac{32}{27}$。
+      </div>
+
+      <div class="sub-method">
+        <div class="sub-method-title">⑤ 極值法 5（純代數免微分）：設目標值 $k$ 搭配三次方程重根比較係數</div>
+        令 $x^2(2 - x) = k \implies x^3 - 2x^2 + k = 0$。極大值發生於水平線 $y = k$ 與曲線在 $x \in [1, 2]$ 相切（有正重根 $r$），設為 $(x - r)^2(x - s) = 0$ 展開比較係數：
+        <ul>
+          <li>$x^2$ 項：$2r + s = 2 \implies s = 2 - 2r$</li>
+          <li>$x$ 項：$r^2 + 2rs = 0 \implies r + 2(2 - 2r) = 0 \implies r = \d\frac{4}{3} \in [1, 2]$，故 $s = -\d\frac{2}{3}$</li>
+          <li>常數項：$k = -r^2 s = -\left(\d\frac{4}{3}\right)^2\left(-\d\frac{2}{3}\right) = \d\frac{32}{27}$。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pitfall Box -->
+    <div class="tip-box">
+      <div class="box-header">⚠️ 【考場易錯盲點全剖析：為何猜邊界整數 $2$ 會錯？】</div>
+      <ul>
+        <li><strong>卡關元凶（切勿對斜邊作高）</strong>：若在斜三角形 $\triangle XYZ$ 中從 $Z$ 往 $\overline{XY}$ 畫高，會立刻掉進根號地獄而列不出 $\overline{SZ}$ 的關係式，進而被迫放棄代數、憑直覺猜端點特殊值。</li>
+        <li><strong>邊界退化盲點</strong>：許多同學直覺令 $X$ 移至最右端 $Q$（$x = 2, y = \frac{1}{2}$），誤以為此時 $\overline{SZ}$ 可取到 $1$ 而填答 $\frac{1}{1/2} = 2$。實際上由 $yz = 2 - x$ 可知，當 $x = 2$ 時 $yz = 0 \implies$ <strong>$Z$ 點被迫退化與 $S$ 點重合（$z = 0$）</strong>，此時比值 $\frac{\overline{SZ}}{\overline{PY}} = 0$ 反而是<strong>最小值</strong>！</li>
+        <li><strong>微積分段考防呆心法</strong>：壓軸題如果「完全沒用到微分」就靠圖形直覺猜出邊界整數 $2$，十之八九是陷阱！真正最大值發生在內部臨界點 $x = \frac{4}{3}$（此時 $y = \frac{3}{4}, z = \frac{8}{9} \in [0, 2]$）。</li>
+      </ul>
+    </div>
+
+    <div class="ans-box">
+      <span>最終答案：\(\d\frac{32}{27}\)</span>
+    </div>
+  </div>
+
+  <div class="exam-footer">
+    試題結束，祝考試順利 😊
+  </div>
+
+</div>
+
+<script>
+  function setMode(mode) {
+    const body = document.body;
+    const btnLight = document.getElementById('btn-light');
+    const btnDark = document.getElementById('btn-dark');
+    if (mode === 'dark') {
+      body.classList.add('dark-mode');
+      btnDark.classList.add('active');
+      btnLight.classList.remove('active');
+    } else {
+      body.classList.remove('dark-mode');
+      btnLight.classList.add('active');
+      btnDark.classList.remove('active');
+    }
+  }
+
+  function handlePrint() {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise().then(() => {
+        window.print();
+      });
+    } else {
+      window.print();
+    }
+  }
+</script>
+
+</body>
+</html>
