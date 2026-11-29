@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>試卷區 - 自然科選擇</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f8f9fa; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #17a2b8; margin-bottom: 30px; }
+        
+        /* 兩兩並排的按鈕網格 */
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .btn { padding: 25px 15px; font-size: 20px; color: white; text-decoration: none; border-radius: 8px; transition: 0.3s; font-weight: bold; }
+        
+        /* 自然四科顏色 */
+        .btn-physics { background-color: #6f42c1; } .btn-physics:hover { background-color: #59359a; }
+        .btn-chem { background-color: #007bff; } .btn-chem:hover { background-color: #0056b3; }
+        .btn-bio { background-color: #28a745; } .btn-bio:hover { background-color: #1e7e34; }
+        .btn-earth { background-color: #fd7e14; } .btn-earth:hover { background-color: #d9660b; }
+        
+        /* 無效按鈕的外觀 (建置中) */
+        .disabled { opacity: 0.6; cursor: not-allowed; }
+        
+        .btn-back { display: inline-block; margin-top: 30px; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 5px; transition: 0.3s; }
+        .btn-back:hover { background-color: #5a6268; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 自然科 (Science)</h1>
+        <p>請選擇你要複習的自然科目：</p>
+        
+        <div class="btn-grid">
+            <a href="#" class="btn btn-physics disabled">物理 (建置中)</a>
+            <a href="chem.html" class="btn btn-chem">🧪 化學</a>
+            <a href="#" class="btn btn-bio disabled">生物 (建置中)</a>
+            <a href="#" class="btn btn-earth disabled">地科 (建置中)</a>
+        </div>
+
+        <a href="index.html" class="btn-back">🔙 返回試卷區</a>
+    </div>
+</body>
+</html>
