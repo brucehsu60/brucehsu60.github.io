@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中數學指對數函數精解與核對勘誤 (#6 & #9)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    macros: {
+      d: '\\displaystyle'
+    }
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #e2e8f0;
+    --primary-color: #2563eb;
+    --audit-bg: #f5f3ff;
+    --audit-border: #7c3aed;
+    --audit-title: #5b21b6;
+    --reg-bg: #eff6ff;
+    --reg-border: #2563eb;
+    --alt-bg: #fffbeb;
+    --alt-border: #d97706;
+    --tip-bg: #fef2f2;
+    --tip-border: #dc2626;
+    --hack-bg: #f0fdf4;
+    --hack-border: #16a34a;
+    --ans-bg: #f8fafc;
+    --ans-border: #0f172a;
+    --svg-stroke: #1e293b;
+    --quad-1: rgba(148, 163, 184, 0.25);
+    --quad-2: rgba(100, 116, 139, 0.42);
+    --quad-3: rgba(71, 85, 105, 0.60);
+    --table-header: #fef3c7;
+    --table-border: #fde68a;
+    --badge-intuition: #15803d;
+    --badge-intuition-bg: #dcfce7;
+    --badge-algebra: #1d4ed8;
+    --badge-algebra-bg: #dbeafe;
+    --badge-advanced: #7e22ce;
+    --badge-advanced-bg: #f3e8ff;
+  }
+
+  body.dark-mode {
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --primary-color: #60a5fa;
+    --audit-bg: #2e1065;
+    --audit-border: #a78bfa;
+    --audit-title: #ddd6fe;
+    --reg-bg: #172554;
+    --reg-border: #3b82f6;
+    --alt-bg: #451a03;
+    --alt-border: #f59e0b;
+    --tip-bg: #450a0a;
+    --tip-border: #ef4444;
+    --hack-bg: #052e16;
+    --hack-border: #22c55e;
+    --ans-bg: #0f172a;
+    --ans-border: #e2e8f0;
+    --svg-stroke: #f1f5f9;
+    --quad-1: rgba(148, 163, 184, 0.22);
+    --quad-2: rgba(148, 163, 184, 0.38);
+    --quad-3: rgba(148, 163, 184, 0.55);
+    --table-header: #78350f;
+    --table-border: #92400e;
+    --badge-intuition: #86efac;
+    --badge-intuition-bg: #14532d;
+    --badge-algebra: #93c5fd;
+    --badge-algebra-bg: #1e3a8a;
+    --badge-advanced: #d8b4fe;
+    --badge-advanced-bg: #4c1d95;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 76px 20px 48px;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.78;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  .toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    padding: 0 12px;
+  }
+
+  .toolbar button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .toolbar button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .toolbar button.active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  /* 核對報告卡片 */
+  .audit-card {
+    background-color: var(--audit-bg);
+    border: 2px solid var(--audit-border);
+    border-left-width: 8px;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+  }
+
+  .audit-header {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--audit-title);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .audit-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .tag-ok {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+
+  .tag-fix {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  .tag-add {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+  }
+
+  body.dark-mode .tag-ok { background-color: #14532d; color: #86efac; border-color: #16a34a; }
+  body.dark-mode .tag-fix { background-color: #7f1d1d; color: #fca5a5; border-color: #dc2626; }
+  body.dark-mode .tag-add { background-color: #1e3a8a; color: #93c5fd; border-color: #2563eb; }
+
+  .problem-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  }
+
+  .problem-header {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .problem-badge {
+    font-size: 0.85rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: var(--reg-bg);
+    color: var(--primary-color);
+    border: 1px solid var(--reg-border);
+  }
+
+  .question-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .question-text {
+    flex: 1 1 480px;
+    font-size: 1.05rem;
+  }
+
+  .question-figure {
+    flex: 0 0 auto;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 16px;
+    margin-top: 14px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .options-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+    margin-top: 6px;
+  }
+
+  .section-box {
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 22px 0;
+  }
+
+  .regular-sol {
+    background-color: var(--reg-bg);
+    border-left: 6px solid var(--reg-border);
+  }
+
+  .alt-sol {
+    background-color: var(--alt-bg);
+    border-left: 6px solid var(--alt-border);
+  }
+
+  /* 另解篩選列 */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--alt-border);
+  }
+
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--alt-border);
+    background-color: rgba(255, 255, 255, 0.7);
+    color: #92400e;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  body.dark-mode .filter-btn {
+    background-color: rgba(15, 23, 42, 0.55);
+    color: #fde68a;
+  }
+
+  .filter-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .filter-btn.active {
+    background-color: var(--alt-border);
+    color: #ffffff;
+  }
+
+  .alt-method-card {
+    background-color: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--table-border);
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    transition: opacity 0.2s;
+  }
+
+  body.dark-mode .alt-method-card {
+    background-color: rgba(15, 23, 42, 0.5);
+  }
+
+  .alt-method-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .alt-method-card.hidden-by-filter {
+    display: none;
+  }
+
+  .alt-method-title {
+    font-weight: 700;
+    color: #b45309;
+    margin-bottom: 8px;
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  body.dark-mode .alt-method-title {
+    color: #fbbf24;
+  }
+
+  .cat-pill {
+    font-size: 0.76rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .cat-intuition {
+    background-color: var(--badge-intuition-bg);
+    color: var(--badge-intuition);
+  }
+
+  .cat-algebra {
+    background-color: var(--badge-algebra-bg);
+    color: var(--badge-algebra);
+  }
+
+  .cat-advanced {
+    background-color: var(--badge-advanced-bg);
+    color: var(--badge-advanced);
+  }
+
+  .special-card {
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    border: 2px solid;
+    border-left-width: 8px;
+  }
+
+  .blindspot-card {
+    background-color: var(--tip-bg);
+    border-color: var(--tip-border);
+  }
+
+  .hack-card {
+    background-color: var(--hack-bg);
+    border-color: var(--hack-border);
+  }
+
+  .box-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .svg-container {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 18px auto;
+    text-align: center;
+    max-width: 500px;
+    color: #0f172a;
+  }
+
+  .svg-caption {
+    font-size: 0.85rem;
+    color: #475569;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 10px 0;
+  }
+
+  .test-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    min-width: 560px;
+  }
+
+  .test-table th, .test-table td {
+    border: 1px solid var(--table-border);
+    padding: 7px 10px;
+    text-align: center;
+  }
+
+  .test-table th {
+    background-color: var(--table-header);
+    font-weight: 700;
+  }
+
+  .mnemonic-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: rgba(220, 38, 38, 0.08);
+    border: 1px dashed var(--tip-border);
+    font-weight: 700;
+  }
+
+  .final-ans-box {
+    background-color: var(--ans-bg);
+    border: 4px double var(--ans-border);
+    border-radius: 10px;
+    padding: 16px 24px;
+    margin-top: 24px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  ul.step-list, ol.step-list {
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  ul.step-list li, ol.step-list li {
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .options-grid, .options-row-2 {
+      grid-template-columns: 1fr;
+    }
+    .problem-card {
+      padding: 20px 18px;
+    }
+    .audit-card {
+      padding: 18px 18px;
+    }
+    .toolbar button {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+  }
+
+  @media print {
+    * {
+      print-color-adjust: exact !important;
+      -webkit-print-color-adjust: exact !important;
+    }
+    body {
+      padding: 0;
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+    .toolbar, .filter-bar {
+      display: none !important;
+    }
+    .alt-method-card.hidden-by-filter {
+      display: block !important;
+    }
+    .problem-card, .audit-card {
+      page-break-inside: auto;
+      border: 1px solid #94a3b8;
+      box-shadow: none;
+      margin-bottom: 24px;
+    }
+    .special-card {
+      border: 2px solid #000000 !important;
+      border-left: 8px solid #000000 !important;
+      page-break-inside: avoid;
+    }
+    .final-ans-box {
+      border: 4px double #000000 !important;
+      page-break-inside: avoid;
+    }
+    .svg-container, .alt-method-card {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-light" class="active" onclick="setMode('light')">📄 預設好讀</button>
+  <button id="btn-dark" onclick="setMode('dark')">🌙 護眼暗色</button>
+  <button id="btn-print" onclick="printDoc()">🖨️ 立即列印 (Ctrl+P)</button>
+</div>
+
+<div class="container">
+
+  <!-- ==================== 頂部：題目與詳解核對報告 ==================== -->
+  <div class="audit-card">
+    <div class="audit-header">🔍 題目與詳解核對報告（勘誤與嚴謹度補強總覽）</div>
+    <ul class="step-list" style="margin-bottom:0;">
+      <li>
+        <span class="audit-tag tag-ok">題目核對通過</span>
+        <strong>第 6 題與第 9 題原題敘述皆正確無誤、條件完備：</strong>
+        第 6 題標準答案為 <strong>(A)</strong>；第 9 題標準答案為 <strong>(A)(C)(D)</strong>。第 9 題雖附圖以 $a > 1$ 繪製，但題設涵蓋 $0 < a < 1$，經嚴格檢驗所有選項結論對 $0 < a < 1$ 亦恆成立。
+      </li>
+      <li>
+        <span class="audit-tag tag-fix">勘誤 1</span>
+        <strong>第 9 題幾何定義誤判修正：</strong>原詳解將四邊形 $ABDC$、$CDFE$、$EFHG$ 誤稱為「直角梯形」，且另解示意圖將底邊畫成水平線。事實上因 $a \neq 1$，線段 $AC$、$BD$ 皆具非零斜率，四個內角<strong>皆非直角</strong>，它們是「高為 $d$ 的<strong>一般梯形（斜梯形）</strong>」；只有貼在 $x$ 軸上的 $PQCA$、$PQDB$ 才是直角梯形。本版已全面更正文字與另解 SVG 示意圖。
+      </li>
+      <li>
+        <span class="audit-tag tag-fix">勘誤 2</span>
+        <strong>第 9 題特值代入違反題設修正：</strong>題目明訂 $a, k, p, d$ 皆為「正實數」，原特值表基準組代入 $p = 0$ 違反 $p > 0$ 條件。本版已全面修正為 <strong>$p = 1$（基準組 $(a,k,p,d)=(2,1,1,1)$，改測 $p = 2$）</strong>，全整數計算且完全合規。
+      </li>
+      <li>
+        <span class="audit-tag tag-add">補強 3</span>
+        <strong>第 6 題交點存在性嚴謹補強：</strong>「一嚴格遞增、一嚴格遞減」僅能保證<strong>至多一個交點</strong>，必須搭配函數的<strong>連續性與端點極限（勘根定理）</strong>，才能嚴格確認「恰有唯一交點」。
+      </li>
+    </ul>
+  </div>
+
+  <!-- ==================== 第 6 題 ==================== -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <span>第 6 題：指對數函數的反函數對稱性</span>
+      <span class="problem-badge">單選題｜答案 (A)</span>
+    </div>
+
+    <div class="question-box">
+      <div class="question-text">
+        6. 若 $a > 0$ 且 $a \neq 1$，則指數函數 $y = a^x$ 和對數函數 $y = \log_a x$ 對稱於直線 $y = x$。已知 $\alpha$、$\beta$ 為實數，滿足 $\log_{\sqrt{17}} \alpha = \sqrt{17} - \alpha$，$(\sqrt{17})^\beta = \sqrt{17} - \beta$，則 $\log_{\sqrt{17}} \alpha + (\alpha + \beta)^2 + (\sqrt{17})^\beta$ 之值為何？
+        <div class="options-grid">
+          <div>(A) $17 + \sqrt{17}$</div>
+          <div>(B) $2\sqrt{17}$</div>
+          <div>(C) $0$</div>
+          <div>(D) $17 - \sqrt{17}$</div>
+          <div>(E) $17\sqrt{17}$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 正規詳解 -->
+    <div class="section-box regular-sol">
+      <div class="box-title">📘 【正規詳解】幾何交點與反函數對稱性質（嚴謹補強版）</div>
+      <ul class="step-list">
+        <li>
+          <strong>步驟一：轉化為函數交點，並以「連續性＋端點極限＋單調性」確認唯一交點</strong><br>
+          將題目兩式視為曲線與直線 $L: y = \sqrt{17} - x$ 的交點：
+          \[
+            \begin{cases}
+              \log_{\sqrt{17}} \alpha = \sqrt{17} - \alpha \\[4pt]
+              (\sqrt{17})^\beta = \sqrt{17} - \beta
+            \end{cases}
+          \]
+          <ul>
+            <li><strong>存在性（勘根定理）：</strong>令 $h(x) = (\sqrt{17})^x + x - \sqrt{17}$，此函數在 $\mathbb{R}$ 上處處連續，且 $h(0) = 1 - \sqrt{17} < 0$、$h(1) = 1 > 0$，故必存在實根 $\beta \in (0, 1)$；同理 $\log_{\sqrt{17}} x + x - \sqrt{17}$ 在 $x \to 0^+$ 時趨近 $-\infty$、在 $x = \sqrt{17}$ 時為 $1 > 0$，必存在正實根 $\alpha \in (0, \sqrt{17})$。</li>
+            <li><strong>唯一性（單調性）：</strong>因底數 $\sqrt{17} > 1$，$y = \log_{\sqrt{17}} x$ 與 $y = (\sqrt{17})^x$ 皆為<strong>嚴格遞增</strong>，而直線 $L: y = \sqrt{17} - x$ 為<strong>嚴格遞減</strong>。一增一減保證<strong>至多一個交點</strong>。</li>
+          </ul>
+          綜合上述，點 $P(\alpha, \sqrt{17}-\alpha)$ 是 $y = \log_{\sqrt{17}} x$ 與 $L$ 的<strong>唯一交點</strong>；點 $Q(\beta, \sqrt{17}-\beta)$ 是 $y = (\sqrt{17})^x$ 與 $L$ 的<strong>唯一交點</strong>。
+        </li>
+        <li>
+          <strong>步驟二：利用 $y = x$ 對稱性求 $\alpha + \beta$</strong><br>
+          已知 $y = (\sqrt{17})^x$ 與 $y = \log_{\sqrt{17}} x$ 對稱於直線 $y = x$；同時，直線 $L: x + y = \sqrt{17}$ 的斜率為 $-1$（垂直於 $y = x$），故直線 $L$ 本身也對稱於 $y = x$。<br>
+          因此，兩個唯一交點 $P$ 與 $Q$ 必<strong>互為直線 $y = x$ 的對稱點</strong>（$x, y$ 坐標互換）：
+          \[
+            \alpha = \sqrt{17} - \beta \implies \mathbf{\alpha + \beta = \sqrt{17}}
+          \]
+          同時可知 $\sqrt{17} - \alpha = \beta$，故兩交點坐標即為 $P(\alpha, \beta)$ 與 $Q(\beta, \alpha)$。
+        </li>
+        <li>
+          <strong>步驟三：代回所求算式求值</strong><br>
+          將題目已知的 $\log_{\sqrt{17}} \alpha = \sqrt{17} - \alpha$ 與 $(\sqrt{17})^\beta = \sqrt{17} - \beta$ 代入所求：
+          \[
+            \begin{aligned}
+              \text{原式} &= \log_{\sqrt{17}} \alpha + (\alpha + \beta)^2 + (\sqrt{17})^\beta \\[6pt]
+              &= (\sqrt{17} - \alpha) + (\alpha + \beta)^2 + (\sqrt{17} - \beta) \\[6pt]
+              &= 2\sqrt{17} - (\alpha + \beta) + (\alpha + \beta)^2
+            \end{aligned}
+          \]
+          將 $\alpha + \beta = \sqrt{17}$ 代入，得：
+          \[
+            \text{原式} = 2\sqrt{17} - \sqrt{17} + (\sqrt{17})^2 = \mathbf{17 + \sqrt{17}}
+          \]
+        </li>
+      </ul>
+
+      <!-- 1:1 精準函數對稱座標圖 -->
+      <div class="svg-container">
+        <svg viewBox="0 0 420 420" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <!-- 淺灰網格線 (#e2e8f0), 原點 (80, 340), 1單位 = 50px -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="30" y1="30" x2="30" y2="390"/>
+            <line x1="130" y1="30" x2="130" y2="390"/>
+            <line x1="180" y1="30" x2="180" y2="390"/>
+            <line x1="230" y1="30" x2="230" y2="390"/>
+            <line x1="280" y1="30" x2="280" y2="390"/>
+            <line x1="330" y1="30" x2="330" y2="390"/>
+            <line x1="380" y1="30" x2="380" y2="390"/>
+            <line x1="30" y1="390" x2="390" y2="390"/>
+            <line x1="30" y1="290" x2="390" y2="290"/>
+            <line x1="30" y1="240" x2="390" y2="240"/>
+            <line x1="30" y1="190" x2="390" y2="190"/>
+            <line x1="30" y1="140" x2="390" y2="140"/>
+            <line x1="30" y1="90" x2="390" y2="90"/>
+            <line x1="30" y1="40" x2="390" y2="40"/>
+          </g>
+
+          <!-- 座標軸 (#334155) -->
+          <line x1="25" y1="340" x2="398" y2="340" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-axis)"/>
+          <line x1="80" y1="395" x2="80" y2="22" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-axis)"/>
+
+          <!-- 對稱軸 y = x (#16a34a) -->
+          <line x1="30" y1="390" x2="380" y2="40" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+          <!-- 直線 x + y = \sqrt{17} (#dc2626) -->
+          <line x1="30" y1="83.8" x2="336.2" y2="390" stroke="#dc2626" stroke-width="2"/>
+
+          <!-- 指數函數 y = (\sqrt{17})^x (#2563eb) -->
+          <path d="M 30 327.9 L 40 323.9 L 50 318.6 L 60 311.7 L 70 302.4 L 80 290.0 L 90 273.6 L 100 251.8 L 110 222.9 L 120 184.6 L 122.0 175.8 L 130 133.8 L 135 102.5 L 140 66.5 L 143 42.1" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+
+          <!-- 對數函數 y = \log_{\sqrt{17}} x (#2563eb) -->
+          <path d="M 92.1 390 L 96.1 380 L 101.4 370 L 108.3 360 L 117.6 350 L 130.0 340 L 146.4 330 L 168.2 320 L 197.1 310 L 235.4 300 L 244.2 298.0 L 286.2 290 L 317.5 285 L 353.5 280 L 377.9 277" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+
+          <!-- 交點對應至 x 軸的鉛垂虛線 -->
+          <line x1="122.0" y1="175.8" x2="122.0" y2="340" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <line x1="244.2" y1="298.0" x2="244.2" y2="340" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+          <!-- 關鍵點標記 -->
+          <circle cx="122.0" cy="175.8" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="244.2" cy="298.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="183.1" cy="236.9" r="3.5" fill="#16a34a"/>
+          <circle cx="80" cy="290" r="3" fill="#2563eb"/>
+          <circle cx="130" cy="340" r="3" fill="#2563eb"/>
+
+          <!-- 文字標籤（皆附白色外框防壓線） -->
+          <g font-family="sans-serif" font-size="12" fill="#334155" style="paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round">
+            <text x="392" y="356" font-weight="bold">x</text>
+            <text x="64" y="28" font-weight="bold">y</text>
+            <text x="66" y="355">O</text>
+            <text x="127" y="356">1</text>
+            <text x="177" y="356">2</text>
+            <text x="227" y="356">3</text>
+            <text x="277" y="356">4</text>
+            <text x="327" y="356">5</text>
+            <text x="65" y="294">1</text>
+            <text x="65" y="244">2</text>
+            <text x="65" y="194">3</text>
+            <text x="65" y="144">4</text>
+            <text x="65" y="94">5</text>
+
+            <!-- 函數名稱 -->
+            <text x="148" y="58" fill="#2563eb" font-weight="bold" font-size="13">y = (√17)ˣ</text>
+            <text x="288" y="268" fill="#2563eb" font-weight="bold" font-size="13">y = log<tspan baseline-shift="sub" font-size="9.5">√17</tspan> x</text>
+            <text x="330" y="75" fill="#16a34a" font-weight="bold" font-size="13">y = x</text>
+            <text x="205" y="198" fill="#dc2626" font-weight="bold" font-size="13">y = √17 − x</text>
+
+            <!-- 交點與投影坐標 -->
+            <text x="130" y="172" fill="#dc2626" font-weight="bold" font-size="13">Q(β, α) ≈ (0.84, 3.28)</text>
+            <text x="248" y="292" fill="#dc2626" font-weight="bold" font-size="13">P(α, β) ≈ (3.28, 0.84)</text>
+            <text x="116" y="356" fill="#dc2626" font-weight="bold" font-size="13">β</text>
+            <text x="240" y="356" fill="#dc2626" font-weight="bold" font-size="13">α</text>
+          </g>
+        </svg>
+        <div class="svg-caption">▲ 指對數反函數與直線 $y = \sqrt{17} - x$ 之交點對稱圖（兩軸單位長 1:1 精準比例）</div>
+      </div>
+    </div>
+
+    <!-- 學霸考場 3 大另解 -->
+    <div class="section-box alt-sol">
+      <div class="box-title">⚡ 【學霸考場 3 大另解】從純代數秒證到 5 秒配湊神技</div>
+
+      <div class="alt-method-card">
+        <div class="alt-method-title">
+          <span>另解 1：純代數換元＋單調性唯一解法（不畫圖直接秒證）</span>
+          <span class="cat-pill cat-algebra">代數嚴謹</span>
+        </div>
+        <div>
+          令 $\gamma = \sqrt{17} - \alpha$，將第一式 $\log_{\sqrt{17}} \alpha = \sqrt{17} - \alpha$ 改寫為指數形式：
+          \[
+            \log_{\sqrt{17}} \alpha = \gamma \iff (\sqrt{17})^\gamma = \alpha = \sqrt{17} - \gamma \implies (\sqrt{17})^\gamma + \gamma = \sqrt{17}
+          \]
+          對照第二式移項所得 $(\sqrt{17})^\beta + \beta = \sqrt{17}$，可知 $\gamma$ 與 $\beta$ 均為方程式 $h(x) = (\sqrt{17})^x + x = \sqrt{17}$ 的實根。<br>
+          因 $h(x)$ 為嚴格遞增函數（一對一），必僅有唯一實根，故 $\beta = \gamma = \sqrt{17} - \alpha \implies \alpha + \beta = \sqrt{17}$。<br>
+          同時立刻得到 $\log_{\sqrt{17}}\alpha = \beta$ 且 $(\sqrt{17})^\beta = \alpha$，所求即為 $\beta + (\alpha+\beta)^2 + \alpha = \sqrt{17} + 17$。
+        </div>
+      </div>
+
+      <div class="alt-method-card">
+        <div class="alt-method-title">
+          <span>另解 2：抽離底數「配湊整數根」法（5 秒精確心算）</span>
+          <span class="cat-pill cat-intuition">考場秒殺</span>
+        </div>
+        <div>
+          觀察方程式模型 $\log_a \alpha = c - \alpha$ 與 $a^\beta = c - \beta$（此處 $c = \sqrt{17}$），只要底數 $a > 1$，所求之值<strong>完全與底數 $a$ 無關</strong>！<br>
+          因此保持 $c = \sqrt{17}$ 不變，刻意挑選底數 $a = \sqrt{17} - 1 \approx 3.123 > 1$，直接湊出精確解：
+          <ul>
+            <li>由 $a^\beta = \sqrt{17} - \beta \implies (\sqrt{17}-1)^\beta = \sqrt{17} - \beta$，一眼看出 <strong>$\beta = 1$</strong>！</li>
+            <li>由 $\log_a \alpha = \sqrt{17} - \alpha$，一眼看出 <strong>$\alpha = \sqrt{17} - 1$</strong>（此時 $\log_a a = 1 = \sqrt{17} - (\sqrt{17}-1)$）！</li>
+          </ul>
+          直接代入所求算式，完全不需任何化簡：
+          \[
+            \log_a \alpha + (\alpha + \beta)^2 + a^\beta = 1 + (\sqrt{17})^2 + (\sqrt{17} - 1) = \mathbf{17 + \sqrt{17}}
+          \]
+        </div>
+      </div>
+
+      <div class="alt-method-card">
+        <div class="alt-method-title">
+          <span>另解 3：考場「極限抽離底數」法（兩端極限皆秒殺）</span>
+          <span class="cat-pill cat-intuition">考場秒殺</span>
+        </div>
+        <div>
+          同樣固定 $c = \sqrt{17}$，利用結論與底數 $a > 1$ 無關的特性，將 $a$ 推向極限：
+          <ul>
+            <li><strong>極限 A（令 $a \to \infty$）：</strong>由 $a^\beta = \sqrt{17}-\beta$ 得 $\beta \to 0^+$、$a^\beta \to \sqrt{17}$；由 $\log_a \alpha = \sqrt{17}-\alpha$ 得 $\log_a \alpha \to 0^+$、$\alpha \to \sqrt{17}$。代回得 $0 + (\sqrt{17})^2 + \sqrt{17} = 17 + \sqrt{17}$。</li>
+            <li><strong>極限 B（令 $a \to 1^+$）：</strong>指數曲線貼近水平線 $y = 1$，故 $a^\beta \to 1 \implies \beta \to \sqrt{17} - 1$；對數曲線貼近鉛直線 $x = 1$，故 $\alpha \to 1^+$、$\log_a \alpha \to \sqrt{17} - 1$。代回得 $(\sqrt{17}-1) + (\sqrt{17})^2 + 1 = 17 + \sqrt{17}$。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 觀念辨析與易錯盲點 -->
+    <div class="special-card blindspot-card">
+      <div class="box-title">⚠️ 【觀念辨析與易錯盲點】超越方程式、對稱前提與 $0 < a < 1$ 的隱藏陷阱</div>
+      <ul class="step-list" style="margin:0;">
+        <li>
+          <strong>盲點 1（超越方程式切忌硬解單一變數）：</strong>化為 $\alpha = (\sqrt{17})^{\sqrt{17}-\alpha}$ 屬於代數與超越函數混雜的<strong>超越方程式</strong>，無法用初等代數求單獨解。遇此題型必放棄求單一值，改求<strong>對稱整體值 $\alpha + \beta$</strong>。
+        </li>
+        <li>
+          <strong>盲點 2（對稱兩大前提與 $0 < a < 1$ 的深度辨析）：</strong>使用 $\alpha + \beta = c$ 須同時滿足：(1) 兩曲線互為反函數；(2) 截線斜率必為 $-1$（本身對稱於 $y = x$）。<br>
+          <strong>特別注意當 $0 < a < 1$ 時：</strong>令 $g(x) = a^x + x - c$，其二階導數 $g''(x) = a^x (\ln a)^2 > 0$，代表 $g(x)$ 為<strong>嚴格凹向上函數</strong>，故 $g(x) = 0$ 可能出現 <strong>$0$、$1$ 或 $2$ 個實根</strong>！例如取 $a = \frac{1}{e},\; c = 2$，則 $e^{-x} + x - 2 = 0$ 有兩個相異實根（一負一正），此時若把「不同組的非對稱交點」硬湊在一起，便不再滿足 $\alpha + \beta = c$！
+        </li>
+        <li>
+          <strong>盲點 3（代回時漏減 $\alpha+\beta$）：</strong>算出 $\alpha + \beta = \sqrt{17}$ 後，易誤把 $\log_{\sqrt{17}}\alpha + (\sqrt{17})^\beta$ 算成 $2\sqrt{17}$ 而漏減 $(\alpha+\beta)$，誤選成 $17 + 2\sqrt{17}$。
+        </li>
+      </ul>
+    </div>
+
+    <!-- 考場 10 秒驗算技巧 -->
+    <div class="special-card hack-card">
+      <div class="box-title">🎯 【考場 10 秒驗算技巧】數量級估算與通式檢驗</div>
+      <p style="margin:0;">
+        1. <strong>數量級快估：</strong>已知 $\sqrt{17} \approx 4.123$，且 $\alpha, \beta > 0$、$\alpha + \beta = \sqrt{17}$，故三項總和為 $(\alpha+\beta)^2 + (\alpha+\beta) = 17 + 4.123 \approx 21.123$，五個選項中僅 <strong>(A) $17 + \sqrt{17}$</strong> 符合此數量級。<br>
+        2. <strong>通式記憶檢驗：</strong>此類經典題型 $\log_a \alpha = c - \alpha,\; a^\beta = c - \beta$（$a > 1$），恆有 $\alpha + \beta = c$ 與 $\log_a \alpha + a^\beta = c$，故本題所求即為通式 <strong>$c^2 + c = (\sqrt{17})^2 + \sqrt{17} = 17 + \sqrt{17}$</strong>。
+      </p>
+    </div>
+
+    <div class="final-ans-box">
+      <span>第 6 題 最終標準答案</span>
+      <span style="color: var(--primary-color); font-size: 1.35rem;">(A)</span>
+    </div>
+  </div>
+
+
+  <!-- ==================== 第 9 題 ==================== -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <span>第 9 題：指數函數圖形與等距梯形面積比</span>
+      <span class="problem-badge">多選題｜答案 (A)(C)(D)</span>
+    </div>
+
+    <div class="question-box">
+      <div class="question-text">
+        9. 設 $a$、$k$、$p$、$d$ 皆為正實數且 $a \neq 1$，在坐標平面上，通過四點 $P(p, 0)$、$Q(p+d, 0)$、$R(p+2d, 0)$、$S(p+3d, 0)$ 作 $x$ 軸的垂直線，依序與指數函數 $f(x) = a^x$ 與 $g(x) = a^{x+k}$ 交於 $A$、$B$、$C$、$D$、$E$、$F$、$G$、$H$，如右圖。考慮四邊形 $ABDC$、四邊形 $CDFE$ 與四邊形 $EFHG$ 的面積，且令比值 $\d\frac{\text{四邊形 } CDFE \text{ 的面積}}{\text{四邊形 } ABDC \text{ 的面積}} = Z$，試選出正確的選項。
+        <div class="options-list">
+          <div>(A) 四邊形 $ABDC$、$CDFE$、$EFHG$ 的面積依序成等比數列</div>
+          <div class="options-row-2">
+            <div>(B) $Z$ 的大小不受 $a$ 值影響</div>
+            <div>(C) $Z$ 的大小不受 $k$ 值影響</div>
+            <div>(D) $Z$ 的大小不受 $p$ 值影響</div>
+            <div>(E) $Z$ 的大小不受 $d$ 值影響</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 原題附圖 100% 精準還原 -->
+      <div class="question-figure">
+        <svg viewBox="0 0 330 235" width="310" height="220" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="65,180 120,172.4 120,122.7 65,144" fill="var(--quad-1)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <polygon points="120,172.4 175,161.9 175,93.4 120,122.7" fill="var(--quad-2)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <polygon points="175,161.9 230,147.4 230,52.8 175,93.4" fill="var(--quad-3)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+
+          <line x1="15" y1="200" x2="305" y2="200" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+          <text x="310" y="204" font-family="serif" font-style="italic" font-size="13" fill="var(--svg-stroke)">x</text>
+
+          <line x1="65" y1="200" x2="65" y2="180" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+          <line x1="120" y1="200" x2="120" y2="172.4" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+          <line x1="175" y1="200" x2="175" y2="161.9" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+          <line x1="230" y1="200" x2="230" y2="147.4" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+
+          <path d="M 28 183.8 Q 46 182.1 65 180" fill="none" stroke="var(--svg-stroke)" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <path d="M 230 147.4 Q 245 142.6 260 137.3" fill="none" stroke="var(--svg-stroke)" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+          <path d="M 28 154.6 Q 46 149.8 65 144" fill="none" stroke="var(--svg-stroke)" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <path d="M 230 52.8 Q 245 39.5 258 25" fill="none" stroke="var(--svg-stroke)" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+          <g font-family="serif" font-style="italic" font-size="13" fill="var(--svg-stroke)">
+            <text x="60" y="216">P</text>
+            <text x="115" y="216">Q</text>
+            <text x="170" y="216">R</text>
+            <text x="226" y="216">S</text>
+            <text x="53" y="193">A</text>
+            <text x="108" y="186">C</text>
+            <text x="163" y="176">E</text>
+            <text x="234" y="158">G</text>
+            <text x="53" y="142">B</text>
+            <text x="107" y="120">D</text>
+            <text x="163" y="90">F</text>
+            <text x="216" y="49">H</text>
+            <text x="225" y="20" font-size="12.5">y = a<tspan baseline-shift="super" font-size="9">x+k</tspan></text>
+            <text x="242" y="131" font-size="12.5">y = a<tspan baseline-shift="super" font-size="9">x</tspan></text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 修正後正規詳解 -->
+    <div class="section-box regular-sol">
+      <div class="box-title">📘 【正規詳解】鉛垂線段長與一般梯形面積公式推導（勘誤修正版）</div>
+      <ul class="step-list">
+        <li>
+          <strong>步驟一：求四條平行鉛垂線段 $\overline{AB}$、$\overline{CD}$、$\overline{EF}$、$\overline{GH}$ 的長度（同時涵蓋 $a > 1$ 與 $0 < a < 1$）</strong><br>
+          對於任意 $x$ 坐標，無論 $a > 1$（$g(x) > f(x)$）或 $0 < a < 1$（$g(x) < f(x)$），兩函數交點的鉛垂線段長度皆可統一寫為：
+          \[
+            |g(x) - f(x)| = |a^{x+k} - a^x| = a^x |a^k - 1|
+          \]
+          將 $P(p,0)$、$Q(p+d,0)$、$R(p+2d,0)$、$S(p+3d,0)$ 的 $x$ 坐標依序代入：
+          \[
+            \begin{aligned}
+              \overline{AB} &= a^p |a^k - 1| \\[4pt]
+              \overline{CD} &= a^{p+d} |a^k - 1| = a^d \cdot \overline{AB} \\[4pt]
+              \overline{EF} &= a^{p+2d} |a^k - 1| = a^{2d} \cdot \overline{AB} \\[4pt]
+              \overline{GH} &= a^{p+3d} |a^k - 1| = a^{3d} \cdot \overline{AB}
+            \end{aligned}
+          \]
+          可見四條鉛垂線段長構成<strong>公比為 $a^d$ 的等比數列</strong>。
+        </li>
+        <li>
+          <strong>步驟二：計算三個「一般梯形（斜梯形）」的面積與比值 $Z$</strong><br>
+          由於 $\overline{AB} \parallel \overline{CD} \parallel \overline{EF} \parallel \overline{GH}$ 且均垂直於 $x$ 軸，而斜邊 $\overline{AC}, \overline{BD}$ 等具非零斜率（因 $a \neq 1$），故四邊形 $ABDC$、$CDFE$、$EFHG$ 皆為<strong>以鉛垂線段為上下底、高為水平間距 $d$ 的一般梯形（非直角梯形）</strong>：
+          \[
+            \begin{aligned}
+              \text{Area}(ABDC) &= \d\frac{(\overline{AB} + \overline{CD}) \cdot d}{2} = \d\frac{d}{2} \cdot \overline{AB}(1 + a^d) \\[6pt]
+              \text{Area}(CDFE) &= \d\frac{(\overline{CD} + \overline{EF}) \cdot d}{2} = \d\frac{d}{2} \cdot a^d\overline{AB}(1 + a^d) = \mathbf{a^d} \cdot \text{Area}(ABDC) \\[6pt]
+              \text{Area}(EFHG) &= \d\frac{(\overline{EF} + \overline{GH}) \cdot d}{2} = \d\frac{d}{2} \cdot a^{2d}\overline{AB}(1 + a^d) = \mathbf{(a^d)^2} \cdot \text{Area}(ABDC)
+            \end{aligned}
+          \]
+          故三塊梯形面積依序成等比數列，且比值（公比）為：
+          \[
+            Z = \d\frac{\text{Area}(CDFE)}{\text{Area}(ABDC)} = \mathbf{a^d}
+          \]
+        </li>
+        <li>
+          <strong>步驟三：逐項檢驗各選項</strong>
+          <ul>
+            <li><strong>(A) 正確：</strong>三個四邊形的面積依序成等比數列，公比為 $Z = a^d$。</li>
+            <li><strong>(B) 錯誤：</strong>$Z = a^d$，會隨底數 $a$ 改變而改變。</li>
+            <li><strong>(C) 正確：</strong>$Z = a^d$ 中完全不含 $k$，不受 $k$ 值影響。</li>
+            <li><strong>(D) 正確：</strong>$Z = a^d$ 中完全不含 $p$，不受 $p$ 值影響。</li>
+            <li><strong>(E) 錯誤：</strong>$Z = a^d$，指數 $d$ 直接決定比值大小，會受 $d$ 值影響。</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 考試能使用的全部 11 大另解 -->
+    <div class="section-box alt-sol">
+      <div class="box-title">⚡ 【考場全部 11 大另解大全】多視角徹底打通（支援分類快速篩選）</div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterAlts('all', this)">全部顯示 (11)</button>
+        <button class="filter-btn" onclick="filterAlts('intuition', this)">秒殺直覺類 (4)</button>
+        <button class="filter-btn" onclick="filterAlts('algebra', this)">代數幾何類 (5)</button>
+        <button class="filter-btn" onclick="filterAlts('advanced', this)">高階延伸類 (2)</button>
+      </div>
+
+      <!-- 另解 1 -->
+      <div class="alt-method-card" data-cat="intuition">
+        <div class="alt-method-title">
+          <span>另解 1：幾何變換法（「水平平移 $d \iff$ 鉛直伸縮 $a^d$ 倍」，10 秒破題）</span>
+          <span class="cat-pill cat-intuition">秒殺直覺類</span>
+        </div>
+        <div>
+          指數函數最核心的幾何本質為<strong>「水平平移等價於鉛直伸縮」</strong>。當 $x$ 向右平移 $d$ 單位（$x \to x+d$）時：
+          \[
+            f(x+d) = a^{x+d} = \mathbf{a^d} f(x), \qquad g(x+d) = a^{x+d+k} = \mathbf{a^d} g(x)
+          \]
+          亦即從斜梯形 $ABDC$ 往右推進一格到 $CDFE$ 時，<strong>水平寬度（高）依然是 $d$，但所有的鉛直邊長同步放大為 $a^d$ 倍</strong>，故面積必然放大為 <strong>$Z = a^d$ 倍</strong>，瞬間秒選 <strong>(A)(C)(D)</strong>！
+        </div>
+        <!-- 修正後的精準 SVG 示意圖：清楚畫出三個斜梯形 ABDC, CDFE, EFHG -->
+        <div class="svg-container" style="max-width: 520px; margin: 14px auto 4px;">
+          <svg viewBox="0 0 480 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- 底部參考 x 軸（虛線） -->
+            <line x1="25" y1="185" x2="455" y2="185" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="460" y="189" font-size="11" fill="#64748b" font-style="italic">x</text>
+
+            <!-- 斜梯形 1: ABDC (底邊 AC 向上傾斜，頂邊 BD 更陡) -->
+            <polygon points="45,165 115,155 115,112 45,132" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <line x1="45" y1="165" x2="45" y2="185" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="115" y1="155" x2="115" y2="185" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="80" y="144" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">ABDC</text>
+            <text x="80" y="177" text-anchor="middle" font-size="11.5" fill="#334155">高 = d</text>
+            <text x="35" y="168" font-size="11" fill="#1e293b">A</text>
+            <text x="35" y="132" font-size="11" fill="#1e293b">B</text>
+            <text x="119" y="162" font-size="11" fill="#1e293b">C</text>
+            <text x="119" y="112" font-size="11" fill="#1e293b">D</text>
+
+            <!-- 箭頭 1 -->
+            <path d="M 132 125 L 172 125" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="152" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">鉛直 × aᵈ</text>
+
+            <!-- 斜梯形 2: CDFE -->
+            <polygon points="188,155 258,140 258,76 188,112" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+            <line x1="188" y1="155" x2="188" y2="185" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="258" y1="140" x2="258" y2="185" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="223" y="123" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">CDFE</text>
+            <text x="223" y="177" text-anchor="middle" font-size="11.5" fill="#334155">高 = d</text>
+            <text x="178" y="162" font-size="11" fill="#1e293b">C</text>
+            <text x="178" y="112" font-size="11" fill="#1e293b">D</text>
+            <text x="262" y="146" font-size="11" fill="#1e293b">E</text>
+            <text x="262" y="76" font-size="11" fill="#1e293b">F</text>
+
+            <!-- 箭頭 2 -->
+            <path d="M 276 105 L 316 105" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="296" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">鉛直 × aᵈ</text>
+
+            <!-- 斜梯形 3: EFHG -->
+            <polygon points="332,140 402,118 402,22 332,76" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+            <line x1="332" y1="140" x2="332" y2="185" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="402" y1="118" x2="402" y2="185" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="367" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">EFHG</text>
+            <text x="367" y="177" text-anchor="middle" font-size="11.5" fill="#334155">高 = d</text>
+            <text x="322" y="146" font-size="11" fill="#1e293b">E</text>
+            <text x="322" y="76" font-size="11" fill="#1e293b">F</text>
+            <text x="406" y="124" font-size="11" fill="#1e293b">G</text>
+            <text x="406" y="24" font-size="11" fill="#1e293b">H</text>
+          </svg>
+          <div class="svg-caption">▲ 修正版示意圖：三塊皆為「斜梯形」（非直角梯形），水平每推進 $d$，鉛直邊與面積同步放大 $a^d$ 倍</div>
+        </div>
+      </div>
+
+      <!-- 另解 2 -->
+      <div class="alt-method-card" data-cat="algebra">
+        <div class="alt-method-title">
+          <span>另解 2：「大減小」消去曲線法（一眼消去 $k$ 與第二條曲線）</span>
+          <span class="cat-pill cat-algebra">代數幾何類</span>
+        </div>
+        <div>
+          因 $g(x) = a^k f(x)$，貼在 $x$ 軸上的直角梯形 $PQDB$ 與 $PQCA$ 滿足 $\text{Area}(PQDB) = a^k \cdot \text{Area}(PQCA)$。將斜梯形 $ABDC$ 拆成兩個貼地直角梯形之差：
+          \[
+            \text{Area}(ABDC) = \big|\text{Area}(PQDB) - \text{Area}(PQCA)\big| = |a^k - 1| \cdot \text{Area}(PQCA)
+          \]
+          同理 $\text{Area}(CDFE) = |a^k - 1| \cdot \text{Area}(QREC)$。兩式相除，公因數 $|a^k - 1|$ 瞬間約掉，第二條曲線 $g(x)$ 完全消失：
+          \[
+            Z = \d\frac{\text{Area}(QREC)}{\text{Area}(PQCA)} = \d\frac{a^{p+d} + a^{p+2d}}{a^p + a^{p+d}} = \mathbf{a^d}
+          \]
+        </div>
+      </div>
+
+      <!-- 另解 3 -->
+      <div class="alt-method-card" data-cat="algebra">
+        <div class="alt-method-title">
+          <span>另解 3：等高梯形「兩底和／中位線之比」法（省去一半算式）</span>
+          <span class="cat-pill cat-algebra">代數幾何類</span>
+        </div>
+        <div>
+          三個梯形的高皆為水平間距 $d$，由國中幾何性質「等高梯形的面積比 $=$ 兩底和之比 $=$ 中位線長之比」，連 $\frac{d}{2}$ 都免寫：
+          \[
+            Z = \d\frac{\overline{CD} + \overline{EF}}{\overline{AB} + \overline{CD}} = \d\frac{(a^{p+d} + a^{p+2d})|a^k - 1|}{(a^p + a^{p+d})|a^k - 1|} = \d\frac{a^{p+d}(1 + a^d)}{a^p(1 + a^d)} = \mathbf{a^d}
+          \]
+        </div>
+      </div>
+
+      <!-- 另解 4 -->
+      <div class="alt-method-card" data-cat="algebra">
+        <div class="alt-method-title">
+          <span>另解 4：常數因子分離結構法（一眼看穿五個選項命題本質）</span>
+          <span class="cat-pill cat-algebra">代數幾何類</span>
+        </div>
+        <div>
+          將第 $n$ 條鉛垂線（$x_n = p + nd,\; n = 0,1,2,3$）的長度改寫為：
+          \[
+            h_n = |a^{p+nd+k} - a^{p+nd}| = \underbrace{|a^k - 1| \cdot a^p}_{\text{公因數 } C} \cdot \mathbf{(a^d)^n} = C \cdot r^n \quad (r = a^d)
+          \]
+          參數 $k, p$ 全被打包在公因數 $C$ 中，求面積比必約掉 $\implies$ <strong>(C)(D) 對</strong>；成長倍率全由公比 $r = a^d$ 主導 $\implies$ <strong>(A) 對、(B)(E) 錯</strong>！
+        </div>
+      </div>
+
+      <!-- 另解 5 -->
+      <div class="alt-method-card" data-cat="advanced">
+        <div class="alt-method-title">
+          <span>另解 5：線性變換與矩陣行列式法（高二下矩陣視角）</span>
+          <span class="cat-pill cat-advanced">高階延伸類</span>
+        </div>
+        <div>
+          觀察頂點對應關係：$A(p, a^p) \mapsto C(p+d, a^d \cdot a^p)$、$B(p, a^{p+k}) \mapsto D(p+d, a^d \cdot a^{p+k})$。因此四邊形 $ABDC$ 映至 $CDFE$ 的幾何變換，恰好等價於<strong>「水平平移 $(+d, 0)$（不改變面積）」</strong>再接<strong>「鉛直伸縮矩陣 $T = \begin{bmatrix} 1 & 0 \\ 0 & a^d \end{bmatrix}$」</strong>。<br>
+          由線性變換面積公式，面積伸縮比必等於行列式絕對值：
+          \[
+            Z = |\det(T)| = \left|\det\begin{bmatrix} 1 & 0 \\ 0 & a^d \end{bmatrix}\right| = \mathbf{a^d}
+          \]
+        </div>
+      </div>
+
+      <!-- 另解 6 -->
+      <div class="alt-method-card" data-cat="algebra">
+        <div class="alt-method-title">
+          <span>另解 6：坐標平移與單位重設法（降維歸零術）</span>
+          <span class="cat-pill cat-algebra">代數幾何類</span>
+        </div>
+        <div>
+          作坐標變換：先將原點平移至 $x = p$（令 $X = x - p$），再將橫軸以 $d$ 為新單位重設（令 $u = \frac{X}{d}$，即 $x = p + du$）。<br>
+          此時四個切點變成 $u = 0, 1, 2, 3$，而函數改寫為 $f(x) = a^p \cdot (a^d)^u$、$g(x) = a^{p+k} \cdot (a^d)^u$。水平寬度全變成 $1$，原本 4 個參數 $(a,k,p,d)$ 瞬間壓縮為<strong>單一底數 $r = a^d$</strong>，公比即為 $Z = r = a^d$！
+        </div>
+      </div>
+
+      <!-- 另解 7 -->
+      <div class="alt-method-card" data-cat="intuition">
+        <div class="alt-method-title">
+          <span>另解 7：控制變因「特值代入法」（已修正為全正實數合規版）</span>
+          <span class="cat-pill cat-intuition">秒殺直覺類</span>
+        </div>
+        <div>
+          遵守題設 $a, k, p, d > 0$ 且 $a \neq 1$，先設基準組 $(a,k,p,d) = (2,1,1,1)$，再每次<strong>只改動 1 個參數</strong>觀察 $Z$ 是否變化：
+          <div class="table-wrap">
+            <table class="test-table">
+              <thead>
+                <tr>
+                  <th>測試組別</th>
+                  <th>參數 $(a, k, p, d)$</th>
+                  <th>四條鉛垂線長 $a^x|a^k-1|$</th>
+                  <th>三塊梯形面積</th>
+                  <th>比值 $Z$ 與選項判定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>基準組</strong></td>
+                  <td>$(2,\, 1,\, 1,\, 1)$</td>
+                  <td>$2,\, 4,\, 8,\, 16$</td>
+                  <td>$3,\; 6,\; 12$（成等比）</td>
+                  <td><strong>$Z = 2$</strong>（(A) 正確）</td>
+                </tr>
+                <tr>
+                  <td><strong>只改 $a$</strong></td>
+                  <td>$(\mathbf{3},\, 1,\, 1,\, 1)$</td>
+                  <td>$6,\, 18,\, 54,\, 162$</td>
+                  <td>$12,\; 36,\; 108$</td>
+                  <td>$Z = 3 \neq 2 \implies$ <strong>受 $a$ 影響，(B) 錯</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>只改 $k$</strong></td>
+                  <td>$(2,\, \mathbf{2},\, 1,\, 1)$</td>
+                  <td>$6,\, 12,\, 24,\, 48$</td>
+                  <td>$9,\; 18,\; 36$</td>
+                  <td>$Z = 2$ 不變 $\implies$ <strong>不受 $k$ 影響，(C) 對</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>只改 $p$</strong></td>
+                  <td>$(2,\, 1,\, \mathbf{2},\, 1)$</td>
+                  <td>$4,\, 8,\, 16,\, 32$</td>
+                  <td>$6,\; 12,\; 24$</td>
+                  <td>$Z = 2$ 不變 $\implies$ <strong>不受 $p$ 影響，(D) 對</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>只改 $d$</strong></td>
+                  <td>$(2,\, 1,\, 1,\, \mathbf{2})$</td>
+                  <td>$2,\, 8,\, 32,\, 128$</td>
+                  <td>$10,\; 40,\; 160$</td>
+                  <td>$Z = 4 \neq 2 \implies$ <strong>受 $d$ 影響，(E) 錯</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 另解 8 -->
+      <div class="alt-method-card" data-cat="intuition">
+        <div class="alt-method-title">
+          <span>另解 8：極限趨勢排除法（考場剩 20 秒、完全免動筆）</span>
+          <span class="cat-pill cat-intuition">秒殺直覺類</span>
+        </div>
+        <div>
+          <ul>
+            <li><strong>刪 (B)：</strong>$a \to 1^+$ 時曲線近乎水平，$Z \to 1$；$a \to \infty$ 時右塊暴衝，$Z \to \infty$，故必受 $a$ 影響。</li>
+            <li><strong>刪 (E)：</strong>固定 $a=2$，令 $d \to 0^+$（切極細）時兩塊幾乎等高，$Z \to 1$；令 $d \to \infty$ 時右塊遠大於左塊，$Z \to \infty$，故必受 $d$ 影響。</li>
+            <li><strong>留 (C)(D)：</strong>改 $k$ 或改起點 $p$ 都只是全體鉛直等比例縮放，兩塊面積同乘常數，比值 $Z$ 必不變。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 另解 9 -->
+      <div class="alt-method-card" data-cat="intuition">
+        <div class="alt-method-title">
+          <span>另解 9：自然科學「領先時間差／倍增模型」直覺法</span>
+          <span class="cat-pill cat-intuition">秒殺直覺類</span>
+        </div>
+        <div>
+          把 $x$ 想成時間，$f(x)=a^x$ 與 $g(x)=a^{x+k}$ 是兩盆「生長率相同、但第二盆早種了 $k$ 天」的細菌。每過固定觀測週期 $d$ 天，兩盆細菌數量與它們的數量差，必然同步乘上<strong>週期倍增因子 $a^d$</strong>，與從第幾天 $p$ 開始記錄、或早種了幾天 $k$ 毫無關係！
+        </div>
+      </div>
+
+      <!-- 另解 10 -->
+      <div class="alt-method-card" data-cat="algebra">
+        <div class="alt-method-title">
+          <span>另解 10：對角線拆三角形法（完全不用梯形公式）</span>
+          <span class="cat-pill cat-algebra">代數幾何類</span>
+        </div>
+        <div>
+          連接對角線 $\overline{BC}$ 與 $\overline{DE}$，將斜梯形拆成兩對等高三角形（高皆為水平距離 $d$）：
+          \[
+            \begin{cases}
+              \text{Area}(ABDC) = \triangle ABC + \triangle BCD \\[4pt]
+              \text{Area}(CDFE) = \triangle CDE + \triangle DEF
+            \end{cases}
+          \]
+          因為對應底邊 $\overline{CD} = a^d \overline{AB}$ 且 $\overline{EF} = a^d \overline{CD}$，故 $\triangle CDE = a^d \triangle ABC$ 且 $\triangle DEF = a^d \triangle BCD$，兩式相加立即得 $\text{Area}(CDFE) = a^d \cdot \text{Area}(ABDC)$。
+        </div>
+      </div>
+
+      <!-- 另解 11 -->
+      <div class="alt-method-card" data-cat="advanced">
+        <div class="alt-method-title">
+          <span>另解 11：微積分變數代換視角（高三數甲延伸：曲邊梯形亦成立）</span>
+          <span class="cat-pill cat-advanced">高階延伸類</span>
+        </div>
+        <div>
+          即便將題目的直邊四邊形改考成兩曲線夾出的「曲邊梯形」，令 $u = x - d$ 作定積分變數代換：
+          \[
+            S_2 = \int_{p+d}^{p+2d} |a^{x+k} - a^x|\,dx = \int_p^{p+d} |a^{u+d+k} - a^{u+d}|\,du = \mathbf{a^d} \int_p^{p+d} |a^{u+k} - a^u|\,du = \mathbf{a^d} S_1
+          \]
+          這證明：不論直邊梯形或曲邊區域，只要對指數函數作等距 $d$ 切割，相鄰面積比永遠恆為 $a^d$！
+        </div>
+      </div>
+    </div>
+
+    <!-- 觀念辨析、易錯盲點與考場提醒 -->
+    <div class="special-card blindspot-card">
+      <div class="box-title">⚠️ 【觀念辨析、易錯盲點與考場提醒】四大防雷重點</div>
+      <ul class="step-list" style="margin:0;">
+        <li>
+          <strong>盲點 1（幾何定義）：</strong>切勿把 $ABDC$ 當成直角梯形！因 $a \neq 1$，線段 $AC$、$BD$ 皆不水平，四個內角皆非直角；它只是以鉛垂線為底、高為 $d$ 的一般梯形（斜梯形）。
+        </li>
+        <li>
+          <strong>盲點 2（多選題代數陷阱）：</strong>考場上用代數字列表法時，最常犯的錯就是<strong>隱性固定 $d = 1$</strong>（只代入連續整數次方），忘記把 $d$ 改成 $2$ 測試，進而誤選 (E)！
+        </li>
+        <li>
+          <strong>盲點 3（範圍盲點 $0 < a < 1$）：</strong>雖然附圖畫的是 $a > 1$（遞增且 $g(x)$ 在上方），但當 $0 < a < 1$ 時，圖形變為遞減且 $g(x)$ 在 $f(x)$ 下方；不過鉛垂線段長取絕對值 $|a^k - 1|a^x$ 後，公比依然是 $Z = a^d$（此時 $0 < Z < 1$，面積等比遞減），五個選項的真假<strong>完全不變</strong>。
+        </li>
+      </ul>
+      <div class="mnemonic-box">
+        💡 考場終極口訣：「平移參數（$p, k$）管縮放、比值必約掉；底數與步長（$a, d$）組公比 $a^d$、缺一不可！」
+      </div>
+    </div>
+
+    <div class="final-ans-box">
+      <span>第 9 題 最終標準答案</span>
+      <span style="color: var(--primary-color); font-size: 1.35rem;">(A)(C)(D)</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // 切換亮色／護眼暗色模式
+  function setMode(mode) {
+    const body = document.body;
+    const btnLight = document.getElementById('btn-light');
+    const btnDark = document.getElementById('btn-dark');
+    if (mode === 'dark') {
+      body.classList.add('dark-mode');
+      btnDark.classList.add('active');
+      btnLight.classList.remove('active');
+    } else {
+      body.classList.remove('dark-mode');
+      btnLight.classList.add('active');
+      btnDark.classList.remove('active');
+    }
+  }
+
+  // 第 9 題 11 大另解分類篩選
+  function filterAlts(category, btnEl) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    const cards = document.querySelectorAll('.alt-method-card[data-cat]');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-cat') === category) {
+        card.classList.remove('hidden-by-filter');
+      } else {
+        card.classList.add('hidden-by-filter');
+      }
+    });
+  }
+
+  // 列印最佳化：確保公式渲染完成後再呼叫列印（CSS @media print 會自動展開所有另解）
+  function printDoc() {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise().then(() => {
+        window.print();
+      });
+    } else {
+      window.print();
+    }
+  }
+</script>
+
+</body>
+</html>
