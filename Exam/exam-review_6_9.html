@@ -545,30 +545,6 @@ window.MathJax = {
 
 <div class="container">
 
-  <!-- ==================== 頂部：題目與詳解核對報告 ==================== -->
-  <div class="audit-card">
-    <div class="audit-header">🔍 題目與詳解核對報告（勘誤與嚴謹度補強總覽）</div>
-    <ul class="step-list" style="margin-bottom:0;">
-      <li>
-        <span class="audit-tag tag-ok">題目核對通過</span>
-        <strong>第 6 題與第 9 題原題敘述皆正確無誤、條件完備：</strong>
-        第 6 題標準答案為 <strong>(A)</strong>；第 9 題標準答案為 <strong>(A)(C)(D)</strong>。第 9 題雖附圖以 $a > 1$ 繪製，但題設涵蓋 $0 < a < 1$，經嚴格檢驗所有選項結論對 $0 < a < 1$ 亦恆成立。
-      </li>
-      <li>
-        <span class="audit-tag tag-fix">勘誤 1</span>
-        <strong>第 9 題幾何定義誤判修正：</strong>原詳解將四邊形 $ABDC$、$CDFE$、$EFHG$ 誤稱為「直角梯形」，且另解示意圖將底邊畫成水平線。事實上因 $a \neq 1$，線段 $AC$、$BD$ 皆具非零斜率，四個內角<strong>皆非直角</strong>，它們是「高為 $d$ 的<strong>一般梯形（斜梯形）</strong>」；只有貼在 $x$ 軸上的 $PQCA$、$PQDB$ 才是直角梯形。本版已全面更正文字與另解 SVG 示意圖。
-      </li>
-      <li>
-        <span class="audit-tag tag-fix">勘誤 2</span>
-        <strong>第 9 題特值代入違反題設修正：</strong>題目明訂 $a, k, p, d$ 皆為「正實數」，原特值表基準組代入 $p = 0$ 違反 $p > 0$ 條件。本版已全面修正為 <strong>$p = 1$（基準組 $(a,k,p,d)=(2,1,1,1)$，改測 $p = 2$）</strong>，全整數計算且完全合規。
-      </li>
-      <li>
-        <span class="audit-tag tag-add">補強 3</span>
-        <strong>第 6 題交點存在性嚴謹補強：</strong>「一嚴格遞增、一嚴格遞減」僅能保證<strong>至多一個交點</strong>，必須搭配函數的<strong>連續性與端點極限（勘根定理）</strong>，才能嚴格確認「恰有唯一交點」。
-      </li>
-    </ul>
-  </div>
-
   <!-- ==================== 第 6 題 ==================== -->
   <div class="problem-card">
     <div class="problem-header">
