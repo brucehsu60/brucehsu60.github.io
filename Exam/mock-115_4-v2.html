@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115北模 數學 A 考科（第4次）基礎紮根詳解</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        macros: { d: '\\displaystyle' }
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569;
+      --border-color: #cbd5e1; --accent-blue: #2563eb; --accent-blue-bg: #eff6ff;
+      --accent-purple: #7c3aed; --accent-purple-bg: #f5f3ff;
+      --accent-amber: #d97706; --accent-amber-bg: #fffbeb; --accent-red: #dc2626; --accent-red-bg: #fef2f2;
+      --accent-green: #16a34a; --accent-green-bg: #f0fdf4; --svg-stroke: #334155; --svg-grid: #e2e8f0;
+      --svg-halo: #ffffff; --toolbar-bg: rgba(255,255,255,0.94); --table-th: #f1f5f9;
+      --shadow: 0 4px 14px rgba(15,23,42,0.06);
+    }
+    body.dark-mode {
+      --bg-page: #0f172a; --bg-card: #1e293b; --text-main: #f1f5f9; --text-muted: #94a3b8;
+      --border-color: #334155; --accent-blue: #60a5fa; --accent-blue-bg: rgba(37,99,235,0.14);
+      --accent-purple: #a78bfa; --accent-purple-bg: rgba(124,58,237,0.15);
+      --accent-amber: #fbbf24; --accent-amber-bg: rgba(217,119,6,0.14); --accent-red: #f87171;
+      --accent-red-bg: rgba(220,38,38,0.14); --accent-green: #4ade80; --accent-green-bg: rgba(22,163,74,0.14);
+      --svg-stroke: #e2e8f0; --svg-grid: #334155; --svg-halo: #1e293b;
+      --toolbar-bg: rgba(30,41,59,0.94); --table-th: #334155; --shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0; background: var(--bg-page); color: var(--text-main);
+      font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      line-height: 1.8; transition: background-color 0.25s, color 0.25s;
+    }
+    .toolbar-wrap {
+      position: sticky; top: 0; z-index: 1000; background: var(--toolbar-bg);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .toolbar-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 14px; }
+    .toolbar-row + .toolbar-row { border-top: 1px dashed var(--border-color); padding: 6px 14px; }
+    .toolbar-btn, .nav-link {
+      border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main);
+      padding: 6px 13px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .toolbar-btn:hover, .nav-link:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-1px); }
+    .toolbar-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+    .container { max-width: 980px; margin: 24px auto 64px; padding: 0 18px; }
+    .exam-header {
+      text-align: center; background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 24px 20px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .exam-header h1 { margin: 0 0 6px; font-size: 1.78rem; letter-spacing: 0.5px; }
+    .exam-header p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+    /* 快速簡答表 */
+    .quick-ans-card {
+      background: var(--bg-card); border: 2px solid var(--accent-green); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 115px;
+    }
+    .quick-ans-title { font-size: 1.15rem; font-weight: 800; color: var(--accent-green); margin-bottom: 12px; }
+    .ans-group-label { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin: 10px 0 6px; }
+    .ans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; }
+    .ans-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border-color);
+      background: var(--bg-page); color: var(--text-main); text-decoration: none;
+      font-size: 0.9rem; transition: all 0.18s;
+    }
+    .ans-chip:hover { border-color: var(--accent-blue); background: var(--accent-blue-bg); transform: translateY(-1px); }
+    .ans-chip .qnum { font-weight: 700; color: var(--accent-blue); white-space: nowrap; }
+    .ans-chip .qval { font-weight: 700; color: var(--accent-green); text-align: right; }
+    .section-title {
+      font-size: 1.32rem; font-weight: 800; margin: 34px 0 16px; padding-bottom: 8px;
+      border-bottom: 3px solid var(--accent-blue); color: var(--text-main); scroll-margin-top: 115px;
+    }
+    .question-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px;
+      padding: 20px 22px; margin-bottom: 24px; box-shadow: var(--shadow); scroll-margin-top: 115px;
+    }
+    .q-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--border-color);
+    }
+    .q-badge { background: var(--accent-blue); color: #fff; font-weight: 700; font-size: 0.94rem; padding: 3px 13px; border-radius: 999px; }
+    .q-type { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+    .q-body-flex { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+    .q-text { flex: 1 1 380px; font-size: 1.02rem; margin-bottom: 8px; }
+    .q-options { list-style: none; padding-left: 6px; margin: 8px 0 0; }
+    .q-options li { margin-bottom: 4px; }
+    .q-figure {
+      flex: 0 0 auto; display: flex; flex-direction: column; align-items: center;
+      margin: 8px auto; background: var(--bg-page); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 10px 12px; max-width: 100%;
+    }
+    .dual-figure { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 12px 0; }
+    .fig-caption { font-size: 0.82rem; color: var(--text-muted); margin-top: 5px; text-align: center; font-weight: 600; }
+    .concept-box {
+      background: var(--accent-purple-bg); border-left: 5px solid var(--accent-purple);
+      border-radius: 8px; padding: 13px 17px; margin-top: 12px;
+    }
+    .solution-box { background: var(--accent-blue-bg); border-left: 5px solid var(--accent-blue); border-radius: 8px; padding: 14px 17px; margin-top: 10px; }
+    .alt-box { background: var(--accent-amber-bg); border-left: 5px solid var(--accent-amber); border-radius: 8px; padding: 14px 17px; margin-top: 10px; }
+    .alt-box.collapsed-alt .alt-content { display: none; }
+    .tip-box { background: var(--accent-red-bg); border: 2px solid var(--accent-red); border-left: 8px solid var(--accent-red); border-radius: 8px; padding: 12px 16px; margin-top: 10px; }
+    .box-title { font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+    .concept-box .box-title { color: var(--accent-purple); }
+    .solution-box .box-title { color: var(--accent-blue); }
+    .alt-box .box-title { color: var(--accent-amber); }
+    .tip-box .box-title { color: var(--accent-red); }
+    .step-list { margin: 4px 0 0; padding-left: 20px; }
+    .step-list li { margin-bottom: 6px; }
+    .answer-box {
+      margin-top: 12px; padding: 8px 16px; background: var(--accent-green-bg);
+      border: 2px solid var(--accent-green); border-radius: 8px; font-weight: 700;
+      font-size: 1.03rem; color: var(--accent-green); display: inline-block;
+    }
+    .context-card {
+      background: var(--bg-card); border: 2px solid var(--accent-blue); border-radius: 12px;
+      padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .table-wrap { overflow-x: auto; margin: 10px 0; }
+    table.math-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 460px; }
+    table.math-table th, table.math-table td { border: 1px solid var(--border-color); padding: 6px 9px; text-align: center; }
+    table.math-table th { background: var(--table-th); font-weight: 700; }
+    .svg-label { paint-order: stroke; stroke: var(--svg-halo); stroke-width: 3px; stroke-linejoin: round; font-family: "Noto Sans TC",sans-serif; }
+    @media (max-width: 640px) {
+      .question-card { padding: 15px 13px; }
+      .exam-header h1 { font-size: 1.42rem; }
+      .toolbar-btn, .nav-link { padding: 5px 9px; font-size: 0.82rem; }
+    }
+    @media print {
+      * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .toolbar-wrap { display: none !important; }
+      .alt-box.collapsed-alt .alt-content { display: block !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .question-card, .quick-ans-card, .context-card { box-shadow: none; border: 1.5px solid #334155 !important; background: #fff !important; page-break-inside: auto; }
+      .q-figure, .concept-box, .tip-box, .answer-box, .table-wrap { page-break-inside: avoid; }
+      .tip-box { border: 3px solid #000 !important; border-left: 10px solid #000 !important; }
+      .answer-box { border: 3px double #000 !important; color: #000 !important; }
+      strong { font-weight: 700; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar-wrap">
+    <div class="toolbar-row">
+      <button id="btn-light" class="toolbar-btn active" onclick="setLightMode()">📄 預設好讀</button>
+      <button id="btn-dark" class="toolbar-btn" onclick="setDarkMode()">🌙 護眼暗色</button>
+      <button class="toolbar-btn" onclick="printPage()">🖨️ 立即列印 (Ctrl+P)</button>
+      <button id="btn-toggle-alt" class="toolbar-btn" onclick="toggleAllAlts()">🔽 收合所有另解</button>
+    </div>
+    <div class="toolbar-row">
+      <a class="nav-link" href="#quick-ans">📌 快速簡答</a>
+      <a class="nav-link" href="#sec-single">單選 1–6</a>
+      <a class="nav-link" href="#sec-multi">多選 7–12</a>
+      <a class="nav-link" href="#sec-fill">選填 13–17</a>
+      <a class="nav-link" href="#sec-mixed">混合題 18–20</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="exam-header">
+      <h1>115北模 數學 A 考科（第4次）基礎紮根詳解</h1>
+      <p>專為穩固觀念設計：每題皆附「觀念整理 → 零跳步詳解 → 實戰技巧」，一步步補足學習缺口</p>
+    </header>
+
+    <!-- ==================== 快速簡答總覽（連結至各題） ==================== -->
+    <section id="quick-ans" class="quick-ans-card">
+      <div class="quick-ans-title">📌 快速簡答總覽（點擊任一題號直達詳解）</div>
+      <div class="ans-group-label">一、單選題（每題 5 分）</div>
+      <div class="ans-grid">
+        <a class="ans-chip" href="#q1"><span class="qnum">第 1 題</span><span class="qval">(3)</span></a>
+        <a class="ans-chip" href="#q2"><span class="qnum">第 2 題</span><span class="qval">(3)</span></a>
+        <a class="ans-chip" href="#q3"><span class="qnum">第 3 題</span><span class="qval">(5)</span></a>
+        <a class="ans-chip" href="#q4"><span class="qnum">第 4 題</span><span class="qval">(1)</span></a>
+        <a class="ans-chip" href="#q5"><span class="qnum">第 5 題</span><span class="qval">(4)</span></a>
+        <a class="ans-chip" href="#q6"><span class="qnum">第 6 題</span><span class="qval">(4)</span></a>
+      </div>
+      <div class="ans-group-label">二、多選題（每題 5 分）</div>
+      <div class="ans-grid">
+        <a class="ans-chip" href="#q7"><span class="qnum">第 7 題</span><span class="qval">(2)(3)(4)</span></a>
+        <a class="ans-chip" href="#q8"><span class="qnum">第 8 題</span><span class="qval">(1)(2)(5)</span></a>
+        <a class="ans-chip" href="#q9"><span class="qnum">第 9 題</span><span class="qval">(2)(4)(5)</span></a>
+        <a class="ans-chip" href="#q10"><span class="qnum">第 10 題</span><span class="qval">(1)(3)</span></a>
+        <a class="ans-chip" href="#q11"><span class="qnum">第 11 題</span><span class="qval">(1)(2)(3)</span></a>
+        <a class="ans-chip" href="#q12"><span class="qnum">第 12 題</span><span class="qval">(1)(2)(5)</span></a>
+      </div>
+      <div class="ans-group-label">三、選填題（每題 5 分）</div>
+      <div class="ans-grid">
+        <a class="ans-chip" href="#q13"><span class="qnum">第 13 題</span><span class="qval">$15$</span></a>
+        <a class="ans-chip" href="#q14"><span class="qnum">第 14 題</span><span class="qval">$2,\;4,\;5$</span></a>
+        <a class="ans-chip" href="#q15"><span class="qnum">第 15 題</span><span class="qval">$45$</span></a>
+        <a class="ans-chip" href="#q16"><span class="qnum">第 16 題</span><span class="qval">$\left(\frac{13}{5},\frac{16}{5}\right)$</span></a>
+        <a class="ans-chip" href="#q17"><span class="qnum">第 17 題</span><span class="qval">$\frac{16}{5}$</span></a>
+      </div>
+      <div class="ans-group-label">第貳部分、混合題或非選擇題（占 15 分）</div>
+      <div class="ans-grid">
+        <a class="ans-chip" href="#q18"><span class="qnum">第 18 題</span><span class="qval">(2)</span></a>
+        <a class="ans-chip" href="#q19"><span class="qnum">第 19 題</span><span class="qval">$\frac{1}{4}$</span></a>
+        <a class="ans-chip" href="#q20"><span class="qnum">第 20 題</span><span class="qval">$13$</span></a>
+      </div>
+    </section>
+
+    <!-- ==================== 一、單選題 (1-6) ==================== -->
+    <h2 id="sec-single" class="section-title">第壹部分、選擇（填）題（占 85 分）— 一、單選題（占 30 分）</h2>
+
+    <!-- 第 1 題 -->
+    <article id="q1" class="question-card">
+      <div class="q-header"><span class="q-badge">第 1 題</span><span class="q-type">單選題（5 分）｜排列組合與全距</span></div>
+      <div class="q-text">
+        1. 從 $1$ 到 $50$ 這 $50$ 個正整數中取出 $5$ 個相異整數，若所取 $5$ 數的全距為 $10$，試問共有多少種取法？
+        <ul class="q-options">
+          <li>(1) $C^8_3 \times 39$</li><li>(2) $C^8_3 \times 40$</li><li>(3) $C^9_3 \times 40$</li><li>(4) $C^8_3 \times 41$</li><li>(5) $C^9_3 \times 41$</li>
+        </ul>
+      </div>
+      <div class="q-figure" style="width:100%;">
+        <svg width="540" height="162" viewBox="0 0 540 162" style="max-width:100%;height:auto;">
+          <text x="210" y="21" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb" class="svg-label">中間夾 a+1 ～ a+9（共 9 個整數，任取 3 數：C⁹₃）</text>
+          <path d="M114,44 V34 H306 V44 M210,27 V34" fill="none" stroke="#2563eb" stroke-width="1.6" />
+          <line x1="26" y1="62" x2="514" y2="62" stroke="var(--svg-stroke)" stroke-width="2" />
+          <circle cx="34" cy="62" r="3" fill="var(--svg-stroke)" /><circle cx="506" cy="62" r="3" fill="var(--svg-stroke)" />
+          <text x="34" y="83" text-anchor="middle" font-size="12" fill="var(--svg-stroke)" class="svg-label">1</text>
+          <text x="506" y="83" text-anchor="middle" font-size="12" fill="var(--svg-stroke)" class="svg-label">50</text>
+          <line x1="90" y1="62" x2="330" y2="62" stroke="#2563eb" stroke-width="4.5" />
+          <g fill="#2563eb">
+            <circle cx="114" cy="62" r="3.2" /><circle cx="138" cy="62" r="3.2" /><circle cx="162" cy="62" r="3.2" />
+            <circle cx="186" cy="62" r="3.2" /><circle cx="210" cy="62" r="3.2" /><circle cx="234" cy="62" r="3.2" />
+            <circle cx="258" cy="62" r="3.2" /><circle cx="282" cy="62" r="3.2" /><circle cx="306" cy="62" r="3.2" />
+          </g>
+          <circle cx="90" cy="62" r="5.5" fill="#dc2626" stroke="var(--svg-halo)" stroke-width="1.5" />
+          <circle cx="330" cy="62" r="5.5" fill="#dc2626" stroke="var(--svg-halo)" stroke-width="1.5" />
+          <text x="90" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626" class="svg-label">最小數 a</text>
+          <text x="330" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626" class="svg-label">最大數 a+10</text>
+          <text x="210" y="88" text-anchor="middle" font-size="11.5" fill="var(--text-muted)" class="svg-label">◀── 全距 = 10 ──▶</text>
+          <line x1="90" y1="118" x2="438" y2="118" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,3" />
+          <polygon points="445,118 435,113 435,123" fill="#16a34a" />
+          <circle cx="90" cy="118" r="3.5" fill="#16a34a" />
+          <text x="270" y="144" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#16a34a" class="svg-label">起點 a 從 1 滑動至 40（區間 [1, 11] → [40, 50]），共 40 組</text>
+        </svg>
+        <div class="fig-caption">▲ 數線「固定長度視窗」滑動示意圖</div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（從哪個定義開始思考？）</div>
+        1. <strong>全距的定義：</strong>一組數據中「最大值 $-$ 最小值」。<br>
+        2. <strong>整數個數計算：</strong>從整數 $m$ 數到 $n$（包含頭尾）共有 $n - m + 1$ 個；夾在 $m$ 與 $n$ 之間（不含頭尾）共有 $n - m - 1$ 個。<br>
+        3. <strong>組合與乘法原理：</strong>先鎖定「頭尾兩數」，再從中間挑選剩下的 $3$ 個數，最後將兩步驟方法數相乘。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        設所取的 $5$ 個相異正整數由小到大排列，最小數為 $a$，最大數為 $b$。<br>
+        由題意「全距為 $10$」可得：$b - a = 10$，移項得 $b = a + 10$。<br><br>
+        <strong>步驟一：決定最小數 $a$ 與最大數 $a+10$ 有幾組選法</strong><br>
+        因為這 $5$ 個數都必須在 $1$ 到 $50$ 之間，所以最小數 $a \ge 1$，且最大數 $a + 10 \le 50$。<br>
+        將 $a + 10 \le 50$ 兩邊同減 $10$，得到 $a \le 40$。<br>
+        因此 $a$ 可以是 $1, 2, 3, \dots, 40$，共有 $40 - 1 + 1 = 40$ 種選法（對應區間 $[1, 11], [2, 12], \dots, [40, 50]$）。<br><br>
+        <strong>步驟二：決定中間的 $3$ 個數有幾種選法</strong><br>
+        當 $a$ 與 $a+10$ 確定後，剩下的 $3$ 個數必須嚴格介於 $a$ 和 $a+10$ 之間，也就是只能從：
+        $$a+1,\; a+2,\; a+3,\; \dots,\; a+9$$
+        這 $(a+9) - (a+1) + 1 = 9$ 個整數中，任取 $3$ 個（取出後自動由小到大排好，不需考慮順序），共有 $C^9_3$ 種取法。<br><br>
+        <strong>步驟三：乘法原理合併</strong><br>
+        總取法數 $= C^9_3 \times 40$，故選 (3)。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸考場技巧（10 秒特值鎖定法）</div>
+        <div class="alt-content">直接代最左組 $[1, 11]$：中間夾著 $2,3,4,5,6,7,8,9,10$ 共 $9$ 個數（馬上排除 $C^8_3$）；再看最右組 $[40, 50]$，起點從 $1$ 走到 $40$ 共 $40$ 組，立刻鎖定 (3)。</div>
+      </div>
+      <div class="answer-box">最終答案：(3)</div>
+    </article>
+
+    <!-- 第 2 題 -->
+    <article id="q2" class="question-card">
+      <div class="q-header"><span class="q-badge">第 2 題</span><span class="q-type">單選題（5 分）｜畢氏數與生活情境</span></div>
+      <div class="q-text">
+        2. 當西元年的末兩位數、月及日這三個數構成直角三角形的邊長時，稱這天為「畢氏定理日」。今定義「臺灣畢氏定理日」，是當民國年的末兩位數、月及日這三個數構成直角三角形的邊長。例如：$113$ 年 $5$ 月 $12$ 日、$113$ 年 $12$ 月 $5$ 日與 $116$ 年 $12$ 月 $20$ 日都是「臺灣畢氏定理日」，這是因為 $13^2 = 5^2 + 12^2$ 與 $20^2 = 12^2 + 16^2$ 的關係。試問若 $115$ 年 $m$ 月 $d$ 日是「臺灣畢氏定理日」，則符合條件的 $d$ 值共有幾個？
+        <ul class="q-options">
+          <li>(1) $1$</li><li>(2) $2$</li><li>(3) $3$</li><li>(4) $4$</li><li>(5) $5$</li>
+        </ul>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（從哪個定理開始思考？）</div>
+        1. <strong>畢氏定理（商高定理）：</strong>直角三角形兩股平方和等於斜邊平方（$a^2 + b^2 = c^2$）。<br>
+        2. <strong>必背基本畢氏數（正整數邊長）：</strong>$(3, 4, 5)$、$(5, 12, 13)$、$(8, 15, 17)$、$(7, 24, 25)$，以及它們的<strong>正整數倍數</strong>（例如放大 $k$ 倍後仍構成直角三角形）。<br>
+        3. <strong>日曆條件限制：</strong>月份 $m$ 必須滿足 $1 \le m \le 12$，日期 $d$ 必須在該月份的合法天數內（最多 $31$）。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        民國 $115$ 年的末兩位數是 <strong>$15$</strong>。我們先找出「邊長含有 $15$」且符合畢氏定理的正整數直角三角形組合，再檢查剩下的兩數能否組成合法的「$m$ 月 $d$ 日」：<br><br>
+        <strong>(1) 從 $(3, 4, 5)$ 及其倍數尋找：</strong><br>
+        因為 $15$ 是 $5$ 的 $3$ 倍，也是 $3$ 的 $5$ 倍，有兩種放大方式：<br>
+        • <strong>放大 $3$ 倍 $\implies (9, 12, 15)$：</strong>扣掉年份 $15$ 後，剩下 $9$ 與 $12$，兩數都不超過 $12$，所以月、日可以互換：<br>
+          &nbsp;&nbsp;① $9$ 月 $12$ 日（合法，得 $d = 12$）<br>
+          &nbsp;&nbsp;② $12$ 月 $9$ 日（合法，得 $d = 9$）<br>
+        • <strong>放大 $5$ 倍 $\implies (15, 20, 25)$：</strong>扣掉年份 $15$ 後，剩下 $20$ 與 $25$，兩數都大於 $12$，沒有 $20$ 月也沒有 $25$ 月，<strong>不合</strong>。<br><br>
+        <strong>(2) 從 $(8, 15, 17)$ 尋找：</strong><br>
+        這組基本畢氏數本身就含有 $15$：扣掉年份 $15$ 後，剩下 $8$ 與 $17$。<br>
+        因為沒有 $17$ 月，所以月份只能是 $8$、日期是 $17$：<br>
+        • $8$ 月 $17$ 日（合法，得 $d = 17$）<br><br>
+        <strong>(3) 檢查其他基本畢氏數（確認沒有漏解）：</strong><br>
+        • $(5, 12, 13)$ 放大 $3$ 倍 $\implies (15, 36, 39)$：剩下 $36, 39$ 都超過 $31$，不合。<br>
+        • 其他如 $(7, 24, 25)$、$(9, 40, 41)$ 等不含 $15$ 的因數或放大後遠超 $31$，均不合。
+        <div class="table-wrap">
+          <table class="math-table">
+            <thead><tr><th>基本畢氏數來源</th><th>含 $15$ 的三邊長</th><th>剩下的兩數</th><th>合法日期與 $d$ 值</th></tr></thead>
+            <tbody>
+              <tr><td>$(3, 4, 5) \times 3$</td><td>$(9, 12, 15)$</td><td>$9,\; 12$</td><td><strong style="color:var(--accent-green);">✓ 9/12 ($d=12$)、12/9 ($d=9$)</strong></td></tr>
+              <tr><td>$(3, 4, 5) \times 5$</td><td>$(15, 20, 25)$</td><td>$20,\; 25$</td><td><strong style="color:var(--accent-red);">✕ 不合</strong>（兩數皆 $\gt 12$）</td></tr>
+              <tr><td>$(8, 15, 17) \times 1$</td><td>$(8, 15, 17)$</td><td>$8,\; 17$</td><td><strong style="color:var(--accent-green);">✓ 8/17 ($d=17$)</strong></td></tr>
+              <tr><td>$(5, 12, 13) \times 3$</td><td>$(15, 36, 39)$</td><td>$36,\; 39$</td><td><strong style="color:var(--accent-red);">✕ 不合</strong>（皆超限）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        綜上，符合條件的 $d$ 值共有 $9, 12, 17$，計 <strong>$3$ 個</strong>。
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        1. 看到 $(15, 20, 25)$ 時容易忘記檢查月份上限 $m \le 12$，誤以為有 $20$ 月而多算一組。<br>
+        2. 最後要看清題目問的是「相異的 $d$ 值共有幾個」（本題 $9, 12, 17$ 剛好都不重複，共 $3$ 個）。
+      </div>
+      <div class="answer-box">最終答案：(3)</div>
+    </article>
+
+    <!-- 第 3 題 -->
+    <article id="q3" class="question-card">
+      <div class="q-header"><span class="q-badge">第 3 題</span><span class="q-type">單選題（5 分）｜迴歸直線與相關係數</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          3. 調查高中某班學生在段考前一週，平均每日玩手遊時間與數學段考成績的關係。以平均每日玩手遊時間為 $x$ 軸，數學段考成績為 $y$ 軸，可求出 $y$ 對 $x$ 的迴歸直線（最適直線）方程式為 $L_1 : y = -4.5x + 78$；若改以數學段考成績為 $x$ 軸，平均每日玩手遊時間為 $y$ 軸，則 $y$ 對 $x$ 的迴歸直線（最適直線）方程式會改為 $L_2 : y = -0.18x + 14.42$。試問平均每日玩手遊時間與數學段考成績的相關係數應為下列何者？
+          <ul class="q-options">
+            <li>(1) $-0.18$</li><li>(2) $0.81$</li><li>(3) $-0.81$</li><li>(4) $0.9$</li><li>(5) $-0.9$</li>
+          </ul>
+        </div>
+        <div class="q-figure">
+          <svg width="280" height="192" viewBox="0 0 280 192">
+            <g stroke="var(--svg-grid)" stroke-width="1">
+              <line x1="100" y1="20" x2="100" y2="160" /><line x1="152" y1="20" x2="152" y2="160" />
+              <line x1="204" y1="20" x2="204" y2="160" /><line x1="256" y1="20" x2="256" y2="160" />
+              <line x1="48" y1="52" x2="262" y2="52" /><line x1="48" y1="102" x2="262" y2="102" /><line x1="48" y1="142" x2="262" y2="142" />
+            </g>
+            <line x1="36" y1="160" x2="268" y2="160" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="48" y1="170" x2="48" y2="14" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <polygon points="272,160 265,156 265,164" fill="var(--svg-stroke)" /><polygon points="48,10 44,17 52,17" fill="var(--svg-stroke)" />
+            <line x1="48" y1="61.5" x2="256" y2="142.5" stroke="#2563eb" stroke-width="2.2" />
+            <line x1="48" y1="52" x2="256" y2="152" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="6,3" />
+            <line x1="152" y1="102" x2="152" y2="160" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,3" />
+            <line x1="48" y1="102" x2="152" y2="102" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,3" />
+            <circle cx="152" cy="102" r="4.3" fill="#16a34a" stroke="var(--svg-halo)" stroke-width="1.4" />
+            <text x="236" y="179" font-size="11" fill="var(--svg-stroke)" class="svg-label">X(手遊)</text>
+            <text x="54" y="20" font-size="11" fill="var(--svg-stroke)" class="svg-label">Y(成績)</text>
+            <text x="152" y="176" text-anchor="middle" font-size="11" fill="#16a34a" class="svg-label">2</text>
+            <text x="34" y="106" text-anchor="middle" font-size="11" fill="#16a34a" class="svg-label">69</text>
+            <text x="160" y="92" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">(μX, μY)=(2, 69)</text>
+            <text x="236" y="127" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">L₁</text>
+            <text x="228" y="156" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">L₂'</text>
+          </svg>
+          <div class="fig-caption">▲ 兩迴歸線必交於 $(2,69)$（註：兩軸刻度比例不同）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（從哪個公式開始思考？）</div>
+        1. <strong>迴歸直線斜率公式：</strong>$y$ 對 $x$ 的迴歸直線 $y = mx + b$，其斜率為 $\d m = r \cdot \frac{\sigma_Y}{\sigma_X}$（其中 $r$ 是相關係數，$\sigma_X, \sigma_Y$ 分別是 $x, y$ 數據的標準差，且標準差恆大於 $0$）。<br>
+        2. <strong>正負號性質：</strong>因為 $\sigma_X, \sigma_Y \gt 0$，所以<strong>相關係數 $r$ 與斜率 $m$ 一定同號</strong>（斜率為負，$r$ 就一定是負的）。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        設「平均每日玩手遊時間」的標準差為 $\sigma_X$，「數學段考成績」的標準差為 $\sigma_Y$，兩者相關係數為 $r$。<br>
+        1. <strong>由 $L_1 : y = -4.5x + 78$ 讀取斜率：</strong><br>
+        此時 $x$ 是手遊時間、$y$ 是成績，故斜率 $m_1 = r \cdot \d\frac{\sigma_Y}{\sigma_X} = -4.5$。<br><br>
+        2. <strong>由 $L_2 : y = -0.18x + 14.42$ 讀取斜率：</strong><br>
+        兩軸互換後，$x$ 變成成績、$y$ 變成手遊時間，標準差位置也跟著互換，故斜率 $m_2 = r \cdot \d\frac{\sigma_X}{\sigma_Y} = -0.18$。<br><br>
+        3. <strong>兩式相乘消去未知的標準差：</strong>
+        $$m_1 \times m_2 = \left(r \cdot \frac{\sigma_Y}{\sigma_X}\right) \times \left(r \cdot \frac{\sigma_X}{\sigma_Y}\right) = r^2$$
+        將數值代入計算（化為分數較不易算錯小數點）：
+        $$r^2 = (-4.5) \times (-0.18) = \frac{9}{2} \times \frac{18}{100} = \frac{81}{100} = 0.81$$
+        兩邊開根號得 $r = \pm 0.9$。因為題目中迴歸直線斜率為負（$-4.5 \lt 0$），所以 $r$ 必為負數，得 $r = -0.9$。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸秒殺公式</div>
+        <div class="alt-content">兩軸互換之迴歸斜率必滿足 <strong>$r = \pm\sqrt{m_1 m_2}$</strong>（正負號跟著斜率走），心算 $-\sqrt{4.5\times 0.18} = -\sqrt{0.81} = -0.9$！</div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        1. 算出 $r^2 = 0.81$ 後切勿忘記開根號而誤選 (3) $-0.81$。<br>
+        2. 開根號後記得看斜率正負號，別漏掉負號而誤選 (4) $0.9$。
+      </div>
+      <div class="answer-box">最終答案：(5)</div>
+    </article>
+
+    <!-- 第 4 題 -->
+    <article id="q4" class="question-card">
+      <div class="q-header"><span class="q-badge">第 4 題</span><span class="q-type">單選題（5 分）｜三次函數對稱中心</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          4. 已知三次函數 $f(x)$ 和 $g(x)$ 的圖形皆以 $(3, -1)$ 為對稱中心，且首項係數分別為 $2$ 和 $-1$，若兩圖形相交於 $(5, 3)$，則 $f(4) - g(4)$ 的值應為何者？
+          <ul class="q-options">
+            <li>(1) $-9$</li><li>(2) $-6$</li><li>(3) $0$</li><li>(4) $6$</li><li>(5) $9$</li>
+          </ul>
+        </div>
+        <div class="q-figure">
+          <svg width="260" height="184" viewBox="0 0 260 184">
+            <g stroke="var(--svg-grid)" stroke-width="1">
+              <line x1="69" y1="16" x2="69" y2="168" /><line x1="103" y1="16" x2="103" y2="168" />
+              <line x1="137" y1="16" x2="137" y2="168" /><line x1="171" y1="16" x2="171" y2="168" /><line x1="205" y1="16" x2="205" y2="168" />
+              <line x1="35" y1="45.5" x2="240" y2="45.5" /><line x1="35" y1="144.5" x2="240" y2="144.5" />
+            </g>
+            <line x1="20" y1="95" x2="246" y2="95" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="35" y1="174" x2="35" y2="12" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <polygon points="250,95 243,91 243,99" fill="var(--svg-stroke)" /><polygon points="35,8 31,15 39,15" fill="var(--svg-stroke)" />
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.3" points="55.4,164.7 62.2,125.5 69,95 75.8,72.4 86,51.7 97.7,44.2 103,45.5 113.2,54.5 123.4,69.7 137,95 150.6,120.3 160.8,135.5 171,144.5 176.3,145.8 188,138.3 198.2,117.6 205,95 211.8,64.5 218.6,25.3" />
+            <line x1="171" y1="95" x2="171" y2="144.5" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,3" />
+            <circle cx="69" cy="95" r="3.6" fill="#16a34a" /><circle cx="137" cy="95" r="4" fill="#dc2626" />
+            <circle cx="205" cy="95" r="3.6" fill="#16a34a" /><circle cx="171" cy="144.5" r="4" fill="#dc2626" />
+            <text x="53" y="111" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">(1,0)</text>
+            <text x="122" y="83" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">中心(3,0)</text>
+            <text x="208" y="111" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">(5,0)</text>
+            <text x="172" y="163" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">h(4) = −9</text>
+          </svg>
+          <div class="fig-caption">▲ 差函數 $h(x)=3(x-1)(x-3)(x-5)$（註：兩軸刻度比例不同）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（從哪個標準式開始思考？）</div>
+        1. <strong>三次函數的對稱中心標準式：</strong>若三次函數以 $(h, k)$ 為對稱中心、首項係數為 $a$，一定可以寫成（沒有二次項！）：
+        $$y = a(x - h)^3 + p(x - h) + k$$
+        2. <strong>兩圖形相交的意義：</strong>圖形交於 $(5, 3)$，代表 $x = 5$ 時兩函數值都是 $3$，也就是 $f(5) = 3$ 且 $g(5) = 3$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>步驟一：套用對稱中心標準式</strong><br>
+        因為 $f(x)$ 與 $g(x)$ 都以 $(3, -1)$ 為對稱中心，且首項係數分別為 $2$ 和 $-1$，故設：
+        $$f(x) = 2(x - 3)^3 + p_1(x - 3) - 1$$
+        $$g(x) = -(x - 3)^3 + p_2(x - 3) - 1$$
+        <strong>步驟二：將兩式相減，建立差函數 $h(x)$</strong><br>
+        題目要求 $f(4) - g(4)$，因此直接令 $h(x) = f(x) - g(x)$，同類項係數相減：
+        $$\begin{aligned}
+        h(x) &= \bigl[2 - (-1)\bigr](x - 3)^3 + (p_1 - p_2)(x - 3) + \bigl[(-1) - (-1)\bigr] \\
+             &= 3(x - 3)^3 + k(x - 3) \quad\text{（令 } k = p_1 - p_2\text{）}
+        \end{aligned}$$
+        <strong>步驟三：代入交點 $(5, 3)$ 解出未知數 $k$</strong><br>
+        因為兩圖形交於 $(5, 3)$，所以 $f(5) = g(5) = 3 \implies h(5) = f(5) - g(5) = 3 - 3 = 0$。<br>
+        將 $x = 5$ 代入 $h(x)$：
+        $$h(5) = 3(5 - 3)^3 + k(5 - 3) = 0 \implies 3(2)^3 + 2k = 0 \implies 24 + 2k = 0 \implies k = -12$$
+        <strong>步驟四：代入 $x = 4$ 求值</strong><br>
+        得到 $h(x) = 3(x - 3)^3 - 12(x - 3)$，代入 $x = 4$：
+        $$f(4) - g(4) = h(4) = 3(4 - 3)^3 - 12(4 - 3) = 3(1)^3 - 12(1) = 3 - 12 = -9$$
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸另解（高度差＋對稱因式分解秒殺）</div>
+        <div class="alt-content">
+          把 $h(x) = f(x) - g(x)$ 想像成「兩條曲線在同一個 $x$ 上的高度差」，利用<strong>因式定理</strong>直接湊出三個根：
+          <ol class="step-list">
+            <li><strong>第一個根 $x = 3$（對稱中心高度歸零）：</strong>原本兩曲線對稱中心都在 $(3, -1)$，相減後在 $x = 3$ 處高度差為 $(-1) - (-1) = 0$。所以 $h(x)$ 以 $(3, 0)$ 為新對稱中心，且必通過 $(3, 0) \implies h(3) = 0$。</li>
+            <li><strong>第二個根 $x = 5$（交點高度差為 $0$）：</strong>兩曲線交於 $(5, 3)$，表示在 $x = 5$ 處一樣高，故 $h(5) = 3 - 3 = 0$，圖形必過 $(5, 0)$。</li>
+            <li><strong>第三個根 $x = 1$（點對稱自動送出）：</strong>既然 $h(x)$ 以 $(3, 0)$ 為對稱中心且過右邊的 $(5, 0)$（距離 $2$ 單位），往左對稱同樣距離 $3 - 2 = 1$，圖形必過 $(1, 0) \implies h(1) = 0$！</li>
+            <li><strong>首項係數直接相減：</strong>$h(x)$ 的三次項係數為 $2 - (-1) = 3$。</li>
+          </ol>
+          已知三次多項式首項係數為 $3$，且三個根是 $1, 3, 5$，直接寫出因式分解：
+          $$h(x) = 3(x - 1)(x - 3)(x - 5)$$
+          代入 $x = 4$：$h(4) = 3(4 - 1)(4 - 3)(4 - 5) = 3 \times 3 \times 1 \times (-1) = -9$。
+        </div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        1. 交點 $(5, 3)$ 中的 $y$ 坐標「$3$」在相減 $f(5)-g(5)=3-3=0$ 時就消掉了，屬於干擾資訊。<br>
+        2. 首項係數相減是 $2 - (-1) = 3$，切忌粗心算成 $2 - 1 = 1$。
+      </div>
+      <div class="answer-box">最終答案：(1)</div>
+    </article>
+
+    <!-- 第 5 題（刪除圖、學霸另解、易錯盲點，強化正規詳解零跳步） -->
+    <article id="q5" class="question-card">
+      <div class="q-header"><span class="q-badge">第 5 題</span><span class="q-type">單選題（5 分）｜三階行列式與三角函數</span></div>
+      <div class="q-text">
+        5. 已知 $0 \le \theta \lt 2\pi$，則三階行列式 $\d \begin{vmatrix} 2 & 2 & 1 \\ \cos\theta & \sin\theta & 1 \\ -\sin\theta & \cos\theta & 1 \end{vmatrix}$ 的最大值為何？
+        <ul class="q-options">
+          <li>(1) $2$</li><li>(2) $\d \frac{5}{2}$</li><li>(3) $3$</li><li>(4) $5$</li><li>(5) $10$</li>
+        </ul>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（從哪個公式開始思考？）</div>
+        1. <strong>三階行列式依第一列降階展開（正負號口訣：$+ - +$）：</strong>
+        $$\begin{vmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{vmatrix} = +a_1 \begin{vmatrix} b_2 & c_2 \\ b_3 & c_3 \end{vmatrix} - b_1 \begin{vmatrix} a_2 & c_2 \\ a_3 & c_3 \end{vmatrix} + c_1 \begin{vmatrix} a_2 & b_2 \\ a_3 & b_3 \end{vmatrix}$$
+        2. <strong>二階行列式：</strong>$\begin{vmatrix} p & q \\ r & s \end{vmatrix} = ps - qr$。<br>
+        3. <strong>三角函數基本性質：</strong>平方關係 $\cos^2\theta + \sin^2\theta = 1$；且對任意實數 $\theta$，$-1 \le \cos\theta \le 1$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>步驟一：依第一列將三階行列式展開為三個二階行列式</strong>
+        $$\begin{aligned}
+        \Delta &= +2 \begin{vmatrix} \sin\theta & 1 \\ \cos\theta & 1 \end{vmatrix} - 2 \begin{vmatrix} \cos\theta & 1 \\ -\sin\theta & 1 \end{vmatrix} + 1 \begin{vmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{vmatrix}
+        \end{aligned}$$
+        <strong>步驟二：逐一計算三個二階行列式（注意負負得正）</strong>
+        $$\begin{aligned}
+        \Delta &= 2(\sin\theta \cdot 1 - 1 \cdot \cos\theta) - 2\bigl(\cos\theta \cdot 1 - 1 \cdot (-\sin\theta)\bigr) + 1\bigl(\cos\theta \cdot \cos\theta - \sin\theta \cdot (-\sin\theta)\bigr) \\
+               &= 2(\sin\theta - \cos\theta) - 2(\cos\theta + \sin\theta) + (\cos^2\theta + \sin^2\theta)
+        \end{aligned}$$
+        <strong>步驟三：展開化簡並代入 $\cos^2\theta + \sin^2\theta = 1$</strong>
+        $$\begin{aligned}
+        \Delta &= (2\sin\theta - 2\cos\theta) - (2\cos\theta + 2\sin\theta) + 1 \\
+               &= 2\sin\theta - 2\cos\theta - 2\cos\theta - 2\sin\theta + 1 \\
+               &= 1 - 4\cos\theta
+        \end{aligned}$$
+        <strong>步驟四：利用 $\cos\theta$ 的範圍求最大值</strong><br>
+        因為 $0 \le \theta \lt 2\pi$，$\cos\theta$ 可以取遍 $-1$ 到 $1$ 之間的所有值（$-1 \le \cos\theta \le 1$）。<br>
+        要讓 $1 - 4\cos\theta$ 最大，減去的 $4\cos\theta$ 必須越小越好，也就是取 $\cos\theta = -1$（此時 $\theta = \pi$）：
+        $$\Delta_{\text{max}} = 1 - 4(-1) = 1 + 4 = 5$$
+      </div>
+      <div class="answer-box">最終答案：(4)</div>
+    </article>
+
+    <!-- 第 6 題（觀念提示先介紹旋轉及鏡射，詳解與另解更清楚） -->
+    <article id="q6" class="question-card">
+      <div class="q-header"><span class="q-badge">第 6 題</span><span class="q-type">單選題（5 分）｜旋轉與鏡射矩陣</span></div>
+      <div class="q-text">
+        6. 已知矩陣 $\d A = \begin{bmatrix} \frac{\sqrt{3}}{2} & \frac{1}{2} \\ -\frac{1}{2} & \frac{\sqrt{3}}{2} \end{bmatrix}$、$\d B = \begin{bmatrix} -\frac{1}{2} & \frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} & \frac{1}{2} \end{bmatrix}$，若 $A^x B^y = I$，其中 $x$、$y$ 均為正整數，則 $x + y$ 的最小值為何？
+        <ul class="q-options">
+          <li>(1) $11$</li><li>(2) $12$</li><li>(3) $13$</li><li>(4) $14$</li><li>(5) $15$</li>
+        </ul>
+      </div>
+      <div class="dual-figure">
+        <div class="q-figure">
+          <svg width="236" height="158" viewBox="0 0 236 158">
+            <line x1="25" y1="86" x2="212" y2="86" stroke="var(--svg-stroke)" stroke-width="1.3" />
+            <line x1="115" y1="146" x2="115" y2="26" stroke="var(--svg-stroke)" stroke-width="1.3" />
+            <circle cx="115" cy="86" r="46" fill="none" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4,3" />
+            <line x1="115" y1="86" x2="161" y2="86" stroke="#2563eb" stroke-width="2.2" />
+            <line x1="115" y1="86" x2="154.8" y2="109" stroke="#dc2626" stroke-width="2.2" />
+            <path d="M144,86 A29,29 0 0 1 140,100" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="161" cy="86" r="3" fill="#2563eb" /><circle cx="154.8" cy="109" r="3" fill="#dc2626" />
+            <text x="157" y="102" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">−30°</text>
+            <text x="118" y="18" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">A：順時針轉 30°（12次還原）</text>
+          </svg>
+          <div class="fig-caption">▲ 旋轉矩陣 $A$：$\det(A)=1$（1:1 比例）</div>
+        </div>
+        <div class="q-figure">
+          <svg width="236" height="158" viewBox="0 0 236 158">
+            <line x1="25" y1="120" x2="212" y2="120" stroke="var(--svg-stroke)" stroke-width="1.3" />
+            <line x1="115" y1="150" x2="115" y2="26" stroke="var(--svg-stroke)" stroke-width="1.3" />
+            <line x1="97.7" y1="150" x2="167" y2="30" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5,3" />
+            <line x1="155" y1="110" x2="103.7" y2="80.4" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2" />
+            <circle cx="155" cy="110" r="3.4" fill="#2563eb" /><circle cx="103.7" cy="80.4" r="3.4" fill="#dc2626" />
+            <text x="160" y="114" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">P</text>
+            <text x="88" y="79" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">P'</text>
+            <text x="169" y="44" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">y=√3x (60°)</text>
+            <text x="118" y="18" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">B：鏡射矩陣（2次還原）</text>
+          </svg>
+          <div class="fig-caption">▲ 鏡射矩陣 $B$：$\det(B)=-1$（1:1 比例）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（先認識「旋轉矩陣」與「鏡射矩陣」）</div>
+        在二階線性變換中，最常考的兩種矩陣長相與性質對照如下（記憶口訣：<strong>主同副反是旋轉，主反副同是鏡射</strong>）：
+        <div class="table-wrap">
+          <table class="math-table">
+            <thead><tr><th>特徵比較</th><th>旋轉矩陣 $R(\theta)$（逆時針轉 $\theta$）</th><th>鏡射矩陣 $M(\theta)$（對夾角 $\theta$ 直線鏡射）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>標準長相</strong></td><td>$\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$</td><td>$\begin{bmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{bmatrix}$</td></tr>
+              <tr><td><strong>對角線特徵</strong></td><td>主對角線<strong>相同</strong>、副對角線<strong>相反</strong></td><td>主對角線<strong>相反</strong>、副對角線<strong>相同</strong></td></tr>
+              <tr><td><strong>行列式 $\det$</strong></td><td>$\det(R) = \cos^2\theta + \sin^2\theta = \mathbf{+1}$</td><td>$\det(M) = -\cos^2 2\theta - \sin^2 2\theta = \mathbf{-1}$</td></tr>
+              <tr><td><strong>次方還原性</strong></td><td>$R(\theta)^n = R(n\theta)$（轉滿 $360^\circ$ 倍數回單位矩陣 $I$）</td><td><strong>$M^2 = I$ 恆成立</strong>（照兩次鏡子就還原）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        ※ 補充定理：矩陣相乘的行列式等於行列式相乘，即 $\det(A^x B^y) = (\det A)^x (\det B)^y$，且單位矩陣 $\det(I) = 1$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>步驟一：辨識矩陣 $A$ 的種類與還原次數</strong><br>
+        觀察 $A = \begin{bmatrix} \frac{\sqrt{3}}{2} & \frac{1}{2} \\ -\frac{1}{2} & \frac{\sqrt{3}}{2} \end{bmatrix}$：主對角線都是 $\frac{\sqrt{3}}{2}$（相同），副對角線是 $\frac{1}{2}$ 與 $-\frac{1}{2}$（互為相反數），且
+        $$\det(A) = \left(\frac{\sqrt{3}}{2}\right)\left(\frac{\sqrt{3}}{2}\right) - \left(\frac{1}{2}\right)\left(-\frac{1}{2}\right) = \frac{3}{4} + \frac{1}{4} = 1$$
+        對照旋轉矩陣 $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$，得 $\cos\theta = \frac{\sqrt{3}}{2}$ 且 $\sin\theta = -\frac{1}{2} \implies \theta = -30^\circ$（順時針轉 $30^\circ$）。<br>
+        連續乘 $x$ 次代表順時針轉 $30^\circ \cdot x$，要回到單位矩陣 $I$，角度必須是 $360^\circ$ 的倍數，即 $30^\circ \cdot x = 360^\circ \cdot k \implies x$ 必須是 <strong>$12$ 的倍數</strong>。<br><br>
+        <strong>步驟二：辨識矩陣 $B$ 的種類與還原次數</strong><br>
+        觀察 $B = \begin{bmatrix} -\frac{1}{2} & \frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} & \frac{1}{2} \end{bmatrix}$：主對角線 $-\frac{1}{2}$ 與 $\frac{1}{2}$ 互為相反數，副對角線都是 $\frac{\sqrt{3}}{2}$（相同），且
+        $$\det(B) = \left(-\frac{1}{2}\right)\left(\frac{1}{2}\right) - \left(\frac{\sqrt{3}}{2}\right)\left(\frac{\sqrt{3}}{2}\right) = -\frac{1}{4} - \frac{3}{4} = -1$$
+        因此 $B$ 是<strong>鏡射矩陣</strong>（$2\theta = 120^\circ \implies$ 對 $60^\circ$ 直線 $y = \sqrt{3}x$ 鏡射），滿足 <strong>$B^2 = I$</strong>。<br><br>
+        <strong>步驟三：兩邊取行列式，先鎖定 $y$ 的奇偶性</strong><br>
+        對題目給的 $A^x B^y = I$ 兩邊同時取行列式：
+        $$\det(A^x B^y) = \det(I) \implies (\det A)^x \cdot (\det B)^y = 1 \implies (1)^x \cdot (-1)^y = 1 \implies (-1)^y = 1$$
+        因此 $y$ 必須是<strong>偶數</strong>！因為題目要求 $y$ 是「正整數」，所以 $y$ 最小為 <strong>$2$</strong>。<br><br>
+        <strong>步驟四：代回原式求 $x$ 的最小值</strong><br>
+        既然 $y$ 是偶數，就能把 $B^y$ 兩兩配對消成 $I$（$B^2 = I \implies B^{\text{偶數}} = I$）。<br>
+        代回 $A^x B^y = I$ 得 $A^x \cdot I = I \implies A^x = I$。<br>
+        由步驟一可知正整數 $x$ 必須是 $12$ 的倍數，故 $x$ 最小為 <strong>$12$</strong>。<br>
+        因此 $x + y$ 的最小值為 $12 + 2 = 14$。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸另解（幾何意義排除法：旋轉不可能等於鏡射）</div>
+        <div class="alt-content">
+          如果不取行列式，也可以直接從幾何動作思考：<br>
+          1. 假設 $y$ 是奇數，因為 $B^2 = I$，每兩個 $B$ 就抵銷掉，最後會剩下一個 $B$（即 $B^y = B$）。<br>
+          2. 此時 $A^x B = I$，兩邊右乘 $B$ 得 $A^x B^2 = B \implies A^x = B$。<br>
+          3. 但 $A^x$ 不管轉幾次都還是「旋轉」（圖形不會左右翻面），而 $B$ 是「鏡射」（圖形會像照鏡子一樣左右翻面），<strong>旋轉絕不可能等於鏡射</strong>，產生矛盾！<br>
+          4. 所以 $y$ 只能是正偶數（最小 $y = 2$），此時 $B^y = I$，剩下 $A^x = I$ 需轉滿一圈（最小 $x = 12$），得 $x + y = 14$。
+        </div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        題目要求 $x, y$ 均為「<strong>正整數</strong>」，不可偷懶取 $y = 0$ 而誤選 (2) $12$！
+      </div>
+      <div class="answer-box">最終答案：(4)</div>
+    </article>
+
+    <!-- ==================== 二、多選題 (7-12) ==================== -->
+    <h2 id="sec-multi" class="section-title">二、多選題（占 30 分）</h2>
+
+    <!-- 第 7 題（正規詳解、學霸另解寫更清楚，詳解選項二如何配立方） -->
+    <article id="q7" class="question-card">
+      <div class="q-header"><span class="q-badge">第 7 題</span><span class="q-type">多選題（5 分）｜五大函數圖形平移</span></div>
+      <div class="q-text">
+        7. 下列哪些選項的 $y = g(x)$ 圖形，可由 $y = f(x)$ 圖形平移後得到？
+        <ul class="q-options">
+          <li>(1) $f(x) = 3x^2 + x + 1$，$g(x) = -3x^2 - x - 1$</li>
+          <li>(2) $f(x) = 2x^3 - 3x + 1$，$g(x) = 2x^3 - 6x^2 + 3x$</li>
+          <li>(3) $f(x) = 10^x$，$g(x) = 3 \times 10^x$</li>
+          <li>(4) $f(x) = \log x$，$g(x) = \log(3x)$</li>
+          <li>(5) $f(x) = 2\sin x$，$g(x) = \sin 2x$</li>
+        </ul>
+      </div>
+      <div class="dual-figure">
+        <div class="q-figure">
+          <svg width="232" height="166" viewBox="0 0 232 166">
+            <line x1="20" y1="148" x2="218" y2="148" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <line x1="105" y1="160" x2="105" y2="14" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="45,146.3 75,143.6 105,137 127.5,126 142.5,113.2 157.5,92.9 168.8,70.1 180,38 186,16" />
+            <polyline fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5,3" points="39.2,143.6 69.2,137 91.7,126 105,115 121.7,92.9 133,70.1 144.2,38 150.2,16" />
+            <line x1="168.8" y1="70.1" x2="138" y2="70.1" stroke="#dc2626" stroke-width="2" />
+            <polygon points="133,70.1 140,66.5 140,73.7" fill="#dc2626" />
+            <text x="182" y="30" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">10ˣ</text>
+            <text x="112" y="26" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">3·10ˣ</text>
+            <text x="152" y="61" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">左移 log3</text>
+          </svg>
+          <div class="fig-caption">▲ (3) 指數乘正數＝水平平移（兩軸比例不同）</div>
+        </div>
+        <div class="q-figure">
+          <svg width="232" height="166" viewBox="0 0 232 166">
+            <line x1="20" y1="124" x2="218" y2="124" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <line x1="35" y1="160" x2="35" y2="14" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="39.8,156.4 43,142.7 51,124 67,105.3 83,94.4 115,80.7 147,71.6 195,62" />
+            <polyline fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5,3" points="36.6,156.4 40.3,124 51,94.4 67,75.8 83,64.8 115,51.1 147,42 195,32.4" />
+            <line x1="147" y1="71.6" x2="147" y2="47" stroke="#dc2626" stroke-width="2" />
+            <polygon points="147,42 143.5,49 150.5,49" fill="#dc2626" />
+            <text x="195" y="75" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">log x</text>
+            <text x="178" y="26" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">log(3x)</text>
+            <text x="176" y="59" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">上移 log3</text>
+          </svg>
+          <div class="fig-caption">▲ (4) 對數真數乘正數＝鉛直平移（兩軸比例不同）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（平移不改變圖形形狀！五大函數重合條件）</div>
+        將 $y = f(x)$ 向右平移 $h$、向上平移 $k$，會得到 $y = f(x - h) + k$（口訣：<strong>左加右減、上加下減</strong>）。兩函數能靠平移重合，代表「形狀與開口方向完全一樣」：
+        <div class="table-wrap">
+          <table class="math-table">
+            <thead><tr><th>函數類型</th><th>決定「形狀」的關鍵參數（必須完全相同才可平移重合）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>二次函數</strong></td><td>首項係數 $a$ 必須相同（正負號決定開口上下，數值決定寬窄）</td></tr>
+              <tr><td><strong>三次函數</strong></td><td>寫成對稱中心標準式 $a(x-h)^3+p(x-h)+k$ 後，<strong>$a$ 與 $p$ 必須都相同</strong></td></tr>
+              <tr><td><strong>指數函數</strong></td><td><strong>底數相同</strong>即可（前面乘正數 $c$ 可改寫成底數的次方，變成水平平移）</td></tr>
+              <tr><td><strong>對數函數</strong></td><td><strong>底數相同</strong>即可（真數乘正數 $c$ 可拆成 $+\log c$，變成鉛直平移）</td></tr>
+              <tr><td><strong>三角函數</strong></td><td><strong>振幅</strong>（上下高度）與<strong>週期</strong>（左右寬度）必須都相同</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解（逐項零跳步檢驗）</div>
+        <strong>(1) (✕) 二次函數：</strong><br>
+        $f(x) = 3x^2 + x + 1$ 的首項係數是 $+3$（開口向上），而 $g(x) = -3x^2 - x - 1$ 的首項係數是 $-3$（開口向下）。平移無法讓圖形上下翻轉，故不可由平移得到。<br><br>
+        <strong>(2) (○) 三次函數（關鍵：怎麼知道要配成 $(x-1)$？）：</strong><br>
+        • <strong>第一步：先找對稱中心的 $x$ 坐標！</strong>公式為 $\d x = -\frac{b}{3a}$。<br>
+          對 $f(x) = 2x^3 + 0x^2 - 3x + 1$：$a=2, b=0 \implies$ 對稱中心在 $x = 0$（已經沒有二次項了）。<br>
+          對 $g(x) = 2x^3 - 6x^2 + 3x$：$a=2, b=-6 \implies$ 對稱中心在 $\d x = -\frac{-6}{3 \times 2} = \mathbf{1}$！<br>
+        • <strong>第二步：把 $g(x)$ 改寫成以 $(x-1)$ 表示的多項式（消掉二次項）！</strong><br>
+          既然知道中心在 $x = 1$，就令 $t = x - 1$（即 $x = t + 1$）直接代入 $g(x)$ 展開（或用連續綜合除法除以 $x-1$）：
+          $$\begin{aligned}
+          g(x) &= 2(t+1)^3 - 6(t+1)^2 + 3(t+1) \\
+               &= 2(t^3 + 3t^2 + 3t + 1) - 6(t^2 + 2t + 1) + (3t + 3) \\
+               &= (2t^3 + 6t^2 + 6t + 2) + (-6t^2 - 12t - 6) + (3t + 3) \\
+               &= 2t^3 - 3t - 1 = 2(x - 1)^3 - 3(x - 1) - 1
+          \end{aligned}$$
+        • <strong>第三步：與 $f(x)$ 比對：</strong><br>
+          把 $f(x)$ 的 $x$ 換成 $x-1$，得 $f(x - 1) = 2(x - 1)^3 - 3(x - 1) + 1$。<br>
+          兩者比較可知 $g(x) = f(x - 1) - 2$，代表將 $y = f(x)$ <strong>向右平移 $1$ 單位、向下平移 $2$ 單位</strong>即可得到 $y = g(x)$！<br><br>
+        <strong>(3) (○) 指數函數：</strong><br>
+        利用對數定義「$3 = 10^{\log 3}$」，將 $g(x)$ 改寫為：
+        $$g(x) = 3 \times 10^x = 10^{\log 3} \times 10^x = 10^{x + \log 3} = f(x + \log 3)$$
+        代表將 $y = f(x)$ <strong>向左平移 $\log 3$ 單位</strong>即可得到 $y = g(x)$。<br><br>
+        <strong>(4) (○) 對數函數：</strong><br>
+        利用對數律「$\log(AB) = \log A + \log B$」，將 $g(x)$ 拆開：
+        $$g(x) = \log(3x) = \log x + \log 3 = f(x) + \log 3$$
+        代表將 $y = f(x)$ <strong>向上平移 $\log 3$ 單位</strong>即可得到 $y = g(x)$。<br><br>
+        <strong>(5) (✕) 三角函數：</strong><br>
+        $f(x) = 2\sin x$ 的振幅為 $2$、週期為 $2\pi$；而 $g(x) = \sin 2x$ 的振幅為 $1$、週期為 $\frac{2\pi}{2} = \pi$。兩者高低寬窄都不同，無法平移重合。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸另解（選項 (2) 免配立方：對稱中心斜率比較法）</div>
+        <div class="alt-content">
+          如果不展開 $(t+1)^3$，在學過微分後，有一個 10 秒判斷三次函數能不能平移重合的方法：<br>
+          三次函數標準式 $a(x-h)^3 + p(x-h) + k$ 中，一次項係數 <strong>$p$ 就是圖形在對稱中心 $x=h$ 處的切線斜率（一次微分值）</strong>！<br>
+          1. 先確認首項係數相同：$f(x)$ 與 $g(x)$ 的三次項係數都是 $2$（過關）。<br>
+          2. 算 $f(x)$ 在對稱中心 $x = 0$ 的斜率：$f'(x) = 6x^2 - 3 \implies f'(0) = -3$。<br>
+          3. 算 $g(x)$ 在對稱中心 $x = -\frac{-6}{3(2)} = 1$ 的斜率：$g'(x) = 6x^2 - 12x + 3 \implies g'(1) = 6(1)^2 - 12(1) + 3 = -3$。<br>
+          因為首項係數都是 $2$，且對稱中心斜率都是 $-3$（即 $a, p$ 皆相同），故兩圖形<strong>必定可以平移重合</strong>！
+        </div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        很多同學看到 (3) $3\times 10^x$ 或 (4) $\log(3x)$ 裡有乘以 $3$，就直覺以為是「伸縮」而不是「平移」。記得：<strong>指對數有「乘變加」的特殊性質</strong>，乘正數對指數是水平平移、對對數真數是鉛直平移，千萬別漏選 (3)(4)！
+      </div>
+      <div class="answer-box">最終答案：(2)(3)(4)</div>
+    </article>
+
+    <!-- 第 8 題 -->
+    <article id="q8" class="question-card">
+      <div class="q-header"><span class="q-badge">第 8 題</span><span class="q-type">多選題（5 分）｜三角測量與向量分點</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          8. 在 $\triangle ABC$ 中，$\overline{AB} = 6$，$\overline{AC} = 4$，$\angle BAC = 60^\circ$。若點 $D$ 在 $\overline{BC}$ 上，且 $\d \overrightarrow{AD} = \frac{2}{3}\overrightarrow{AB} + \frac{1}{3}\overrightarrow{AC}$，試選出正確的選項。
+          <ul class="q-options">
+            <li>(1) $\triangle ABC$ 的面積為 $6\sqrt{3}$</li><li>(2) $\overline{BC}$ 之長度為 $2\sqrt{7}$</li>
+            <li>(3) $\overline{AD}$ 之長度為 $\d \frac{2\sqrt{19}}{3}$</li><li>(4) $\d \sin\angle BAD = \frac{\sqrt{3}}{\sqrt{19}}$</li>
+            <li>(5) $\triangle ABC$ 的外接圓面積為 $\d \frac{28\pi}{3}$</li>
+          </ul>
+        </div>
+        <div class="q-figure">
+          <svg width="248" height="182" viewBox="0 0 248 182">
+            <polygon points="28,152 220,152 92,41.2" fill="none" stroke="var(--svg-stroke)" stroke-width="2" />
+            <line x1="28" y1="152" x2="110.3" y2="57" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3" />
+            <line x1="28" y1="152" x2="177.3" y2="115" stroke="#dc2626" stroke-width="2.2" />
+            <line x1="28" y1="152" x2="113.3" y2="115" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="2,2" />
+            <circle cx="113.3" cy="115" r="3.3" fill="#7c3aed" /><circle cx="177.3" cy="115" r="3.8" fill="#dc2626" />
+            <circle cx="110.3" cy="57" r="3.2" fill="#16a34a" />
+            <text x="14" y="159" font-size="12" fill="var(--svg-stroke)" class="svg-label">A</text>
+            <text x="225" y="159" font-size="12" fill="var(--svg-stroke)" class="svg-label">B</text>
+            <text x="88" y="32" font-size="12" fill="var(--svg-stroke)" class="svg-label">C</text>
+            <text x="184" y="111" font-size="12" font-weight="bold" fill="#dc2626" class="svg-label">D</text>
+            <text x="117" y="54" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">H(高≈3.93)</text>
+            <text x="108" y="107" font-size="10.5" font-weight="bold" fill="#7c3aed" class="svg-label">G(陷阱)</text>
+            <text x="122" y="169" font-size="11" fill="var(--svg-stroke)" class="svg-label">6</text>
+            <text x="48" y="90" font-size="11" fill="var(--svg-stroke)" class="svg-label">4</text>
+            <text x="197" y="139" font-size="11" fill="#dc2626" class="svg-label">1</text>
+            <text x="148" y="83" font-size="11" fill="#dc2626" class="svg-label">2</text>
+          </svg>
+          <div class="fig-caption">▲ $\overline{AD}\ge\overline{AH}\approx 3.93$（兩軸單位長 1:1 精準比例）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（本題會用到的五大公式）</div>
+        1. <strong>三角形面積：</strong>$\triangle ABC = \frac{1}{2}bc\sin A$。<br>
+        2. <strong>餘弦定理：</strong>$a^2 = b^2 + c^2 - 2bc\cos A$；<strong>正弦定理：</strong>$\frac{a}{\sin A} = 2R$（$R$ 為外接圓半徑）。<br>
+        3. <strong>向量內積與長度平方：</strong>$\vec{u}\cdot\vec{v} = |\vec{u}||\vec{v}|\cos\theta$；求線性組合向量長度一律「<strong>先平方再展開</strong>」：$|m\vec{u}+n\vec{v}|^2 = m^2|\vec{u}|^2 + 2mn(\vec{u}\cdot\vec{v}) + n^2|\vec{v}|^2$。<br>
+        4. <strong>分點公式與面積比：</strong>$\overrightarrow{AD} = \frac{2}{3}\overrightarrow{AB} + \frac{1}{3}\overrightarrow{AC}$ 代表 $\overline{BD} : \overline{DC} = 1 : 2$（記法：係數大的那邊離 $D$ 比較近）。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        先算好內積備用：$\overrightarrow{AB}\cdot\overrightarrow{AC} = \overline{AB}\cdot\overline{AC}\cdot\cos 60^\circ = 6 \times 4 \times \frac{1}{2} = 12$。<br><br>
+        <strong>(1) (○)</strong> $\d \triangle ABC = \frac{1}{2} \times 6 \times 4 \times \sin 60^\circ = 12 \times \frac{\sqrt{3}}{2} = 6\sqrt{3}$。<br><br>
+        <strong>(2) (○)</strong> 由餘弦定理：
+        $$\overline{BC}^2 = 6^2 + 4^2 - 2(6)(4)\cos 60^\circ = 36 + 16 - 48 \times \frac{1}{2} = 52 - 24 = 28 \implies \overline{BC} = \sqrt{28} = 2\sqrt{7}$$
+        <strong>(3) (✕)</strong> 將 $\overrightarrow{AD} = \frac{2}{3}\overrightarrow{AB} + \frac{1}{3}\overrightarrow{AC}$ 兩邊取長度平方：
+        $$\begin{aligned}
+        |\overrightarrow{AD}|^2 &= \left(\frac{2}{3}\right)^2|\overrightarrow{AB}|^2 + 2\left(\frac{2}{3}\right)\left(\frac{1}{3}\right)(\overrightarrow{AB}\cdot\overrightarrow{AC}) + \left(\frac{1}{3}\right)^2|\overrightarrow{AC}|^2 \\
+        &= \frac{4}{9}(6^2) + \frac{4}{9}(12) + \frac{1}{9}(4^2) = \frac{144 + 48 + 16}{9} = \frac{208}{9}
+        \end{aligned}$$
+        開根號得 $\d \overline{AD} = \frac{\sqrt{208}}{3} = \frac{4\sqrt{13}}{3} \ne \frac{2\sqrt{19}}{3}$。<br><br>
+        <strong>(4) (✕)</strong> 由分點公式知 $\overline{BD} : \overline{DC} = 1 : 2$，所以 $\triangle ABD$ 與 $\triangle ABC$ 同高，面積比等於底邊比：
+        $$\triangle ABD = \frac{1}{1+2}\triangle ABC = \frac{1}{3} \times 6\sqrt{3} = 2\sqrt{3}$$
+        再套用三角形面積公式 $\triangle ABD = \frac{1}{2}\overline{AB}\cdot\overline{AD}\cdot\sin\angle BAD$：
+        $$2\sqrt{3} = \frac{1}{2} \times 6 \times \frac{4\sqrt{13}}{3} \times \sin\angle BAD \implies 2\sqrt{3} = 4\sqrt{13}\sin\angle BAD \implies \sin\angle BAD = \frac{\sqrt{3}}{2\sqrt{13}}$$
+        <strong>(5) (○)</strong> 由正弦定理：
+        $$2R = \frac{\overline{BC}}{\sin 60^\circ} = \frac{2\sqrt{7}}{\frac{\sqrt{3}}{2}} = \frac{4\sqrt{7}}{\sqrt{3}} \implies R = \frac{2\sqrt{7}}{\sqrt{3}}$$
+        外接圓面積為 $\d \pi R^2 = \pi \times \frac{4 \times 7}{3} = \frac{28\pi}{3}$。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸另解（3 秒幾何底線秒刪 (3)(4)）</div>
+        <div class="alt-content">由 (1)(2) 可算出 $A$ 到 $\overline{BC}$ 的高 $\overline{AH} = \frac{2\triangle ABC}{\overline{BC}} = \frac{12\sqrt{3}}{2\sqrt{7}} = \sqrt{\frac{108}{7}} \approx 3.93$。因為 $D$ 在 $\overline{BC}$ 上，斜邊必大於等於高（$\overline{AD} \ge 3.93$），而選項 (3) $\frac{2\sqrt{19}}{3} \approx 2.91 \lt 3.93$，不用展開平方就能直接秒刪 (3) 與連動選項 (4)！</div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點（命題陷阱揭密）</div>
+        選項 (3)(4) 的 $\sqrt{19}$ 其實是<strong>重心 $G$（$\frac{1}{3}\overrightarrow{AB}+\frac{1}{3}\overrightarrow{AC}$）</strong>算出的數字，算平方時要看清係數是 $\frac{2}{3}$ 與 $\frac{1}{3}$！
+      </div>
+      <div class="answer-box">最終答案：(1)(2)(5)</div>
+    </article>
+
+    <!-- 第 9 題（詳解與表格全面改用 pi 表示） -->
+    <article id="q9" class="question-card">
+      <div class="q-header"><span class="q-badge">第 9 題</span><span class="q-type">多選題（5 分）｜正餘弦疊合與圖形交點</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          9. 右圖為 $y = f(x) = \sqrt{3}\sin x + \cos x + k$ 圖形的一部分，其中 $A$、$B$ 分別為在 $x \gt 0$ 最先出現的最高點、最低點，試選出正確的選項。
+          <ul class="q-options">
+            <li>(1) $k = 2$</li><li>(2) $y = f(x)$ 的圖形與 $y$ 軸交點為 $(0, 4)$</li>
+            <li>(3) $\d x = \frac{-\pi}{6}$ 是 $y = f(x)$ 圖形的對稱軸</li><li>(4) $\d a + b = \frac{5\pi}{3}$</li>
+            <li>(5) $\d \sqrt{3}\sin x + \cos x + k = \frac{1}{5}x$ 的實數解共有 $5$ 個</li>
+          </ul>
+        </div>
+        <div class="q-figure">
+          <svg width="256" height="164" viewBox="0 0 256 164">
+            <line x1="12" y1="144" x2="244" y2="144" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="36" y1="156" x2="36" y2="12" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <polygon points="248,144 241,140 241,148" fill="var(--svg-stroke)" /><polygon points="36,8 32,15 40,15" fill="var(--svg-stroke)" />
+            <line x1="56.9" y1="22" x2="56.9" y2="152" stroke="var(--svg-stroke)" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="119.8" y1="22" x2="119.8" y2="152" stroke="var(--svg-stroke)" stroke-width="1" stroke-dasharray="3,3" />
+            <polyline fill="none" stroke="var(--svg-stroke)" stroke-width="2" points="18,99.5 26,82.1 36,64 48,48.8 56.9,44 68,50.2 80,67.9 92,91 104,111.9 115,122.9 119.8,124 131,117.6 143,99.7 155,76.6 167,55.9 178,45 182.6,44 194,50.6 206,68.5 218,91.7 230,112.4 242,123.3" />
+            <circle cx="56.9" cy="44" r="3.2" fill="#dc2626" /><circle cx="119.8" cy="124" r="3.2" fill="#dc2626" />
+            <text x="63" y="40" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">A(a, 5)</text>
+            <text x="125" y="134" font-size="11.5" font-weight="bold" fill="#dc2626" class="svg-label">B(b, 1)</text>
+            <text x="204" y="98" font-size="11" fill="var(--svg-stroke)" class="svg-label">y=f(x)</text>
+            <text x="249" y="148" font-size="11" fill="var(--svg-stroke)">x</text><text x="41" y="17" font-size="11" fill="var(--svg-stroke)">y</text><text x="24" y="156" font-size="11" fill="var(--svg-stroke)">O</text>
+          </svg>
+          <div class="fig-caption">▲ 圖 1：原題附圖還原（兩軸單位長 1:1 精準比例）</div>
+        </div>
+      </div>
+      <div class="q-figure" style="width:100%;">
+        <svg width="555" height="192" viewBox="0 0 555 192" style="max-width:100%;height:auto;">
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="125" y1="18" x2="125" y2="162" /><line x1="215" y1="18" x2="215" y2="162" /><line x1="305" y1="18" x2="305" y2="162" /><line x1="395" y1="18" x2="395" y2="162" /><line x1="485" y1="18" x2="485" y2="162" />
+            <line x1="35" y1="37" x2="538" y2="37" stroke-dasharray="4,3" /><line x1="35" y1="137" x2="538" y2="137" stroke-dasharray="4,3" />
+          </g>
+          <line x1="22" y1="162" x2="544" y2="162" stroke="var(--svg-stroke)" stroke-width="1.5" />
+          <line x1="35" y1="172" x2="35" y2="10" stroke="var(--svg-stroke)" stroke-width="1.5" />
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="35,62 44,44.3 53.9,37 62,42 71,58.6 80,82 89,106.7 98,126.8 110.4,137 125,121.2 134,99.5 143,74.9 152,53.2 167,37 179,47.3 188,66.8 197,91.4 205.7,114.6 215,132.1 223.5,137 233,130.2 245.7,103.4 260,64.5 269,45.6 280.1,37 296,56 308,86.2 323,125.1 336.6,137 350,123.3 359,102.1 371.7,68.4 386,40.6 393.2,37 404,45.8 410.2,57.8 422,88.7 431,112.6 440,130.9 449.7,137 458,131.9 467,115.4 476,91.6 485,68 494,48.2 506.3,37 521,53.5 539,101.2" />
+          <line x1="35" y1="162" x2="539" y2="22" stroke="#16a34a" stroke-width="2" />
+          <line x1="485" y1="37" x2="485" y2="162" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2" />
+          <g fill="#dc2626" stroke="var(--svg-halo)" stroke-width="1.3">
+            <circle cx="205.7" cy="114.6" r="4.2" /><circle cx="245.7" cy="103.5" r="4.2" /><circle cx="308" cy="86.2" r="4.2" />
+            <circle cx="371.7" cy="68.5" r="4.2" /><circle cx="410.2" cy="57.8" r="4.2" />
+          </g>
+          <text x="20" y="41" font-size="11" fill="var(--svg-stroke)">5</text><text x="20" y="141" font-size="11" fill="var(--svg-stroke)">1</text>
+          <text x="125" y="179" text-anchor="middle" font-size="11" fill="var(--svg-stroke)">5</text><text x="215" y="179" text-anchor="middle" font-size="11" fill="var(--svg-stroke)">10</text>
+          <text x="305" y="179" text-anchor="middle" font-size="11" fill="var(--svg-stroke)">15</text><text x="395" y="179" text-anchor="middle" font-size="11" fill="var(--svg-stroke)">20</text>
+          <text x="485" y="179" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">25</text>
+          <text x="486" y="21" font-size="11.5" font-weight="bold" fill="#16a34a" class="svg-label">y = x/5</text>
+          <text x="476" y="153" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">x=25 時 f(25)≈3.76&lt;5 無第6解</text>
+        </svg>
+        <div class="fig-caption">▲ 圖 2：選項 (5) 精準 5 交點全視圖（註：兩軸刻度比例不同）</div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（正餘弦疊合與波峰、波谷、對稱軸）</div>
+        1. <strong>正餘弦疊合：</strong>$a\sin x + b\cos x = \sqrt{a^2+b^2}\left(\frac{a}{\sqrt{a^2+b^2}}\sin x + \frac{b}{\sqrt{a^2+b^2}}\cos x\right)$。<br>
+        2. <strong>$\sin\theta$ 的關鍵位置：</strong><br>
+           • 最高點（$\sin\theta = 1$）：$\theta = \frac{\pi}{2} + 2n\pi$；最低點（$\sin\theta = -1$）：$\theta = \frac{3\pi}{2} + 2n\pi$（<strong>對稱軸</strong>必通過最高點或最低點）。<br>
+           • 中線點（$\sin\theta = 0$）：$\theta = n\pi$（此為<strong>對稱中心</strong>，不是對稱軸）。<br>
+        3. <strong>方程式實數解個數 ＝ 兩函數圖形交點個數：</strong>本題即求 $y = f(x)$ 與直線 $y = \frac{x}{5}$ 的交點數（估計大小時記住 $\pi \approx 3.14$）。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解（全程以 $\pi$ 表示極值位置）</div>
+        先將 $f(x)$ 提出 $\sqrt{(\sqrt{3})^2 + 1^2} = 2$ 做正餘弦疊合：
+        $$f(x) = 2\left(\frac{\sqrt{3}}{2}\sin x + \frac{1}{2}\cos x\right) + k = 2\left(\sin x \cos\frac{\pi}{6} + \cos x \sin\frac{\pi}{6}\right) + k = 2\sin\left(x + \frac{\pi}{6}\right) + k$$
+        <strong>(1) (✕)</strong> 因為 $-1 \le \sin\left(x+\frac{\pi}{6}\right) \le 1$，所以最大值為 $2 + k$。由附圖知最高點 $y$ 坐標為 $5$，故 $2 + k = 5 \implies k = 3$（驗算最小值 $-2 + 3 = 1$ 也符合圖中 $B$ 點）。<br><br>
+        <strong>(2) (○)</strong> 與 $y$ 軸交點即代入 $x = 0$：$f(0) = \sqrt{3}\sin 0 + \cos 0 + 3 = 0 + 1 + 3 = 4$，故交點為 $(0, 4)$。<br><br>
+        <strong>(3) (✕)</strong> 代入 $x = -\frac{\pi}{6}$ 得 $f\left(-\frac{\pi}{6}\right) = 2\sin 0 + 3 = 3$（落在中線上），這是<strong>對稱中心</strong>，不是最高／最低點的對稱軸。<br><br>
+        <strong>(4) (○)</strong> 找 $x \gt 0$ 最先出現的最高點與最低點：<br>
+        • 最高點：$a + \frac{\pi}{6} = \frac{\pi}{2} \implies a = \frac{\pi}{2} - \frac{\pi}{6} = \frac{\pi}{3}$。<br>
+        • 最低點：$b + \frac{\pi}{6} = \frac{3\pi}{2} \implies b = \frac{3\pi}{2} - \frac{\pi}{6} = \frac{4\pi}{3}$。<br>
+        故 $\d a + b = \frac{\pi}{3} + \frac{4\pi}{3} = \frac{5\pi}{3}$。<br><br>
+        <strong>(5) (○)</strong> 因 $1 \le f(x) \le 5$，交點必滿足 $1 \le \frac{x}{5} \le 5 \implies 5 \le x \le 25$。<br>
+        因為週期為 $2\pi$，所有波峰（$f(x)=5$）與波谷（$f(x)=1$）依序間隔 $\pi$ 出現：<br>
+        • 波峰位置：$x = \frac{\pi}{3} + 2n\pi \implies \frac{\pi}{3},\; \frac{7\pi}{3},\; \frac{13\pi}{3},\; \frac{19\pi}{3},\; \frac{25\pi}{3}$<br>
+        • 波谷位置：$x = \frac{4\pi}{3} + 2n\pi \implies \frac{4\pi}{3},\; \frac{10\pi}{3},\; \frac{16\pi}{3},\; \frac{22\pi}{3}$<br>
+        將各極值點代入直線 $y = \frac{x}{5}$，並利用 $\pi \approx 3.14$ 比較直線在波峰／波谷的上方或下方：
+        <div class="table-wrap">
+          <table class="math-table">
+            <thead><tr><th>極值點 $x$（以 $\pi$ 表示）</th><th>曲線高低 $f(x)$</th><th>直線高度 $y = \frac{x}{5}$</th><th>直線相對位置</th></tr></thead>
+            <tbody>
+              <tr><td>$\d \frac{4\pi}{3}$</td><td>波谷 $= 1$</td><td>$\d \frac{4\pi}{15} \approx 0.84 \lt 1$</td><td>在波谷<strong>下方</strong></td></tr>
+              <tr><td>$\d \frac{7\pi}{3}$</td><td>波峰 $= 5$</td><td>$\d \frac{7\pi}{15} \approx 1.47 \lt 5$</td><td>在波峰<strong>下方</strong>（與前一點間 0 交點）</td></tr>
+              <tr><td>$\d \frac{10\pi}{3}$</td><td>波谷 $= 1$</td><td>$\d \frac{2\pi}{3} \approx 2.09 \gt 1$</td><td>在波谷<strong>上方</strong>（區間 $[\frac{7\pi}{3}, \frac{10\pi}{3}]$ <strong>第 1 解</strong>）</td></tr>
+              <tr><td>$\d \frac{13\pi}{3}$</td><td>波峰 $= 5$</td><td>$\d \frac{13\pi}{15} \approx 2.72 \lt 5$</td><td>在波峰<strong>下方</strong>（區間 $[\frac{10\pi}{3}, \frac{13\pi}{3}]$ <strong>第 2 解</strong>）</td></tr>
+              <tr><td>$\d \frac{16\pi}{3}$</td><td>波谷 $= 1$</td><td>$\d \frac{16\pi}{15} \approx 3.35 \gt 1$</td><td>在波谷<strong>上方</strong>（區間 $[\frac{13\pi}{3}, \frac{16\pi}{3}]$ <strong>第 3 解</strong>）</td></tr>
+              <tr><td>$\d \frac{19\pi}{3}$</td><td>波峰 $= 5$</td><td>$\d \frac{19\pi}{15} \approx 3.98 \lt 5$</td><td>在波峰<strong>下方</strong>（區間 $[\frac{16\pi}{3}, \frac{19\pi}{3}]$ <strong>第 4 解</strong>）</td></tr>
+              <tr><td>$\d \frac{22\pi}{3}$</td><td>波谷 $= 1$</td><td>$\d \frac{22\pi}{15} \approx 4.61 \gt 1$</td><td>在波谷<strong>上方</strong>（區間 $[\frac{19\pi}{3}, \frac{22\pi}{3}]$ <strong>第 5 解</strong>）</td></tr>
+              <tr><td>$\d \frac{25\pi}{3}$</td><td>波峰 $= 5$</td><td>$\d \frac{5\pi}{3} \approx 5.24 \gt 5$</td><td>在波峰<strong>上方</strong>（之後永遠在上方，無解）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        直線只在「上方 $\leftrightarrow$ 下方」切換時才會穿越曲線，因此共有 <strong>$5$ 個實數解</strong>。
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        選項 (3) 最常混淆「對稱軸（過最高／最低點）」與「對稱中心（過中線）」；選項 (5) 必須檢查頭尾極值點（$\frac{4\pi}{3}, \frac{7\pi}{3}$ 與 $\frac{22\pi}{3}, \frac{25\pi}{3}$）的高低關係，不能直接拿區間長度除以週期硬猜。
+      </div>
+      <div class="answer-box">最終答案：(2)(4)(5)</div>
+    </article>
+
+    <!-- 第 10 題（詳解改用分數計算，修復易錯盲點 HTML 標籤亂碼） -->
+    <article id="q10" class="question-card">
+      <div class="q-header"><span class="q-badge">第 10 題</span><span class="q-type">多選題（5 分）｜等差與等比數列比較</span></div>
+      <div class="q-text">
+        10. 設 $\langle a_n \rangle$ 為一等差數列，其公差為 $d$ 且 $d \lt 0$；$\langle b_n \rangle$ 為一等比數列，其公比為 $r$，且 $r \ne 0$。已知 $a_1 = b_1 = 10$，且滿足 $a_3 = b_3$。試選出正確的選項。
+        <ul class="q-options">
+          <li>(1) $-5 \lt d \lt 0$</li><li>(2) $b_2$、$b_4$、$b_6$ 依序成等差</li><li>(3) $a_2 \gt b_2$</li><li>(4) $a_4 \ne b_4$</li><li>(5) $a_5 \gt b_5$</li>
+        </ul>
+      </div>
+      <div class="q-figure" style="width:100%;">
+        <svg width="490" height="156" viewBox="0 0 490 156" style="max-width:100%;height:auto;">
+          <text x="120" y="17" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2563eb">情境 A：r = 1/2（正公比）</text>
+          <line x1="25" y1="98" x2="220" y2="98" stroke="var(--svg-stroke)" stroke-width="1.2" />
+          <polyline points="40,33 80,57.4 120,81.8 160,106.1 200,130.5" fill="none" stroke="#2563eb" stroke-width="2" />
+          <polyline points="40,33 80,65.5 120,81.8 160,89.9 200,93.9" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,2" />
+          <circle cx="120" cy="81.8" r="4" fill="#dc2626" /><text x="120" y="71" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">a₃=b₃=5/2</text>
+          <g font-size="10" fill="var(--text-muted)" text-anchor="middle"><text x="40" y="148">n=1</text><text x="80" y="148">2</text><text x="120" y="148">3</text><text x="160" y="148">4</text><text x="200" y="148">5</text></g>
+          <line x1="245" y1="10" x2="245" y2="150" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4,3" />
+          <text x="368" y="17" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">情境 B：r = −1/2（反例！）</text>
+          <line x1="270" y1="98" x2="465" y2="98" stroke="var(--svg-stroke)" stroke-width="1.2" />
+          <polyline points="285,33 325,57.4 365,81.8 405,106.1 445,130.5" fill="none" stroke="#2563eb" stroke-width="2" />
+          <polyline points="285,33 325,130.5 365,81.8 405,106.1 445,93.9" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" />
+          <circle cx="405" cy="106.1" r="4.6" fill="#dc2626" stroke="var(--svg-halo)" stroke-width="1.3" />
+          <text x="405" y="126" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">a₄=b₄=−5/4</text>
+          <g font-size="10" fill="var(--text-muted)" text-anchor="middle"><text x="285" y="148">n=1</text><text x="325" y="148">2</text><text x="365" y="148">3</text><text x="405" y="148">4</text><text x="445" y="148">5</text></g>
+        </svg>
+        <div class="fig-caption">▲ 藍實線＝等差 $\langle a_n\rangle$，虛線＝等比 $\langle b_n\rangle$（註：兩軸刻度比例不同）</div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（從一般項公式與變數替換開始）</div>
+        1. <strong>等差一般項：</strong>$a_n = a_1 + (n-1)d$；<strong>等比一般項：</strong>$b_n = b_1 r^{n-1}$。<br>
+        2. <strong>解題策略：</strong>利用題目給的等式 $a_3 = b_3$，把公差 $d$ 全部改寫成公比 $r$ 的式子，接著比較大小一律用「<strong>相減並因式分解</strong>」來判斷正負號！
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解（全程以分數呈現）</div>
+        由 $a_1 = b_1 = 10$ 與 $a_3 = b_3$ 列出等式：
+        $$10 + 2d = 10r^2 \implies 2d = 10r^2 - 10 \implies d = 5(r^2 - 1)$$
+        因為題目給定 $d \lt 0$，所以 $5(r^2 - 1) \lt 0 \implies r^2 \lt 1$；又因 $r \ne 0$，故得 <strong>$0 \lt r^2 \lt 1$</strong>（代表 $-1 \lt r \lt 1$ 且 $r \ne 0$）。<br><br>
+        <strong>(1) (○)</strong> 由 $0 \lt r^2 \lt 1$，三邊同減 $1$ 得 $-1 \lt r^2 - 1 \lt 0$，再同乘 $5$ 得 $-5 \lt 5(r^2 - 1) \lt 0$，即 $-5 \lt d \lt 0$。<br><br>
+        <strong>(2) (✕)</strong> $b_2 = 10r$，$b_4 = 10r^3$，$b_6 = 10r^5$，這三項是公比為 $r^2$ 的等比數列。因為 $0 \lt r^2 \lt 1$（公比不是 $1$），非零等比數列不可能同時成等差數列。<br><br>
+        <strong>(3) (○)</strong> 直接相減（將 $d = 5r^2 - 5$ 代入）：
+        $$a_2 - b_2 = (10 + d) - 10r = (10 + 5r^2 - 5) - 10r = 5r^2 - 10r + 5 = 5(r - 1)^2$$
+        因為 $r \ne 1$，所以 $(r - 1)^2 \gt 0 \implies a_2 - b_2 \gt 0 \implies a_2 \gt b_2$。<br><br>
+        <strong>(4) (✕)</strong> 直接相減並因式分解：
+        $$\begin{aligned}
+        a_4 - b_4 &= (10 + 3d) - 10r^3 = \bigl(10 + 15(r^2 - 1)\bigr) - 10r^3 \\
+                  &= -10r^3 + 15r^2 - 5 = -5(2r^3 - 3r^2 + 1) = -5(r - 1)^2(2r + 1)
+        \end{aligned}$$
+        當 $\d r = -\frac{1}{2}$ 時（滿足 $0 \lt r^2 = \frac{1}{4} \lt 1$），此時公差 $\d d = 5\left(\frac{1}{4} - 1\right) = -\frac{15}{4}$，可得：
+        $$a_4 = 10 + 3\left(-\frac{15}{4}\right) = \frac{40 - 45}{4} = -\frac{5}{4}, \qquad b_4 = 10\left(-\frac{1}{2}\right)^3 = 10\left(-\frac{1}{8}\right) = -\frac{5}{4}$$
+        出現 $a_4 = b_4 = -\frac{5}{4}$ 的反例，故「$a_4 \ne b_4$」不一定成立。<br><br>
+        <strong>(5) (✕)</strong> 直接相減並因式分解：
+        $$\begin{aligned}
+        a_5 - b_5 &= (10 + 4d) - 10r^4 = \bigl(10 + 20(r^2 - 1)\bigr) - 10r^4 \\
+                  &= -10r^4 + 20r^2 - 10 = -10(r^4 - 2r^2 + 1) = -10(r^2 - 1)^2
+        \end{aligned}$$
+        因為 $r^2 \ne 1$，所以 $(r^2 - 1)^2 \gt 0 \implies -10(r^2 - 1)^2 \lt 0 \implies a_5 \lt b_5$。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸另解（算幾不等式秒殺 (3)(5)）</div>
+        <div class="alt-content">
+          • <strong>看 (3)：</strong>因 $a_1, a_3 \gt 0$ 且 $a_1 \ne a_3$，由算幾不等式得 $a_2 = \frac{a_1+a_3}{2} \gt \sqrt{a_1 a_3} = \sqrt{b_1 b_3} = |b_2| \ge b_2$，直接得 $a_2 \gt b_2$！<br>
+          • <strong>看 (5)：</strong>因 $b_1, b_5 \gt 0$ 且 $b_1 \ne b_5$，由算幾不等式得 $\frac{b_1+b_5}{2} \gt \sqrt{b_1 b_5} = b_3 = a_3 = \frac{a_1+a_5}{2}$，兩邊消掉 $a_1=b_1$ 即得 $b_5 \gt a_5$！
+        </div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        本題最大陷阱是忘記公比 $r$ 可以是<strong>負數（$-1 \lt r \lt 0$）</strong>！如果只想到正公比，就會漏掉 $r = -\frac{1}{2}$ 讓 $a_4 = b_4 = -\frac{5}{4}$ 的反例而誤選 (4)。
+      </div>
+      <div class="answer-box">最終答案：(1)(3)</div>
+    </article>
+
+    <!-- 第 11 題 -->
+    <article id="q11" class="question-card">
+      <div class="q-header"><span class="q-badge">第 11 題</span><span class="q-type">多選題（5 分）｜空間直線與平面距離</span></div>
+      <div class="q-text">
+        11. 已知坐標空間中兩點 $A(1, 2, 2)$、$B(3, 4, 2)$，試選出與直線 $AB$ 的距離小於或等於 $2$ 的選項？
+        <ul class="q-options">
+          <li>(1) 點 $C(1, 4, 2)$</li>
+          <li>(2) 直線 $L_1 : \begin{cases} x = 3 + t \\ y = 2 + t \\ z = 2 \end{cases}$，其中 $t$ 為實數</li>
+          <li>(3) 直線 $L_2 : \begin{cases} x = 2 \\ y = 3 + s \\ z = 2 + s \end{cases}$，其中 $s$ 為實數</li>
+          <li>(4) 平面 $z = 5$</li>
+          <li>(5) 平面 $M : x - y + 4 = 0$</li>
+        </ul>
+      </div>
+      <div class="dual-figure">
+        <div class="q-figure">
+          <svg width="232" height="178" viewBox="0 0 232 178">
+            <polygon points="18,136 160,136 206,96 64,96" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1.5" />
+            <polygon points="18,54 160,54 206,14 64,14" fill="rgba(148,163,184,0.12)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-dasharray="4,3" />
+            <line x1="55" y1="129" x2="170" y2="103" stroke="#2563eb" stroke-width="2.4" />
+            <line x1="95" y1="150" x2="132" y2="68" stroke="#16a34a" stroke-width="2.2" />
+            <circle cx="113" cy="116" r="4" fill="#dc2626" />
+            <text x="173" y="106" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">AB</text>
+            <text x="136" y="74" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">L₂(過中點)</text>
+            <text x="168" y="32" font-size="11" fill="var(--svg-stroke)" class="svg-label">z=5 (距3)</text>
+            <text x="26" y="152" font-size="11" fill="#2563eb" class="svg-label">z=2 平面</text>
+          </svg>
+          <div class="fig-caption">▲ 3D 立體斜投影示意圖</div>
+        </div>
+        <div class="q-figure">
+          <svg width="232" height="178" viewBox="0 0 232 178">
+            <g stroke="var(--svg-grid)" stroke-width="1">
+              <line x1="27" y1="14" x2="27" y2="162" /><line x1="55" y1="14" x2="55" y2="162" /><line x1="83" y1="14" x2="83" y2="162" />
+              <line x1="111" y1="14" x2="111" y2="162" /><line x1="139" y1="14" x2="139" y2="162" /><line x1="167" y1="14" x2="167" y2="162" /><line x1="195" y1="14" x2="195" y2="162" />
+              <line x1="15" y1="22" x2="212" y2="22" /><line x1="15" y1="50" x2="212" y2="50" /><line x1="15" y1="78" x2="212" y2="78" /><line x1="15" y1="106" x2="212" y2="106" /><line x1="15" y1="134" x2="212" y2="134" /><line x1="15" y1="162" x2="212" y2="162" />
+            </g>
+            <line x1="69" y1="36" x2="139" y2="106" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2" />
+            <line x1="41" y1="148" x2="173" y2="16" stroke="#2563eb" stroke-width="2.4" />
+            <line x1="83" y1="162" x2="195" y2="50" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" />
+            <line x1="21" y1="84" x2="97" y2="8" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" />
+            <circle cx="83" cy="50" r="3.8" fill="#16a34a" /><circle cx="111" cy="78" r="3.4" fill="#2563eb" />
+            <circle cx="139" cy="106" r="3.4" fill="#16a34a" /><circle cx="69" cy="36" r="3" fill="#dc2626" />
+            <text x="158" y="31" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">AB</text>
+            <text x="164" y="99" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">L₁(距√2)</text>
+            <text x="20" y="61" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">M(3√2/2)</text>
+            <text x="88" y="45" font-size="10.5" font-weight="bold" fill="#16a34a" class="svg-label">C(√2)</text>
+          </svg>
+          <div class="fig-caption">▲ $z=2$ 平面俯視圖（兩軸單位長 1:1 精準比例）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（看到 $z$ 坐標相同，先「降維」到平面！）</div>
+        1. <strong>同高度降維：</strong>$A(1,2,2)$ 與 $B(3,4,2)$ 的 $z$ 坐標都是 $2$，代表直線 $AB$ 整條躺在水平面 $z = 2$ 上。<br>
+        2. <strong>點到直線距離公式（在同一個平面上）：</strong>點 $(x_0, y_0)$ 到 $ax+by+c=0$ 的距離為 $\d \frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$。<br>
+        3. <strong>兩直線相交：</strong>若有共同交點，距離直接就是 $0$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        先寫出直線 $AB$ 的資訊：方向向量 $\overrightarrow{AB} = (3-1, 4-2, 2-2) = (2, 2, 0) \parallel (1, 1, 0)$。<br>
+        在平面 $z = 2$ 上，過 $(1, 2)$ 且斜率為 $1$ 的直線方程式為 $y - 2 = 1(x - 1) \implies x - y + 1 = 0$。<br><br>
+        <strong>(1) (○)</strong> $C(1, 4, 2)$ 也在平面 $z = 2$ 上，直接代 2D 點到直線距離公式：
+        $$d(C, AB) = \frac{|1 - 4 + 1|}{\sqrt{1^2 + (-1)^2}} = \frac{|-2|}{\sqrt{2}} = \sqrt{2} \approx 1.414 \le 2$$
+        <strong>(2) (○)</strong> $L_1$ 的 $z$ 坐標恆為 $2$（也在同一平面上），且方向向量 $(1, 1, 0)$ 與 $AB$ 相同，代表 $L_1 \parallel AB$。<br>
+        在 $L_1$ 上任取一點（令 $t=0$ 得 $(3, 2, 2)$），算它到 $x - y + 1 = 0$ 的距離：
+        $$d(L_1, AB) = \frac{|3 - 2 + 1|}{\sqrt{1^2 + (-1)^2}} = \frac{2}{\sqrt{2}} = \sqrt{2} \le 2$$
+        <strong>(3) (○)</strong> 先檢查 $L_2$ 是否與 $AB$ 相交：因為 $AB$ 在 $z = 2$ 上，令 $L_2$ 的 $z = 2 + s = 2 \implies s = 0$。<br>
+        代回 $L_2$ 得點 $(2, 3, 2)$，代入 $AB$ 檢驗：$2 - 3 + 1 = 0$（剛好是 $\overline{AB}$ 的中點！）。<br>
+        兩直線相交於 $(2, 3, 2)$，故距離為 $0 \le 2$。<br><br>
+        <strong>(4) (✕)</strong> 直線 $AB$ 在平面 $z = 2$ 上，與平面 $z = 5$ 平行，兩平行平面距離為 $|5 - 2| = 3 \gt 2$。<br><br>
+        <strong>(5) (✕)</strong> 平面 $M : x - y + 0z + 4 = 0$ 的法向量 $\vec{n} = (1, -1, 0)$，與 $AB$ 方向向量 $(1, 1, 0)$ 內積為 $1 - 1 + 0 = 0$，代表直線 $AB$ 平行平面 $M$。<br>
+        取 $A(1, 2, 2)$ 代點到平面距離公式：
+        $$d(A, M) = \frac{|1 - 2 + 4|}{\sqrt{1^2 + (-1)^2 + 0^2}} = \frac{3}{\sqrt{2}} = \frac{3\sqrt{2}}{2} \approx 2.12 \gt 2$$
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸考場技巧（先檢查相交，免算歪斜距）</div>
+        <div class="alt-content">遇到空間兩直線（如選項 (3)），千萬別急著背歪斜線距離公式！先令 $z = 2$ 找出 $L_2$ 穿過平面 $z=2$ 的點，1 秒發現剛好落在 $AB$ 中點，距離直接是 $0$！</div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        比較 $\frac{3}{\sqrt{2}}$ 與 $2$ 的大小時，直接兩邊平方比較最快：$\left(\frac{3}{\sqrt{2}}\right)^2 = \frac{9}{2} = 4.5 \gt 4 = 2^2$，不要目測誤判成小於 $2$。
+      </div>
+      <div class="answer-box">最終答案：(1)(2)(3)</div>
+    </article>
+
+    <!-- 第 12 題 -->
+    <article id="q12" class="question-card">
+      <div class="q-header"><span class="q-badge">第 12 題</span><span class="q-type">多選題（5 分）｜外心與向量面積比</span></div>
+      <div class="q-text">
+        12. 若 $O$ 為 $\triangle ABC$ 的外心，$O$ 到 $\overline{AB}$、$\overline{BC}$、$\overline{AC}$ 之投影點分別為 $P$、$Q$、$R$，若 $3\overrightarrow{OP} + 2\overrightarrow{OQ} + 5\overrightarrow{OR} = \overrightarrow{0}$，試選出正確的選項。
+        <ul class="q-options">
+          <li>(1) $\d \overrightarrow{OP} = \frac{1}{2}\overrightarrow{OA} + \frac{1}{2}\overrightarrow{OB}$</li>
+          <li>(2) $8\overrightarrow{OA} + 5\overrightarrow{OB} + 7\overrightarrow{OC} = \overrightarrow{0}$</li>
+          <li>(3) 設 $\overrightarrow{OA'} = 8\overrightarrow{OA}$、$\overrightarrow{OB'} = 5\overrightarrow{OB}$，則三角形面積比 $\triangle OA'B' : \triangle OAB = 1 : 40$</li>
+          <li>(4) 設 $\overrightarrow{OA'} = 8\overrightarrow{OA}$、$\overrightarrow{OB'} = 5\overrightarrow{OB}$、$\overrightarrow{OC'} = 7\overrightarrow{OC}$，則 $O$ 是 $\triangle A'B'C'$ 的外心</li>
+          <li>(5) 三角形面積比 $\triangle OAB : \triangle OBC : \triangle OCA = 7 : 8 : 5$</li>
+        </ul>
+      </div>
+      <div class="q-figure" style="width:100%;">
+        <svg width="440" height="330" viewBox="0 0 440 330" style="max-width:100%;height:auto;">
+          <circle cx="215" cy="180" r="68" fill="none" stroke="var(--svg-grid)" stroke-width="1.8" stroke-dasharray="5,4" />
+          <polygon points="215,32 134.9,226.3 295.1,281.7" fill="rgba(22,163,74,0.06)" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4" />
+          <line x1="215" y1="180" x2="215" y2="32" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" />
+          <line x1="215" y1="180" x2="134.9" y2="226.3" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" />
+          <line x1="215" y1="180" x2="295.1" y2="281.7" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" />
+          <polygon points="215,112 156.1,214 257.1,233.4" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.4" />
+          <line x1="215" y1="180" x2="185.6" y2="163" stroke="#dc2626" stroke-width="1.8" />
+          <line x1="215" y1="180" x2="206.6" y2="223.7" stroke="#dc2626" stroke-width="1.8" />
+          <line x1="215" y1="180" x2="236" y2="172.7" stroke="#dc2626" stroke-width="1.8" />
+          <circle cx="215" cy="180" r="4.8" fill="#dc2626" stroke="var(--svg-halo)" stroke-width="1.4" />
+          <circle cx="185.6" cy="163" r="3.6" fill="#dc2626" /><circle cx="206.6" cy="223.7" r="3.6" fill="#dc2626" /><circle cx="236" cy="172.7" r="3.6" fill="#dc2626" />
+          <circle cx="215" cy="112" r="4" fill="#2563eb" /><circle cx="156.1" cy="214" r="4" fill="#2563eb" /><circle cx="257.1" cy="233.4" r="4" fill="#2563eb" />
+          <circle cx="215" cy="32" r="4.2" fill="#16a34a" /><circle cx="134.9" cy="226.3" r="4.2" fill="#16a34a" /><circle cx="295.1" cy="281.7" r="4.2" fill="#16a34a" />
+          <text x="223" y="196" font-size="14" font-weight="bold" fill="#dc2626" class="svg-label">O（外心 / A'B'C'重心）</text>
+          <text x="226" y="109" font-size="13.5" font-weight="bold" fill="#2563eb" class="svg-label">A</text>
+          <text x="150" y="206" font-size="13.5" font-weight="bold" fill="#2563eb" class="svg-label">B</text>
+          <text x="266" y="232" font-size="13.5" font-weight="bold" fill="#2563eb" class="svg-label">C</text>
+          <text x="168" y="160" font-size="12.5" font-weight="bold" fill="#dc2626" class="svg-label">P(中點)</text>
+          <text x="197" y="243" font-size="12.5" font-weight="bold" fill="#dc2626" class="svg-label">Q</text>
+          <text x="245" y="173" font-size="12.5" font-weight="bold" fill="#dc2626" class="svg-label">R(中點)</text>
+          <text x="226" y="34" font-size="13.5" font-weight="bold" fill="#16a34a" class="svg-label">A'（8倍）</text>
+          <text x="64" y="234" font-size="13.5" font-weight="bold" fill="#16a34a" class="svg-label">B'（5倍）</text>
+          <text x="304" y="290" font-size="13.5" font-weight="bold" fill="#16a34a" class="svg-label">C'（7倍）</text>
+        </svg>
+        <div class="fig-caption">▲ 放大精準圖：$O$ 為 $\triangle ABC$ 外心，且為按 $8:5:7$ 縮放後 $\triangle A'B'C'$ 之<strong>重心</strong>（1:1 真實夾角）</div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（外心、中點與重心向量性質）</div>
+        1. <strong>外心的垂直投影點就是中點：</strong>外心是三邊中垂線交點，所以從外心 $O$ 往三邊作垂線，垂足 $P, Q, R$ 剛好就是三邊中點！<br>
+        2. <strong>中點向量公式：</strong>$P$ 為 $\overline{AB}$ 中點 $\implies \overrightarrow{OP} = \frac{1}{2}\overrightarrow{OA} + \frac{1}{2}\overrightarrow{OB}$。<br>
+        3. <strong>重心向量充要條件：</strong>若 $\overrightarrow{OA'} + \overrightarrow{OB'} + \overrightarrow{OC'} = \overrightarrow{0}$，則 $O$ 必為 $\triangle A'B'C'$ 的<strong>重心</strong>，且重心會將三角形平分成三塊面積相等的小三角形（$\triangle OA'B' = \triangle OB'C' = \triangle OC'A'$）。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>(1) (○)</strong> 因為 $O$ 是外心，到 $\overline{AB}$ 的投影點 $P$ 即為 $\overline{AB}$ 中點，由中點公式得 $\d \overrightarrow{OP} = \frac{1}{2}\overrightarrow{OA} + \frac{1}{2}\overrightarrow{OB}$。<br><br>
+        <strong>(2) (○)</strong> 同理，$\d \overrightarrow{OQ} = \frac{1}{2}(\overrightarrow{OB}+\overrightarrow{OC})$、$\d \overrightarrow{OR} = \frac{1}{2}(\overrightarrow{OA}+\overrightarrow{OC})$，全部代入已知式：
+        $$3\cdot\frac{\overrightarrow{OA}+\overrightarrow{OB}}{2} + 2\cdot\frac{\overrightarrow{OB}+\overrightarrow{OC}}{2} + 5\cdot\frac{\overrightarrow{OA}+\overrightarrow{OC}}{2} = \overrightarrow{0}$$
+        兩邊同乘 $2$ 去分母，再合併同類向量：
+        $$(3+5)\overrightarrow{OA} + (3+2)\overrightarrow{OB} + (2+5)\overrightarrow{OC} = \overrightarrow{0} \implies 8\overrightarrow{OA} + 5\overrightarrow{OB} + 7\overrightarrow{OC} = \overrightarrow{0}$$
+        <strong>(3) (✕)</strong> 因為夾角 $\angle A'OB' = \angle AOB$ 相同，而兩鄰邊分別放大為 $8$ 倍與 $5$ 倍，由面積公式 $\frac{1}{2}ab\sin\theta$ 可知：
+        $$\triangle OA'B' = \frac{1}{2}(8\overline{OA})(5\overline{OB})\sin\angle AOB = 40\,\triangle OAB$$
+        所以 $\triangle OA'B' : \triangle OAB = 40 : 1$，選項寫成 $1 : 40$ 顛倒了。<br><br>
+        <strong>(4) (✕)</strong> 把 $\overrightarrow{OA'} = 8\overrightarrow{OA}$、$\overrightarrow{OB'} = 5\overrightarrow{OB}$、$\overrightarrow{OC'} = 7\overrightarrow{OC}$ 代入 (2) 的結果，得到：
+        $$\overrightarrow{OA'} + \overrightarrow{OB'} + \overrightarrow{OC'} = \overrightarrow{0}$$
+        這代表 $O$ 是 $\triangle A'B'C'$ 的<strong>重心</strong>，而不是外心。<br><br>
+        <strong>(5) (○)</strong> 因為 $O$ 是 $\triangle A'B'C'$ 的重心，故三塊大三角形面積相等，設 $\triangle OA'B' = \triangle OB'C' = \triangle OC'A' = S$。<br>
+        由 (3) 的倍率關係反推原本三塊小三角形面積：
+        $$\triangle OAB = \frac{S}{8 \times 5} = \frac{S}{40}, \quad \triangle OBC = \frac{S}{5 \times 7} = \frac{S}{35}, \quad \triangle OCA = \frac{S}{7 \times 8} = \frac{S}{56}$$
+        三者同乘最小公倍數 $280$（即 $8 \times 5 \times 7$），消去 $S$ 得：
+        $$\triangle OAB : \triangle OBC : \triangle OCA = 7 : 8 : 5$$
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸考場口訣</div>
+        <div class="alt-content">看到 $\alpha\overrightarrow{OA}+\beta\overrightarrow{OB}+\gamma\overrightarrow{OC}=\overrightarrow{0}$，立刻背出「<strong>面積比看對面頂點的係數</strong>」：$\triangle OAB$ 對面是 $C$（係數 $7$）、$\triangle OBC$ 對面是 $A$（係數 $8$）、$\triangle OCA$ 對面是 $B$（係數 $5$），秒得 $7 : 8 : 5$！</div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        選項 (3) 專抓沒看清比值前後順序（$40:1$ 與 $1:40$）的同學；選項 (4) 務必記牢 $\overrightarrow{OA'}+\overrightarrow{OB'}+\overrightarrow{OC'}=\overrightarrow{0}$ 是重心的條件。
+      </div>
+      <div class="answer-box">最終答案：(1)(2)(5)</div>
+    </article>
+
+    <!-- ==================== 三、選填題 (13-17) ==================== -->
+    <h2 id="sec-fill" class="section-title">三、選填題（占 25 分）</h2>
+
+    <!-- 第 13 題（詳解改用 tan 而非傾角） -->
+    <article id="q13" class="question-card">
+      <div class="q-header"><span class="q-badge">第 13 題</span><span class="q-type">選填題（5 分）｜正射影與標準差伸縮</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          13. 已知 $a_1, a_2, \cdots\cdots, a_n$ 皆為正數，且 $a_1, a_2, \cdots\cdots, a_n$ 的標準差為 $30$。將點 $(a_1, 0)$，$(a_2, 0)$，$\cdots\cdots$，$(a_n, 0)$ 投影至 $y = \sqrt{3}x$ 上後分別得點 $(x_1, y_1)$，$(x_2, y_2)$，$\cdots\cdots$，$(x_n, y_n)$，則 $\sqrt{x_1^2 + y_1^2}$，$\sqrt{x_2^2 + y_2^2}$，$\cdots\cdots$，$\sqrt{x_n^2 + y_n^2}$ 的標準差為 <u>&nbsp;(13-1)(13-2)&nbsp;</u>。
+        </div>
+        <div class="q-figure">
+          <svg width="222" height="184" viewBox="0 0 222 184">
+            <line x1="18" y1="160" x2="208" y2="160" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="40" y1="173" x2="40" y2="14" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="40" y1="160" x2="120" y2="21.4" stroke="#2563eb" stroke-width="2.2" />
+            <line x1="40" y1="160" x2="70" y2="108" stroke="#16a34a" stroke-width="3.2" />
+            <line x1="160" y1="160" x2="70" y2="108" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+            <polyline points="66,114.9 72.9,118.9 76.9,112" fill="none" stroke="#dc2626" stroke-width="1.4" />
+            <circle cx="160" cy="160" r="3.6" fill="#dc2626" /><circle cx="70" cy="108" r="3.6" fill="#16a34a" />
+            <text x="122" y="30" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">y = √3x</text>
+            <text x="155" y="149" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">Pᵢ(aᵢ, 0)</text>
+            <text x="78" y="102" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">Qᵢ(xᵢ, yᵢ)</text>
+            <text x="25" y="134" font-size="10.5" font-weight="bold" fill="#16a34a" class="svg-label">½aᵢ</text>
+            <text x="58" y="152" font-size="11" fill="#2563eb" class="svg-label">60°</text>
+          </svg>
+          <div class="fig-caption">▲ $\overline{OQ_i}=a_i\cos 60^\circ=\frac{1}{2}a_i$（兩軸單位長 1:1 精準比例）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（斜率與 $\tan$、直角三角形投影、標準差伸縮）</div>
+        1. <strong>斜率與 $\tan$ 的關係：</strong>過原點直線 $y = mx$ 與正向 $x$ 軸的夾角 $\theta$ 滿足 $\tan\theta = m$。<br>
+        2. <strong>點到原點距離：</strong>題目問的 $\sqrt{x_i^2 + y_i^2}$ 就是點 $Q_i(x_i, y_i)$ 到原點 $O(0,0)$ 的距離 $\overline{OQ_i}$。<br>
+        3. <strong>標準差伸縮公式：</strong>若一組數據每個數都乘以常數 $k$，新數據的標準差會變成原本的 $|k|$ 倍（即 $\sigma(kX) = |k|\sigma(X)$）。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>步驟一：利用 $\tan\theta$ 求出直線與 $x$ 軸的夾角</strong><br>
+        直線 $y = \sqrt{3}x$ 通過原點 $O$，斜率為 $m = \sqrt{3}$。<br>
+        設此直線與正向 $x$ 軸的夾角為 $\theta$，則 $\tan\theta = \sqrt{3} \implies \theta = 60^\circ$。<br><br>
+        <strong>步驟二：在直角三角形中求出投影點到原點的距離</strong><br>
+        設原點為 $O(0, 0)$、$P_i(a_i, 0)$、投影點為 $Q_i(x_i, y_i)$。因為 $a_i \gt 0$，所以斜邊長 $\overline{OP_i} = a_i$。<br>
+        在直角 $\triangle OP_iQ_i$ 中（$\angle OQ_iP_i = 90^\circ$），鄰邊長 $\overline{OQ_i}$ 等於斜邊乘上 $\cos 60^\circ$：
+        $$\sqrt{x_i^2 + y_i^2} = \overline{OQ_i} = \overline{OP_i}\cos 60^\circ = a_i \times \frac{1}{2} = \frac{1}{2}a_i$$
+        <strong>步驟三：套用標準差伸縮性質</strong><br>
+        新數據 $\frac{1}{2}a_1, \frac{1}{2}a_2, \dots, \frac{1}{2}a_n$ 是原數據全部乘以 $\frac{1}{2}$，故新標準差為：
+        $$\frac{1}{2} \times 30 = 15$$
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸另解（向量正射影公式）</div>
+        <div class="alt-content">取直線方向向量 $\vec{v}=(1,\sqrt{3})$，點 $(a_i, 0)$ 投影後的向量為 $\frac{(a_i,0)\cdot(1,\sqrt{3})}{1^2+(\sqrt{3})^2}(1,\sqrt{3}) = \frac{a_i}{4}(1,\sqrt{3})$，其長度為 $\frac{a_i}{4}\sqrt{1^2+(\sqrt{3})^2} = \frac{1}{2}a_i$，故標準差為 $\frac{1}{2}\times 30 = 15$。</div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        1. 題目給「皆為正數」是為了保證 $\frac{1}{2}|a_i| = \frac{1}{2}a_i$（不需加絕對值）。<br>
+        2. 投影在斜線上的是「鄰邊」，要用 $\cos 60^\circ = \frac{1}{2}$，切勿誤用對邊 $\sin 60^\circ = \frac{\sqrt{3}}{2}$！
+      </div>
+      <div class="answer-box">最終答案：15</div>
+    </article>
+
+    <!-- 第 14 題 -->
+    <article id="q14" class="question-card">
+      <div class="q-header"><span class="q-badge">第 14 題</span><span class="q-type">選填題（5 分）｜空間平面與四面體體積比</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          14. 已知坐標空間中四點 $A(1, 2, 0)$、$B(5, 4, 2)$、$C(7, 10, 2)$、$D(7, 1, 8)$，若一平面包含直線 $AB$ 並將四面體 $ABCD$ 的體積分成 $1 : 2$，且包含 $C$ 點的那部分體積較小，則此平面方程式為 $x +$ <u>&nbsp;(14-1)&nbsp;</u> $y -$ <u>&nbsp;(14-2)&nbsp;</u> $z =$ <u>&nbsp;(14-3)&nbsp;</u>。
+        </div>
+        <div class="q-figure">
+          <svg width="222" height="178" viewBox="0 0 222 178">
+            <polygon points="35,134 125,154 186,114 106,24" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6" />
+            <line x1="35" y1="134" x2="186" y2="114" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-dasharray="4,3" />
+            <line x1="125" y1="154" x2="106" y2="24" stroke="var(--svg-stroke)" stroke-width="1.6" />
+            <line x1="35" y1="134" x2="106" y2="24" stroke="var(--svg-stroke)" stroke-width="1.6" />
+            <polygon points="35,134 125,154 159.3,84" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2" />
+            <circle cx="159.3" cy="84" r="4" fill="#dc2626" />
+            <text x="19" y="140" font-size="12" fill="var(--svg-stroke)" class="svg-label">A</text>
+            <text x="125" y="170" font-size="12" fill="var(--svg-stroke)" class="svg-label">B</text>
+            <text x="192" y="118" font-size="12" fill="var(--svg-stroke)" class="svg-label">C</text>
+            <text x="102" y="17" font-size="12" fill="var(--svg-stroke)" class="svg-label">D</text>
+            <text x="165" y="81" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">P(7,7,4)</text>
+            <text x="178" y="103" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">1</text>
+            <text x="139" y="53" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">2</text>
+          </svg>
+          <div class="fig-caption">▲ 3D 四面體截平面 $\triangle ABP$</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（從體積比轉成線段比，再求平面！）</div>
+        1. <strong>同底四面體體積比：</strong>截平面交 $\overline{CD}$ 於 $P$，上下兩塊四面體 $ABPC$ 與 $ABPD$ 共用同一個底面 $\triangle ABP$，因此「體積比 $=$ 高之比 $=$ 稜線段比 $\overline{CP} : \overline{PD}$」。<br>
+        2. <strong>空間分點公式：</strong>若 $\overline{CP} : \overline{PD} = m : n$，則 $\d P = \frac{nC + mD}{m + n}$（交叉相乘，離誰近誰權重大）。<br>
+        3. <strong>三點求平面方程式：</strong>先寫出平面上兩個不平行向量，做<strong>外積</strong>得法向量 $\vec{n} = (a, b, c)$，再代回一點求常數項 $d$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>步驟一：用分點公式找出截點 $P$ 的坐標</strong><br>
+        設截平面交 $\overline{CD}$ 於 $P$。因包含 $C$ 點的體積較小，故 $\overline{CP} : \overline{PD} = 1 : 2$。<br>
+        由分點公式得：
+        $$P = \frac{2C + 1D}{1 + 2} = \left(\frac{2(7)+7}{3},\; \frac{2(10)+1}{3},\; \frac{2(2)+8}{3}\right) = \left(\frac{21}{3},\; \frac{21}{3},\; \frac{12}{3}\right) = (7, 7, 4)$$
+        <strong>步驟二：求出平面上的兩個向量並做外積</strong><br>
+        $\overrightarrow{AB} = (5-1,\; 4-2,\; 2-0) = (4, 2, 2)$，約分取平行簡化向量 $(2, 1, 1)$；<br>
+        $\overrightarrow{AP} = (7-1,\; 7-2,\; 4-0) = (6, 5, 4)$。<br>
+        將兩向量做外積求法向量 $\vec{n}$：
+        $$\vec{n} = (2, 1, 1) \times (6, 5, 4) = \bigl(1\cdot 4 - 1\cdot 5,\; 1\cdot 6 - 2\cdot 4,\; 2\cdot 5 - 1\cdot 6\bigr) = (-1, -2, 4)$$
+        因題目要求 $x$ 係數為 $+1$，將法向量同乘 $-1$ 得 $(1, 2, -4)$。<br><br>
+        <strong>步驟三：寫出平面方程式並代入點 $A(1, 2, 0)$</strong><br>
+        設平面方程式為 $x + 2y - 4z = d$，代入 $A(1, 2, 0)$：
+        $$1 + 2(2) - 4(0) = 5 \implies x + 2y - 4z = 5$$
+        對照題目格式 $x + \text{(14-1)}y - \text{(14-2)}z = \text{(14-3)}$，得答案為 $2, 4, 5$。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸考場 10 秒雙重驗算</div>
+        <div class="alt-content">將 $C(7,10,2)$ 與 $D(7,1,8)$ 分別代入 $x+2y-4z-5$，得到 $7+20-8-5 = +14$ 與 $7+2-32-5 = -28$：一正一負（代表 $C, D$ 確實在平面異側）且絕對值比為 $14 : 28 = 1 : 2$（含 $C$ 點那側較小），確認計算無誤！</div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        分點公式切忌寫反成 $\frac{C+2D}{3}$！記得口訣「離誰近、誰權重大」，含 $C$ 較小代表 $P$ 比較靠近 $C$，所以 $C$ 要乘上較大的權重 $2$。
+      </div>
+      <div class="answer-box">最終答案：(14-1) 為 2，(14-2) 為 4，(14-3) 為 5</div>
+    </article>
+
+    <!-- 第 15 題 -->
+    <article id="q15" class="question-card">
+      <div class="q-header"><span class="q-badge">第 15 題</span><span class="q-type">選填題（5 分）｜空間外積與長方體體積</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          15. $\vec{u}$、$\vec{v}$、$\vec{w}$ 為坐標空間中彼此互相垂直的三非零向量，已知 $\vec{u} \times \vec{v} = (-2, -4, 5)$、$\vec{v} \times \vec{w} = (5, 10, 10)$、$\vec{w} \times \vec{u} = (-18, 9, 0)$，則由 $\vec{u}$、$\vec{v}$、$\vec{w}$ 所張成的平行六面體體積為 <u>&nbsp;(15-1)(15-2)&nbsp;</u> 立方單位。
+        </div>
+        <div class="q-figure">
+          <svg width="228" height="168" viewBox="0 0 228 168">
+            <polygon points="36,62 138,62 138,138 36,138" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <polygon points="36,62 82,26 184,26 138,62" fill="rgba(22,163,74,0.14)" stroke="#16a34a" stroke-width="1.8" />
+            <polygon points="138,62 184,26 184,102 138,138" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="87" y="104" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">|u×v| = 3√5</text>
+            <text x="110" y="48" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#16a34a" class="svg-label">|w×u| = 9√5</text>
+            <text x="161" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">|v×w|=15</text>
+            <text x="87" y="156" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--svg-stroke)">|u| = 3</text>
+            <text x="17" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--svg-stroke)">|v|</text>
+            <text x="17" y="116" text-anchor="middle" font-size="10" fill="var(--text-muted)">√5</text>
+            <text x="178" y="130" font-size="11" font-weight="bold" fill="var(--svg-stroke)">|w|=3√5</text>
+          </svg>
+          <div class="fig-caption">▲ 3D 長方體：三面面積乘積 $= V^2$</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（互相垂直 $\implies$ 長方體！）</div>
+        1. <strong>外積長度公式：</strong>$|\vec{u} \times \vec{v}| = |\vec{u}||\vec{v}|\sin\theta$。因為題目說「彼此互相垂直（$\theta = 90^\circ$）」，$\sin 90^\circ = 1$，所以外積長度直接等於兩向量長度相乘（即長方形面積）：$|\vec{u} \times \vec{v}| = |\vec{u}||\vec{v}|$。<br>
+        2. <strong>長方體體積：</strong>三向量互相垂直張成的平行六面體就是<strong>長方體</strong>，體積 $V = |\vec{u}||\vec{v}||\vec{w}|$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>步驟一：計算三個外積向量的長度（即長方體三個相鄰面的面積）</strong>
+        $$\begin{aligned}
+        |\vec{u}||\vec{v}| &= |\vec{u} \times \vec{v}| = \sqrt{(-2)^2 + (-4)^2 + 5^2} = \sqrt{4 + 16 + 25} = \sqrt{45} = 3\sqrt{5} \\
+        |\vec{v}||\vec{w}| &= |\vec{v} \times \vec{w}| = \sqrt{5^2 + 10^2 + 10^2} = \sqrt{25 + 100 + 100} = \sqrt{225} = 15 \\
+        |\vec{w}||\vec{u}| &= |\vec{w} \times \vec{u}| = \sqrt{(-18)^2 + 9^2 + 0^2} = \sqrt{324 + 81} = \sqrt{405} = 9\sqrt{5}
+        \end{aligned}$$
+        <strong>步驟二：將三式相乘，求出體積 $V$</strong><br>
+        把左邊三個式子相乘，每個向量長度剛好都出現兩次：
+        $$(|\vec{u}||\vec{v}|)(|\vec{v}||\vec{w}|)(|\vec{w}||\vec{u}|) = (|\vec{u}||\vec{v}||\vec{w}|)^2 = V^2$$
+        右邊也相乘：
+        $$V^2 = (3\sqrt{5}) \times 15 \times (9\sqrt{5}) = (3 \times 15 \times 9) \times (\sqrt{5} \times \sqrt{5}) = 405 \times 5 = 2025$$
+        兩邊開根號（因體積 $V \gt 0$）：
+        $$V = \sqrt{2025} = 45$$
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸考場速算技巧（免乘開 $2025$ 直接開根號）</div>
+        <div class="alt-content">不要真的乘出 $2025$ 再慢慢開根號！直接把數字拆成平方數配對：$V^2 = (3 \times 9) \times (15 \times 5) = (3 \times 9) \times (3 \times 25) = 3^2 \times 3^2 \times 5^2$，開根號直接得 $V = 3 \times 3 \times 5 = 45$！</div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        三面面積相乘得到的是 $V^2$，最後一定要開根號；也可以把 $V=45$ 除以三個面面積，反推三邊長為 $3, \sqrt{5}, 3\sqrt{5}$ 來驗算。
+      </div>
+      <div class="answer-box">最終答案：45</div>
+    </article>
+
+    <!-- 第 16 題 -->
+    <article id="q16" class="question-card">
+      <div class="q-header"><span class="q-badge">第 16 題</span><span class="q-type">選填題（5 分）｜圓與兩直線相切</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          16. 坐標平面上，兩直線 $L_1 : x + 2y - 6 = 0$ 與 $L_2 : x - 3y + (7 + 3\sqrt{2}) = 0$，$\Gamma$ 表半徑為 $\d \frac{3}{\sqrt{5}}$ 的一圓。已知 $\Gamma$ 與 $L_1, L_2$ 皆相切，且 $\Gamma$ 在 $\begin{cases} x + 2y - 6 \ge 0 \\ x - 3y + (7 + 3\sqrt{2}) \ge 0 \end{cases}$ 的區域內，則 $\Gamma$ 的圓心坐標為 $\left(\d \frac{\text{(16-1)(16-2)}}{\text{(16-3)}}, \frac{\text{(16-4)(16-5)}}{\text{(16-6)}}\right)$。（化為最簡分數）
+        </div>
+        <div class="q-figure">
+          <svg width="242" height="192" viewBox="0 0 242 192">
+            <g stroke="var(--svg-grid)" stroke-width="1">
+              <line x1="26" y1="14" x2="26" y2="182" /><line x1="82" y1="14" x2="82" y2="182" /><line x1="110" y1="14" x2="110" y2="182" />
+              <line x1="138" y1="14" x2="138" y2="182" /><line x1="166" y1="14" x2="166" y2="182" /><line x1="194" y1="14" x2="194" y2="182" />
+              <line x1="14" y1="36" x2="230" y2="36" /><line x1="14" y1="64" x2="230" y2="64" /><line x1="14" y1="92" x2="230" y2="92" />
+              <line x1="14" y1="120" x2="230" y2="120" /><line x1="14" y1="148" x2="230" y2="148" />
+            </g>
+            <polygon points="28.9,79.4 222,15.1 222,176" fill="rgba(37,99,235,0.10)" />
+            <line x1="12" y1="176" x2="232" y2="176" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <line x1="54" y1="188" x2="54" y2="10" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <line x1="12" y1="71" x2="222" y2="176" stroke="#2563eb" stroke-width="2" />
+            <line x1="12" y1="85.1" x2="222" y2="15.1" stroke="#16a34a" stroke-width="2" />
+            <circle cx="126.8" cy="86.4" r="37.6" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="2" />
+            <line x1="126.8" y1="86.4" x2="110" y2="120" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+            <line x1="126.8" y1="86.4" x2="114.9" y2="50.8" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+            <circle cx="126.8" cy="86.4" r="3.5" fill="#dc2626" /><circle cx="110" cy="120" r="3" fill="#2563eb" /><circle cx="114.9" cy="50.8" r="3" fill="#16a34a" />
+            <text x="134" y="90" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">(13/5, 16/5)</text>
+            <text x="102" y="134" font-size="10.5" fill="#2563eb" class="svg-label">T₁(2,2)</text>
+            <text x="106" y="43" font-size="10.5" fill="#16a34a" class="svg-label">T₂</text>
+            <text x="184" y="150" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">L₁</text>
+            <text x="195" y="37" font-size="11.5" font-weight="bold" fill="#16a34a" class="svg-label">L₂</text>
+          </svg>
+          <div class="fig-caption">▲ 切圓 $\Gamma$ 與區域（兩軸單位長 1:1 精準比例）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（圓與直線相切 ＋ 如何去掉絕對值？）</div>
+        1. <strong>相切條件：</strong>圓與直線相切 $\iff$ 「圓心到直線的距離 $d$ 等於半徑 $r$」。<br>
+        2. <strong>為什麼題目要給兩個「$\ge 0$」的區域？</strong>點到直線距離公式裡有絕對值 $|ax_0+by_0+c|$，圓心 $(h, k)$ 在這個區域內，就代表代入兩個直線式都會 $\ge 0$，因此<strong>去絕對值直接取正號</strong>即可！
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        設圓心坐標為 $(h, k)$。因為圓心在題目指定的兩個 $\ge 0$ 區域內，去掉絕對值符號皆直接取正號：<br><br>
+        <strong>步驟一：利用「圓心到 $L_1$ 距離 $=$ 半徑」列第一式</strong>
+        $$\frac{|h + 2k - 6|}{\sqrt{1^2 + 2^2}} = \frac{3}{\sqrt{5}} \implies \frac{h + 2k - 6}{\sqrt{5}} = \frac{3}{\sqrt{5}}$$
+        兩邊同乘 $\sqrt{5}$ 得：$h + 2k - 6 = 3 \implies h + 2k = 9 \quad \cdots\text{(①)}$<br><br>
+        <strong>步驟二：利用「圓心到 $L_2$ 距離 $=$ 半徑」列第二式</strong>
+        $$\frac{|h - 3k + 7 + 3\sqrt{2}|}{\sqrt{1^2 + (-3)^2}} = \frac{3}{\sqrt{5}} \implies \frac{h - 3k + 7 + 3\sqrt{2}}{\sqrt{10}} = \frac{3}{\sqrt{5}}$$
+        兩邊同乘 $\sqrt{10}$（注意 $\d \frac{\sqrt{10}}{\sqrt{5}} = \sqrt{2}$）：
+        $$h - 3k + 7 + 3\sqrt{2} = 3\sqrt{2}$$
+        兩邊消去 $3\sqrt{2}$，移項得：$h - 3k = -7 \quad \cdots\text{(②)}$<br><br>
+        <strong>步驟三：解聯立方程式</strong><br>
+        將 ① 式減去 ② 式消去 $h$：
+        $$(h + 2k) - (h - 3k) = 9 - (-7) \implies 5k = 16 \implies k = \frac{16}{5}$$
+        代回 ① 式求 $h$：
+        $$h = 9 - 2\left(\frac{16}{5}\right) = \frac{45 - 32}{5} = \frac{13}{5}$$
+        故圓心坐標為 $\d \left(\frac{13}{5}, \frac{16}{5}\right)$。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸考場防呆訊號</div>
+        <div class="alt-content">$L_2$ 裡的 $+3\sqrt{2}$ 正好與右式 $\frac{3}{\sqrt{5}}\cdot\sqrt{10} = 3\sqrt{2}$ <strong>完美消去</strong>！考場上看到這種醜醜的根號剛好消掉，就代表絕對值正負號完全沒取錯。</div>
+      </div>
+      <div class="answer-box">最終答案：$\d \left(\frac{13}{5}, \frac{16}{5}\right)$</div>
+    </article>
+
+    <!-- 第 17 題 -->
+    <article id="q17" class="question-card">
+      <div class="q-header"><span class="q-badge">第 17 題</span><span class="q-type">選填題（5 分）｜捷徑問題與期望值線性性</span></div>
+      <div class="q-body-flex">
+        <div class="q-text">
+          17. 高中數學中，一種常見的走捷徑問題：從坐標平面上的原點 $(0, 0)$ 到 $(n, n)$，每次都只向上或向右走一單位（分別以 $\uparrow$ 或 $\rightarrow$ 來表示），問共有多少條路徑。現在考慮所有這樣的路徑，並計算「所有路徑經過直線 $y = x$ 的次數（包含起點和終點）」。舉例來說：在 $(0, 0)$ 到 $(2, 2)$ 的所有路徑有 $\uparrow\uparrow\rightarrow\rightarrow$，$\uparrow\rightarrow\uparrow\rightarrow$，$\uparrow\rightarrow\rightarrow\uparrow$，$\rightarrow\uparrow\uparrow\rightarrow$，$\rightarrow\uparrow\rightarrow\uparrow$，$\rightarrow\rightarrow\uparrow\uparrow$ 共六條，經過直線 $y = x$ 的次數分別為 $2, 3, 3, 3, 3, 2$，所以「所有路徑經過直線 $y = x$ 的次數」為 $16$ 次。若從 $(0, 0)$ 到 $(3, 3)$ 的路徑中任選一條路徑（假設每條路徑被選取的機率相等），試問該路徑經過直線 $y = x$ 次數的期望值為 $\d \frac{\text{(17-1)(17-2)}}{\text{(17-3)}}$ 次。（化為最簡分數）
+        </div>
+        <div class="q-figure">
+          <svg width="212" height="206" viewBox="0 0 212 206">
+            <g stroke="var(--svg-stroke)" stroke-width="1.4" fill="none">
+              <rect x="35" y="30" width="135" height="135" />
+              <line x1="80" y1="30" x2="80" y2="165" /><line x1="125" y1="30" x2="125" y2="165" />
+              <line x1="35" y1="75" x2="170" y2="75" /><line x1="35" y1="120" x2="170" y2="120" />
+            </g>
+            <line x1="35" y1="165" x2="170" y2="30" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3" />
+            <circle cx="35" cy="165" r="4.3" fill="#dc2626" /><circle cx="80" cy="120" r="4.3" fill="#dc2626" />
+            <circle cx="125" cy="75" r="4.3" fill="#dc2626" /><circle cx="170" cy="30" r="4.3" fill="#dc2626" />
+            <text x="35" y="183" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">(0,0)：20條</text>
+            <text x="112" y="135" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">(1,1)：12條</text>
+            <text x="155" y="90" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">(2,2)：12條</text>
+            <text x="165" y="20" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">(3,3)：20條</text>
+            <text x="58" y="46" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">y = x</text>
+          </svg>
+          <div class="fig-caption">▲ 3×3 棋盤格各對角線點路徑數（1:1 比例）</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（走捷徑公式 ＋ 期望值＝總次數 ÷ 總條數）</div>
+        1. <strong>走捷徑公式：</strong>往右走 $a$ 步、往上走 $b$ 步，共 $a+b$ 步中選 $a$ 步往右，路徑數為 $C^{a+b}_a = \frac{(a+b)!}{a!b!}$。<br>
+        2. <strong>化繁為簡的秘訣：</strong>與其一條條數 $20$ 條路徑分別經過幾次，不如反過來問「<strong>對角線上的每一個點，各被幾條路徑經過？</strong>」全部加起來就是「總經過次數」，最後除以總路徑數 $20$ 就是期望值！
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        <strong>步驟一：計算從 $(0, 0)$ 到 $(3, 3)$ 的總路徑數</strong><br>
+        共需向右 $3$ 步、向上 $3$ 步（共 $6$ 步），總路徑數為：
+        $$C^6_3 = \frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20 \text{ 條}$$
+        <strong>步驟二：逐點計算「經過各對角線點」的路徑數</strong><br>
+        在棋盤上，直線 $y = x$ 只有 $(0, 0), (1, 1), (2, 2), (3, 3)$ 四個格子點：<br>
+        • <strong>經過 $(0, 0)$（起點）：</strong>每一條都從起點出發，有 <strong>$20$ 條</strong>（機率 $\frac{20}{20} = 1$）。<br>
+        • <strong>經過 $(1, 1)$：</strong>先從 $(0,0)$ 到 $(1,1)$（$C^2_1 = 2$ 條），再從 $(1,1)$ 到 $(3,3)$（$C^4_2 = \frac{4\times 3}{2} = 6$ 條），由乘法原理共有 $2 \times 6 = \mathbf{12}$ <strong>條</strong>（機率 $\frac{12}{20}$）。<br>
+        • <strong>經過 $(2, 2)$：</strong>先從 $(0,0)$ 到 $(2,2)$（$C^4_2 = 6$ 條），再從 $(2,2)$ 到 $(3,3)$（$C^2_1 = 2$ 條），共有 $6 \times 2 = \mathbf{12}$ <strong>條</strong>（機率 $\frac{12}{20}$）。<br>
+        • <strong>經過 $(3, 3)$（終點）：</strong>每一條都會抵達終點，有 <strong>$20$ 條</strong>（機率 $\frac{20}{20} = 1$）。<br><br>
+        <strong>步驟三：計算期望值（總經過次數 $\div$ 總路徑數）</strong>
+        $$E = \frac{20 + 12 + 12 + 20}{20} = \frac{64}{20} = \frac{16}{5}$$
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸另解（分類計數＋$4^n$ 規律速驗）</div>
+        <div class="alt-content">
+          若按「經過次數」分類計算：<br>
+          • 經過 4 次（$(1,1)$ 與 $(2,2)$ 皆經過）：$C^2_1 \times C^2_1 \times C^2_1 = 2 \times 2 \times 2 = 8$ 條。<br>
+          • 經過 3 次（恰經過其中一點）：只過 $(1,1)$ 有 $12-8=4$ 條，只過 $(2,2)$ 有 $12-8=4$ 條，共 $8$ 條。<br>
+          • 經過 2 次（中間兩點皆不過）：$20 - 8 - 8 = 4$ 條。<br>
+          故期望值 $E = \frac{2(4) + 3(8) + 4(8)}{20} = \frac{8 + 24 + 32}{20} = \frac{64}{20} = \frac{16}{5}$。<br>
+          <strong>規律速驗：</strong>從 $(0,0)$ 到 $(n,n)$ 的總經過次數恆為 $4^n$（題目舉例 $n=2 \to 4^2=16$；本題 $n=3 \to 4^3=64$），除以 $C^6_3=20$ 得 $\frac{16}{5}$！
+        </div>
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        題目括號特別寫明「<strong>包含起點和終點</strong>」，千萬別忘了加 $(0,0)$ 與 $(3,3)$ 各 $20$ 條！
+      </div>
+      <div class="answer-box">最終答案：$\d \frac{16}{5}$</div>
+    </article>
+
+    <!-- ==================== 第貳部分：混合題或非選擇題 (18-20) ==================== -->
+    <h2 id="sec-mixed" class="section-title">第貳部分、混合題或非選擇題（占 15 分）</h2>
+
+    <div class="context-card">
+      <strong>18-20 題為題組</strong><br>
+      某實驗室研究藥物兩種成分的質量隨時間變化的情形。已知該藥物第一種成分的質量 $M_1(x)$（單位：毫克）與時間 $x$（單位：小時）的關係滿足指數衰退模型 $M_1(x) = a_1 \cdot k_1(x)$，其中 $a_1$ 為初始質量、$k_1(x)$ 為一指數函數。觀測紀錄顯示，該物質在 $3$ 小時後的質量剛好是初始質量的一半（即半衰期為 $3$ 小時）。該藥物第二種成分的質量 $M_2(x)$（單位：毫克）與時間 $x$（單位：小時）的關係滿足指數衰退模型 $M_2(x) = a_2 \cdot k_2(x)$，其中 $a_2$ 為初始質量、$k_2(x)$ 為一指數函數。觀測紀錄顯示，該物質在 $4$ 小時後的質量剛好是初始質量的一半（即半衰期為 $4$ 小時），試回答下列問題。
+
+      <div class="dual-figure">
+        <div class="q-figure">
+          <svg width="265" height="178" viewBox="0 0 265 178">
+            <g stroke="var(--svg-grid)" stroke-width="1">
+              <line x1="77" y1="18" x2="77" y2="150" /><line x1="116" y1="18" x2="116" y2="150" />
+              <line x1="155" y1="18" x2="155" y2="150" /><line x1="194" y1="18" x2="194" y2="150" /><line x1="38" y1="90" x2="242" y2="90" />
+            </g>
+            <line x1="24" y1="150" x2="250" y2="150" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="38" y1="162" x2="38" y2="12" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="38" y1="144" x2="245" y2="144" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3" />
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="38,30 51,54.8 64,74.4 77,90 90,102.4 103,112.2 116,120 142,131.1 168,138.1 194,142.5 206.6,144 233,146.3" />
+            <polyline fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" points="38,49.1 51,65.1 64,78.6 77,90 90,99.5 116,114.3 142,124.8 168,132.2 194,137.4 233,142.5" />
+            <circle cx="77" cy="90" r="3.8" fill="#dc2626" /><circle cx="206.6" cy="144" r="3.6" fill="#dc2626" />
+            <text x="77" y="165" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">3</text>
+            <text x="192" y="165" text-anchor="middle" font-size="10" fill="var(--text-muted)">12</text>
+            <text x="217" y="165" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">12.97</text>
+            <text x="45" y="27" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">M₁(x)</text>
+            <text x="45" y="64" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">M₂(x)</text>
+            <text x="232" y="136" font-size="10" font-weight="bold" fill="#dc2626" class="svg-label">5%</text>
+          </svg>
+          <div class="fig-caption">▲ 指數衰退曲線（交於 $x=3$；註：兩軸刻度比例不同）</div>
+        </div>
+        <div class="q-figure">
+          <svg width="265" height="178" viewBox="0 0 265 178">
+            <line x1="24" y1="150" x2="250" y2="150" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="44" y1="162" x2="44" y2="12" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="44" y1="34" x2="231.5" y2="139.4" stroke="#2563eb" stroke-width="2.3" />
+            <circle cx="44" cy="34" r="3.5" fill="#2563eb" /><circle cx="206.1" cy="125.1" r="3.8" fill="#dc2626" />
+            <line x1="206.1" y1="125.1" x2="206.1" y2="150" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3" />
+            <line x1="44" y1="125.1" x2="206.1" y2="125.1" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3" />
+            <text x="51" y="31" font-size="10.5" font-weight="bold" fill="#2563eb" class="svg-label">(0, log a₁)</text>
+            <text x="148" y="70" font-size="10.5" font-weight="bold" fill="#2563eb" class="svg-label">斜率 = −(log 2)/3</text>
+            <text x="206" y="165" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">12.97</text>
+            <text x="52" y="120" font-size="10" font-weight="bold" fill="#dc2626" class="svg-label">log(0.05a₁)</text>
+          </svg>
+          <div class="fig-caption">▲ 半對數圖：$y=\log M_1(x)$（註：兩軸刻度比例不同）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 18 題 -->
+    <article id="q18" class="question-card">
+      <div class="q-header"><span class="q-badge">第 18 題</span><span class="q-type">單選題（3 分）｜半對數線性化</span></div>
+      <div class="q-text">
+        18. 在坐標平面上繪出 $y = \log M_1(x)$（其中 $\log$ 是以 $10$ 為底數的對數）的函數圖形，此圖形應位於下列哪一個選項的圖形上？（單選題，3 分）
+        <ul class="q-options">
+          <li>(1) 斜率為正的直線上</li><li>(2) 斜率為負的直線上</li><li>(3) 開口朝上的拋物線上</li><li>(4) 開口朝下的拋物線上</li><li>(5) 指數函數圖形上</li>
+        </ul>
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（半衰期公式與對數律）</div>
+        1. <strong>半衰期公式：</strong>若初始量為 $a$、半衰期為 $T$ 小時（每過 $T$ 小時就乘以 $\frac{1}{2}$），則 $x$ 小時後剩下 $\d M(x) = a\left(\frac{1}{2}\right)^{\frac{x}{T}}$。<br>
+        2. <strong>對數律：</strong>$\log(A \cdot B) = \log A + \log B$、$\log(A^n) = n\log A$，且 $\log\left(\frac{1}{2}\right) = -\log 2 \lt 0$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        由第一種成分半衰期為 $3$ 小時，寫出質量函數：
+        $$M_1(x) = a_1 \left(\frac{1}{2}\right)^{\frac{x}{3}}$$
+        兩邊同時取常用對數 $\log$，並依對數律拆解：
+        $$\begin{aligned}
+        y = \log M_1(x) &= \log\left[a_1 \cdot \left(\frac{1}{2}\right)^{\frac{x}{3}}\right] \\
+                        &= \log a_1 + \frac{x}{3}\log\left(\frac{1}{2}\right) \\
+                        &= \left(-\frac{\log 2}{3}\right)x + \log a_1
+        \end{aligned}$$
+        這是 $y = mx + b$ 的一次函數（直線），其中 $\log 2 \approx 0.3010 \gt 0$，所以斜率 $\d m = -\frac{\log 2}{3} \lt 0$。<br>
+        因此圖形位於<strong>斜率為負的直線上</strong>，故選 (2)。
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 觀念辨析</div>
+        因為時間 $x \ge 0$，實際圖形是一條從 $y$ 軸往右延伸的射線，所以題目精準地寫「<strong>位於</strong>斜率為負的直線上」。
+      </div>
+      <div class="answer-box">最終答案：(2)</div>
+    </article>
+
+    <!-- 第 19 題 -->
+    <article id="q19" class="question-card">
+      <div class="q-header"><span class="q-badge">第 19 題</span><span class="q-type">選填題（5 分）｜半衰期比值計算</span></div>
+      <div class="q-text">
+        19. 若希望該藥物在 $3$ 小時後，第一種成分與第二種成分的質量剛好一樣，則藥物第一種成分與第二種成分初始質量的比值 $\d \frac{a_1}{a_2}$ 為 $2^k$，$k = \d \frac{\text{(19-1)}}{\text{(19-2)}}$。（化為最簡分數）（選填題，5 分）
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（統一化為底數 $2$ 的指數律）</div>
+        把 $\frac{1}{2}$ 改寫成 $2^{-1}$，並活用同底數相除指數相減：$\d \frac{2^m}{2^n} = 2^{m - n}$。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解</div>
+        由兩種成分的半衰期分別為 $3$ 小時與 $4$ 小時，寫出兩者的質量函數：
+        $$M_1(x) = a_1 \left(\frac{1}{2}\right)^{\frac{x}{3}} = a_1 \cdot 2^{-\frac{x}{3}}, \qquad M_2(x) = a_2 \left(\frac{1}{2}\right)^{\frac{x}{4}} = a_2 \cdot 2^{-\frac{x}{4}}$$
+        題目要求 $3$ 小時後質量一樣，即代入 $x = 3$ 令 $M_1(3) = M_2(3)$：
+        $$a_1 \cdot 2^{-\frac{3}{3}} = a_2 \cdot 2^{-\frac{3}{4}} \implies a_1 \cdot 2^{-1} = a_2 \cdot 2^{-\frac{3}{4}}$$
+        移項求比值 $\d \frac{a_1}{a_2}$：
+        $$\frac{a_1}{a_2} = \frac{2^{-\frac{3}{4}}}{2^{-1}} = 2^{-\frac{3}{4} - (-1)} = 2^{-\frac{3}{4} + 1} = 2^{\frac{1}{4}}$$
+        對照題目 $2^k$，可得 $\d k = \frac{1}{4}$。
+      </div>
+      <div class="alt-box">
+        <div class="box-title">⚡ 學霸考場防呆直覺</div>
+        <div class="alt-content">第一種成分半衰期較短（衰減得比較快），要在 3 小時後追平，一開始放的量一定比較多（$a_1 \gt a_2 \implies \frac{a_1}{a_2} \gt 1 \implies k \gt 0$），1 秒防寫反成 $-\frac{1}{4}$。</div>
+      </div>
+      <div class="answer-box">最終答案：$\d \frac{1}{4}$</div>
+    </article>
+
+    <!-- 第 20 題（刪除表格及學霸另解，新增 log 解法） -->
+    <article id="q20" class="question-card">
+      <div class="q-header"><span class="q-badge">第 20 題</span><span class="q-type">非選擇題（7 分）｜指數不等式</span></div>
+      <div class="q-text">
+        20. 若該藥物的第一種成分質量低於初始質量的 $5\%$ 時，藥物才能代謝成較安全的代謝物。設經過 $t$ 小時後（其中 $t$ 為整數），該物質就會代謝成較安全的代謝物，試求 $t$ 的最小值。（非選擇題，7 分）
+      </div>
+      <div class="concept-box">
+        <div class="box-title">💡 觀念整理（列不等式、倒數變號、兩種求解路線）</div>
+        1. <strong>關鍵字「低於」：</strong>代表嚴格小於 $\lt$（不可加等號）。<br>
+        2. <strong>分數化簡與倒數變號：</strong>$5\% = \frac{5}{100} = \frac{1}{20}$；兩個正數取倒數時，<strong>不等號方向要反轉</strong>（例如 $\frac{1}{A} \lt \frac{1}{20} \iff A \gt 20$）。<br>
+        3. <strong>兩種常用解法：</strong>指數分數次方可「同取次方去分母」（最穩妥），或「兩邊取 $\log$」（須代準確值 $\log 2 \approx 0.3010$）。
+      </div>
+      <div class="solution-box">
+        <div class="box-title">📘 正規詳解（提供兩套完整解法，擇一熟練即可）</div>
+        依題意「$t$ 小時後的質量低於初始質量的 $5\%$」，列出不等式 $M_1(t) \lt 0.05 a_1$：
+        $$a_1 \left(\frac{1}{2}\right)^{\frac{t}{3}} \lt \frac{5}{100} a_1$$
+        因為初始質量 $a_1 \gt 0$，兩邊同除以 $a_1$ 並將右邊約分：
+        $$\frac{1}{2^{\frac{t}{3}}} \lt \frac{1}{20}$$
+        兩邊皆為正數，同時取倒數（<strong>不等號反轉</strong>）：
+        $$2^{\frac{t}{3}} \gt 20$$
+        <hr style="border:none; border-top:1px dashed var(--border-color); margin:12px 0;">
+        <strong>【解法一】兩邊同取 $3$ 次方（免背對數表、零誤差，最推薦！）</strong><br>
+        為消去指數中的分母 $3$，將不等式兩邊同時取 $3$ 次方：
+        $$\left(2^{\frac{t}{3}}\right)^3 \gt 20^3 \implies 2^t \gt 8000$$
+        列出 $2$ 的次方表比對（熟記 $2^{10} = 1024$）：<br>
+        • $2^{11} = 2048$<br>
+        • $2^{12} = 4096 \lt 8000$（尚未超過）<br>
+        • $2^{13} = 8192 \gt 8000$（達標！）<br>
+        因為 $2^{12} \lt 8000 \lt 2^{13}$，且 $t$ 為整數，故 $t \ge 13$，最小值為 <strong>$13$</strong>。<br>
+        <hr style="border:none; border-top:1px dashed var(--border-color); margin:12px 0;">
+        <strong>【解法二】常用對數 $\log$ 解法</strong><br>
+        由 $2^{\frac{t}{3}} \gt 20$，因為以 $10$ 為底的 $\log$ 是遞增函數，兩邊同時取 $\log$（不等號方向不變）：
+        $$\log\left(2^{\frac{t}{3}}\right) \gt \log 20$$
+        左邊把次方搬到前面，右邊把 $20$ 拆成 $2 \times 10$：
+        $$\frac{t}{3}\log 2 \gt \log(2 \times 10) = \log 2 + \log 10 = \log 2 + 1$$
+        代入常用對數近似值 $\log 2 \approx 0.3010$：
+        $$\frac{t}{3} \times 0.3010 \gt 0.3010 + 1 = 1.3010$$
+        兩邊同乘 $3$ 再同除以 $0.3010$：
+        $$t \gt \frac{3 \times 1.3010}{0.3010} = \frac{3.9030}{0.3010} \approx 12.967$$
+        因為 $t$ 為整數，大於 $12.967$ 的最小整數為 <strong>$13$</strong>。
+      </div>
+      <div class="tip-box">
+        <div class="box-title">⚠️ 易錯盲點</div>
+        1. 題目寫「<strong>低於</strong> $5\%$」，不等式必須用嚴格小於 $\lt$。<br>
+        2. 使用<strong>解法二（$\log$ 解法）</strong>時千萬不能偷懶把 $\log 2$ 簡化成 $0.3$！若代入 $0.3$ 會算出 $t \gt \frac{3 \times 1.3}{0.3} = 13$，因嚴格大於而誤答成 $14$；務必使用 $\log 2 \approx 0.3010$，或直接用「解法一（同取 $3$ 次方）」最安全！
+      </div>
+      <div class="answer-box">最終答案：13</div>
+    </article>
+  </div>
+
+  <script>
+    function setLightMode() {
+      document.body.classList.remove('dark-mode');
+      document.getElementById('btn-light').classList.add('active');
+      document.getElementById('btn-dark').classList.remove('active');
+    }
+    function setDarkMode() {
+      document.body.classList.add('dark-mode');
+      document.getElementById('btn-dark').classList.add('active');
+      document.getElementById('btn-light').classList.remove('active');
+    }
+    let altsCollapsed = false;
+    function toggleAllAlts() {
+      altsCollapsed = !altsCollapsed;
+      document.querySelectorAll('.alt-box').forEach(b => b.classList.toggle('collapsed-alt', altsCollapsed));
+      document.getElementById('btn-toggle-alt').textContent = altsCollapsed ? '▶️ 展開所有另解' : '🔽 收合所有另解';
+    }
+    function printPage() {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise().then(() => { window.print(); });
+      } else {
+        window.print();
+      }
+    }
+  </script>
+</body>
+</html>
