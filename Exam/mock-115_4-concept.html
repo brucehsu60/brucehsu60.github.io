@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高中數學三大核心公式：原理推導與直覺記憶指南</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        macros: { d: '\\displaystyle' }
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569;
+      --border-color: #cbd5e1; --accent-blue: #2563eb; --accent-blue-bg: #eff6ff;
+      --accent-purple: #7c3aed; --accent-purple-bg: #f5f3ff;
+      --accent-amber: #d97706; --accent-amber-bg: #fffbeb; --accent-red: #dc2626; --accent-red-bg: #fef2f2;
+      --accent-green: #16a34a; --accent-green-bg: #f0fdf4; --svg-stroke: #334155; --svg-grid: #e2e8f0;
+      --svg-halo: #ffffff; --toolbar-bg: rgba(255,255,255,0.94); --table-th: #f1f5f9;
+      --shadow: 0 4px 14px rgba(15,23,42,0.06);
+    }
+    body.dark-mode {
+      --bg-page: #0f172a; --bg-card: #1e293b; --text-main: #f1f5f9; --text-muted: #94a3b8;
+      --border-color: #334155; --accent-blue: #60a5fa; --accent-blue-bg: rgba(37,99,235,0.14);
+      --accent-purple: #a78bfa; --accent-purple-bg: rgba(124,58,237,0.15);
+      --accent-amber: #fbbf24; --accent-amber-bg: rgba(217,119,6,0.14); --accent-red: #f87171;
+      --accent-red-bg: rgba(220,38,38,0.14); --accent-green: #4ade80; --accent-green-bg: rgba(22,163,74,0.14);
+      --svg-stroke: #e2e8f0; --svg-grid: #334155; --svg-halo: #1e293b;
+      --toolbar-bg: rgba(30,41,59,0.94); --table-th: #334155; --shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0; background: var(--bg-page); color: var(--text-main);
+      font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      line-height: 1.82; transition: background-color 0.25s, color 0.25s;
+    }
+    .toolbar-wrap {
+      position: sticky; top: 0; z-index: 1000; background: var(--toolbar-bg);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .toolbar-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 14px; }
+    .toolbar-row + .toolbar-row { border-top: 1px dashed var(--border-color); padding: 6px 14px; }
+    .toolbar-btn, .nav-link {
+      border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main);
+      padding: 6px 13px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .toolbar-btn:hover, .nav-link:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-1px); }
+    .toolbar-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+    .container { max-width: 960px; margin: 24px auto 64px; padding: 0 18px; }
+    .hero-header {
+      text-align: center; background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 26px 22px; margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    .hero-header h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: 0.5px; }
+    .hero-header p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px;
+    }
+    .overview-chip {
+      background: var(--bg-card); border: 1.5px solid var(--border-color); border-radius: 12px;
+      padding: 14px 16px; text-decoration: none; color: var(--text-main);
+      box-shadow: var(--shadow); transition: all 0.2s; display: flex; flex-direction: column; gap: 6px;
+    }
+    .overview-chip:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+    .overview-num { font-size: 0.82rem; font-weight: 700; color: var(--accent-blue); }
+    .overview-name { font-size: 1.05rem; font-weight: 800; }
+    .overview-formula { font-size: 0.92rem; color: var(--text-muted); }
+
+    .topic-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px;
+      padding: 24px 26px; margin-bottom: 30px; box-shadow: var(--shadow); scroll-margin-top: 112px;
+    }
+    .topic-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid var(--accent-blue);
+    }
+    .topic-title { font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin: 0; }
+    .topic-badge {
+      background: var(--accent-blue); color: #fff; font-weight: 700; font-size: 0.86rem;
+      padding: 4px 13px; border-radius: 999px;
+    }
+    .formula-hero {
+      background: var(--accent-blue-bg); border: 2px solid var(--accent-blue);
+      border-radius: 12px; padding: 14px 18px; margin: 14px 0 18px; text-align: center;
+      font-size: 1.08rem;
+    }
+    .section-h3 {
+      font-size: 1.12rem; font-weight: 800; color: var(--accent-blue);
+      margin: 22px 0 10px; display: flex; align-items: center; gap: 6px;
+    }
+    .box { border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+    .box-purple { background: var(--accent-purple-bg); border-left: 5px solid var(--accent-purple); }
+    .box-blue { background: var(--accent-blue-bg); border-left: 5px solid var(--accent-blue); }
+    .box-amber { background: var(--accent-amber-bg); border-left: 5px solid var(--accent-amber); }
+    .box-green { background: var(--accent-green-bg); border-left: 5px solid var(--accent-green); }
+    .box-red {
+      background: var(--accent-red-bg); border: 2px solid var(--accent-red);
+      border-left: 8px solid var(--accent-red);
+    }
+    .box-title { font-weight: 800; margin-bottom: 6px; font-size: 1rem; }
+    .box-purple .box-title { color: var(--accent-purple); }
+    .box-blue .box-title { color: var(--accent-blue); }
+    .box-amber .box-title { color: var(--accent-amber); }
+    .box-green .box-title { color: var(--accent-green); }
+    .box-red .box-title { color: var(--accent-red); }
+
+    .golden-quote {
+      background: var(--accent-amber-bg); border: 2px dashed var(--accent-amber);
+      border-radius: 12px; padding: 14px 18px; margin: 14px 0;
+    }
+    .step-list { margin: 6px 0 0; padding-left: 22px; }
+    .step-list li { margin-bottom: 8px; }
+
+    .dual-figure { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 16px 0; }
+    .figure-card {
+      flex: 1 1 260px; max-width: 420px; display: flex; flex-direction: column; align-items: center;
+      background: var(--bg-page); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .fig-caption { font-size: 0.83rem; color: var(--text-muted); margin-top: 6px; text-align: center; font-weight: 600; }
+    .svg-label { paint-order: stroke; stroke: var(--svg-halo); stroke-width: 3px; stroke-linejoin: round; font-family: "Noto Sans TC",sans-serif; }
+
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table.math-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 480px; }
+    table.math-table th, table.math-table td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+    table.math-table th { background: var(--table-th); font-weight: 700; }
+
+    @media (max-width: 720px) {
+      .overview-grid { grid-template-columns: 1fr; }
+      .topic-card { padding: 18px 15px; }
+      .hero-header h1 { font-size: 1.42rem; }
+    }
+    @media print {
+      * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .toolbar-wrap { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .topic-card, .hero-header, .overview-chip { box-shadow: none; border: 1.5px solid #334155 !important; background: #fff !important; page-break-inside: auto; }
+      .figure-card, .box, .golden-quote, .table-wrap, .formula-hero { page-break-inside: avoid; }
+      .box-red { border: 3px solid #000 !important; border-left: 10px solid #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar-wrap">
+    <div class="toolbar-row">
+      <button id="btn-light" class="toolbar-btn active" onclick="setLightMode()">📄 預設好讀</button>
+      <button id="btn-dark" class="toolbar-btn" onclick="setDarkMode()">🌙 護眼暗色</button>
+      <button class="toolbar-btn" onclick="printPage()">🖨️ 立即列印 (Ctrl+P)</button>
+    </div>
+    <div class="toolbar-row">
+      <a class="nav-link" href="#topic-1">1️⃣ 迴歸直線斜率公式</a>
+      <a class="nav-link" href="#topic-2">2️⃣ 旋轉矩陣與鏡射矩陣</a>
+      <a class="nav-link" href="#topic-3">3️⃣ 半衰期指數衰退公式</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero-header">
+      <h1>高中數學三大核心公式：原理推導與直覺記憶指南</h1>
+      <p>不靠死背！從白話直覺、幾何圖解到嚴謹推導，一次打通「迴歸直線」、「旋轉／鏡射矩陣」與「半衰期模型」</p>
+    </header>
+
+    <section class="overview-grid">
+      <a class="overview-chip" href="#topic-1">
+        <span class="overview-num">單元一｜數據分析</span>
+        <span class="overview-name">迴歸直線斜率公式</span>
+        <span class="overview-formula">$\d m = r \cdot \frac{\sigma_Y}{\sigma_X}$</span>
+      </a>
+      <a class="overview-chip" href="#topic-2">
+        <span class="overview-num">單元二｜線性變換</span>
+        <span class="overview-name">旋轉矩陣與鏡射矩陣</span>
+        <span class="overview-formula">$R(\theta)$ 與 $M(\theta)$ 黃金法則</span>
+      </a>
+      <a class="overview-chip" href="#topic-3">
+        <span class="overview-num">單元三｜指數與對數</span>
+        <span class="overview-name">半衰期指數衰退公式</span>
+        <span class="overview-formula">$\d M(x) = a\left(\frac{1}{2}\right)^{\frac{x}{T}}$</span>
+      </a>
+    </section>
+
+    <!-- ==================== 主題一：迴歸直線斜率公式 ==================== -->
+    <article id="topic-1" class="topic-card">
+      <div class="topic-header">
+        <h2 class="topic-title">一、迴歸直線斜率公式</h2>
+        <span class="topic-badge">數據分析｜最小平方法</span>
+      </div>
+
+      <div class="formula-hero">
+        $$y - \mu_Y = m(x - \mu_X), \qquad \text{其中斜率 } \mathbf{m = r \cdot \frac{\sigma_Y}{\sigma_X}}$$
+      </div>
+
+      <h3 class="section-h3">1. 白話直覺理解：為什麼是「$r$ 乘上 $\frac{\sigma_Y}{\sigma_X}$」？</h3>
+      <p>斜率的本質就是「$x$ 每向右走 $1$ 步，$y$ 會向上走幾步（$\frac{\Delta y}{\Delta x}$）」。把公式拆成兩塊看，就會非常有畫面：</p>
+      <ul class="step-list">
+        <li><strong>$\dfrac{\sigma_Y}{\sigma_X}$ 是「單位尺規的換算」：</strong>不同數據的「尺」不一樣。例如手遊時間（$X$）的標準差可能是 $1$ 小時，數學成績（$Y$）的標準差可能是 $10$ 分。如果兩者完美正相關，$X$ 每增加 $1$ 個自己的標準差（$1\sigma_X$），$Y$ 就會剛好增加 $1$ 個自己的標準差（$1\sigma_Y$），此時斜率就是 $\dfrac{1\sigma_Y}{1\sigma_X} = \dfrac{\sigma_Y}{\sigma_X}$。</li>
+        <li><strong>$r$ 是「關聯程度的折扣係數」：</strong>現實中數據很少排成完美一直線，相關係數 $r$（介於 $-1$ 到 $1$ 之間）代表連動強度。若 $r = 0.8$，代表 $X$ 每多 $1$ 個標準差，我們只能預測 $Y$ 增加 <strong>$0.8$ 個標準差</strong>（打了 $8$ 折）；若 $r = -0.9$，代表 $X$ 每多 $1$ 個標準差，$Y$ 反而減少 $0.9$ 個標準差。</li>
+      </ul>
+
+      <div class="box box-green">
+        <div class="box-title">💡 一句話總結直覺</div>
+        在「標準化世界」裡，迴歸直線就是 <strong>$Y = rX$</strong>（$X$ 走 $1$ 個標準差，$Y$ 走 $r$ 個標準差）；還原回原本的單位後，斜率自然就變成 $r \cdot \dfrac{\sigma_Y}{\sigma_X}$。
+      </div>
+
+      <div class="dual-figure">
+        <div class="figure-card">
+          <svg width="260" height="175" viewBox="0 0 260 175" style="max-width:100%;height:auto;">
+            <g stroke="var(--svg-grid)" stroke-width="1">
+              <line x1="65" y1="18" x2="65" y2="158" /><line x1="195" y1="18" x2="195" y2="158" />
+              <line x1="25" y1="48" x2="235" y2="48" /><line x1="25" y1="128" x2="235" y2="128" />
+            </g>
+            <line x1="20" y1="88" x2="242" y2="88" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="130" y1="162" x2="130" y2="14" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <polygon points="246,88 239,84 239,92" fill="var(--svg-stroke)" />
+            <polygon points="130,10 126,17 134,17" fill="var(--svg-stroke)" />
+            <line x1="45" y1="130" x2="215" y2="46" stroke="#2563eb" stroke-width="2.4" />
+            <line x1="130" y1="88" x2="195" y2="88" stroke="#16a34a" stroke-width="2.2" />
+            <line x1="195" y1="88" x2="195" y2="56" stroke="#dc2626" stroke-width="2.2" />
+            <circle cx="130" cy="88" r="3.8" fill="#2563eb" />
+            <circle cx="195" cy="56" r="3.8" fill="#dc2626" />
+            <text x="236" y="103" font-size="11" fill="var(--svg-stroke)" class="svg-label">X</text>
+            <text x="137" y="20" font-size="11" fill="var(--svg-stroke)" class="svg-label">Y</text>
+            <text x="112" y="102" font-size="10.5" fill="var(--svg-stroke)" class="svg-label">(0,0)</text>
+            <text x="162" y="103" text-anchor="middle" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">+1</text>
+            <text x="209" y="75" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">+r</text>
+            <text x="180" y="38" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">Y = rX</text>
+          </svg>
+          <div class="fig-caption">▲ 標準化世界：必過 $(0,0)$，斜率就是 $r$</div>
+        </div>
+        <div class="figure-card">
+          <svg width="260" height="175" viewBox="0 0 260 175" style="max-width:100%;height:auto;">
+            <line x1="22" y1="152" x2="242" y2="152" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="36" y1="164" x2="36" y2="14" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <polygon points="246,152 239,148 239,156" fill="var(--svg-stroke)" />
+            <polygon points="36,10 32,17 40,17" fill="var(--svg-stroke)" />
+            <line x1="50" y1="134" x2="225" y2="38" stroke="#2563eb" stroke-width="2.4" />
+            <line x1="125" y1="93" x2="125" y2="152" stroke="var(--svg-grid)" stroke-width="1.4" stroke-dasharray="3,3" />
+            <line x1="36" y1="93" x2="125" y2="93" stroke="var(--svg-grid)" stroke-width="1.4" stroke-dasharray="3,3" />
+            <line x1="125" y1="93" x2="195" y2="93" stroke="#16a34a" stroke-width="2.2" />
+            <line x1="195" y1="93" x2="195" y2="54.5" stroke="#dc2626" stroke-width="2.2" />
+            <circle cx="125" cy="93" r="4.2" fill="#2563eb" stroke="var(--svg-halo)" stroke-width="1.4" />
+            <circle cx="195" cy="54.5" r="3.8" fill="#dc2626" />
+            <text x="125" y="166" text-anchor="middle" font-size="11" fill="var(--svg-stroke)">μX</text>
+            <text x="22" y="97" text-anchor="middle" font-size="11" fill="var(--svg-stroke)">μY</text>
+            <text x="92" y="83" font-size="10.5" font-weight="bold" fill="#2563eb" class="svg-label">(μX, μY)</text>
+            <text x="160" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">+σX</text>
+            <text x="215" y="76" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">+r·σY</text>
+          </svg>
+          <div class="fig-caption">▲ 還原原始單位：過 $(\mu_X,\mu_Y)$，斜率 $r\frac{\sigma_Y}{\sigma_X}$</div>
+        </div>
+      </div>
+
+      <h3 class="section-h3">2. 數學嚴謹推導（最小平方法＋配方法，免微積分）</h3>
+      <div class="box box-blue">
+        <div class="box-title">📘 三步驟完整推導</div>
+        <strong>步驟 1：將數據「標準化」</strong><br>
+        設原本有 $n$ 筆數據 $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$，令標準化後的數據為：
+        $$X_i = \frac{x_i - \mu_X}{\sigma_X}, \qquad Y_i = \frac{y_i - \mu_Y}{\sigma_Y}$$
+        標準化後的數據具備三個超好用的性質（由平均數、標準差與相關係數定義直接得到）：
+        <ul class="step-list">
+          <li><strong>總和為 $0$：</strong>$\sum X_i = 0$，$\sum Y_i = 0$</li>
+          <li><strong>平方和為 $n$：</strong>$\sum X_i^2 = n$，$\sum Y_i^2 = n$</li>
+          <li><strong>乘積和為 $nr$：</strong>因相關係數 $r = \dfrac{1}{n}\sum X_i Y_i$，故 $\sum X_i Y_i = nr$</li>
+        </ul>
+        <br>
+        <strong>步驟 2：用「最小平方法」找最適直線</strong><br>
+        在標準化坐標上設直線 $Y = aX + c$，讓所有點到直線的<strong>鉛直誤差平方和 $S$ 最小</strong>：
+        $$S = \sum_{i=1}^{n} (Y_i - aX_i - c)^2$$
+        把括號展開並加總：
+        $$S = \sum Y_i^2 + a^2\sum X_i^2 + nc^2 - 2a\sum X_i Y_i - 2c\sum Y_i + 2ac\sum X_i$$
+        將步驟 1 的三個性質（$0$、$n$、$nr$）全部代入化簡：
+        $$S = n + na^2 + nc^2 - 2a(nr) - 0 + 0 = n(a^2 - 2ra + c^2 + 1)$$
+        對 $a$ 做<strong>配方法</strong>（補上 $r^2$ 再減 $r^2$）：
+        $$S = n\bigl[(a - r)^2 + c^2 + (1 - r^2)\bigr]$$
+        因平方項恆 $\ge 0$，要讓誤差平方和 $S$ 最小，唯一方法就是讓兩個平方項同時為 $0$：
+        $$\begin{cases} a - r = 0 \implies \mathbf{a = r} \\ c = 0 \implies \mathbf{c = 0} \end{cases}$$
+        因此，標準化後的最適直線就是 <strong>$Y = rX$</strong>。<br><br>
+        <strong>步驟 3：還原回原本的 $(x, y)$ 坐標</strong><br>
+        把 $X = \dfrac{x - \mu_X}{\sigma_X}$ 與 $Y = \dfrac{y - \mu_Y}{\sigma_Y}$ 代回 $Y = rX$：
+        $$\frac{y - \mu_Y}{\sigma_Y} = r\left(\frac{x - \mu_X}{\sigma_X}\right) \implies y - \mu_Y = \left(r \cdot \frac{\sigma_Y}{\sigma_X}\right)(x - \mu_X)$$
+        這條式子一次就證明了迴歸直線的兩大性質：<strong>(1) 必過 $(\mu_X, \mu_Y)$</strong>；<strong>(2) 斜率為 $m = r\cdot\dfrac{\sigma_Y}{\sigma_X}$</strong>。
+      </div>
+
+      <div class="box box-amber">
+        <div class="box-title">⚡ 考題延伸：為什麼 $x, y$ 互換後 $m_1 m_2 = r^2$？</div>
+        $y$ 對 $x$ 迴歸的斜率是 $m_1 = r\dfrac{\sigma_Y}{\sigma_X}$；$x, y$ 互換後角色對調，斜率變成 $m_2 = r\dfrac{\sigma_X}{\sigma_Y}$。兩式相乘時，標準差 $\sigma_X$ 與 $\sigma_Y$ 剛好分子分母全約掉，只剩下 $m_1 m_2 = r^2$（開根號時正負號跟著斜率走）。
+      </div>
+    </article>
+
+    <!-- ==================== 主題二：旋轉矩陣與鏡射矩陣 ==================== -->
+    <article id="topic-2" class="topic-card">
+      <div class="topic-header">
+        <h2 class="topic-title">二、旋轉矩陣與鏡射矩陣</h2>
+        <span class="topic-badge">線性變換｜幾何推導</span>
+      </div>
+
+      <div class="golden-quote">
+        <div class="box-title" style="color:var(--accent-amber);">🔑 萬用黃金法則（不用死背負號與 $2\theta$！）</div>
+        任何二階變換矩陣 $T = \begin{bmatrix} a & c \\ b & d \end{bmatrix}$ 的秘密：
+        <ul class="step-list">
+          <li><strong>第一行 $\begin{bmatrix} a \\ b \end{bmatrix}$</strong> ＝ 原本的 <strong>$(1, 0)$</strong> 變換後跑去的新位置。</li>
+          <li><strong>第二行 $\begin{bmatrix} c \\ d \end{bmatrix}$</strong> ＝ 原本的 <strong>$(0, 1)$</strong> 變換後跑去的新位置。</li>
+        </ul>
+      </div>
+
+      <div class="dual-figure">
+        <div class="figure-card">
+          <svg width="245" height="225" viewBox="0 0 245 225" style="max-width:100%;height:auto;">
+            <line x1="20" y1="125" x2="225" y2="125" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <line x1="120" y1="212" x2="120" y2="18" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <polygon points="229,125 222,121 222,129" fill="var(--svg-stroke)" />
+            <polygon points="120,14 116,21 124,21" fill="var(--svg-stroke)" />
+            <circle cx="120" cy="125" r="75" fill="none" stroke="var(--svg-grid)" stroke-width="1.6" stroke-dasharray="4,3" />
+            <line x1="120" y1="125" x2="195" y2="125" stroke="#94a3b8" stroke-width="2" />
+            <line x1="120" y1="125" x2="120" y2="50" stroke="#94a3b8" stroke-width="2" />
+            <line x1="120" y1="125" x2="181.4" y2="82.0" stroke="#2563eb" stroke-width="2.6" />
+            <line x1="120" y1="125" x2="77.0" y2="63.6" stroke="#dc2626" stroke-width="2.6" />
+            <path d="M 148,125 A 28,28 0 0 0 142.9,108.9" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <path d="M 120,101 A 24,24 0 0 0 106.2,105.3" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="195" cy="125" r="3" fill="#64748b" />
+            <circle cx="120" cy="50" r="3" fill="#64748b" />
+            <circle cx="181.4" cy="82.0" r="4.2" fill="#2563eb" stroke="var(--svg-halo)" stroke-width="1.3" />
+            <circle cx="77.0" cy="63.6" r="4.2" fill="#dc2626" stroke="var(--svg-halo)" stroke-width="1.3" />
+            <text x="198" y="141" font-size="11" fill="var(--text-muted)" class="svg-label">(1,0)</text>
+            <text x="127" y="46" font-size="11" fill="var(--text-muted)" class="svg-label">(0,1)</text>
+            <text x="169.4" y="72.0" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">(cosθ, sinθ)</text>
+            <text x="21.0" y="55.6" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">(−sinθ, cosθ)</text>
+            <text x="153" y="117" font-size="11.5" font-weight="bold" fill="#2563eb" class="svg-label">θ</text>
+            <text x="102" y="96" font-size="11" font-weight="bold" fill="#dc2626" class="svg-label">θ</text>
+          </svg>
+          <div class="fig-caption">▲ 旋轉矩陣 $R(\theta)$：兩指針同步逆時針轉 $\theta$（1:1 比例）</div>
+        </div>
+        <div class="figure-card">
+          <svg width="245" height="225" viewBox="0 0 245 225" style="max-width:100%;height:auto;">
+            <line x1="20" y1="125" x2="225" y2="125" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <line x1="120" y1="212" x2="120" y2="18" stroke="var(--svg-stroke)" stroke-width="1.4" />
+            <polygon points="229,125 222,121 222,129" fill="var(--svg-stroke)" />
+            <polygon points="120,14 116,21 124,21" fill="var(--svg-stroke)" />
+            <circle cx="120" cy="125" r="75" fill="none" stroke="var(--svg-grid)" stroke-width="1.6" stroke-dasharray="4,3" />
+            <line x1="42.1" y1="170.0" x2="202.3" y2="77.5" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6,3" />
+            <line x1="120" y1="125" x2="195" y2="125" stroke="#94a3b8" stroke-width="2" />
+            <line x1="120" y1="125" x2="120" y2="50" stroke="#94a3b8" stroke-width="2" />
+            <line x1="120" y1="125" x2="157.5" y2="60.0" stroke="#2563eb" stroke-width="2.6" />
+            <line x1="120" y1="125" x2="185.0" y2="162.5" stroke="#dc2626" stroke-width="2.6" />
+            <path d="M 152,125 A 32,32 0 0 0 147.7,109.0" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <path d="M 140,125 A 20,20 0 0 0 130.0,107.7" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <circle cx="195" cy="125" r="3" fill="#64748b" />
+            <circle cx="120" cy="50" r="3" fill="#64748b" />
+            <circle cx="157.5" cy="60.0" r="4.2" fill="#2563eb" stroke="var(--svg-halo)" stroke-width="1.3" />
+            <circle cx="185.0" cy="162.5" r="4.2" fill="#dc2626" stroke="var(--svg-halo)" stroke-width="1.3" />
+            <text x="199" y="140" font-size="10.5" fill="var(--text-muted)" class="svg-label">(1,0)</text>
+            <text x="86" y="54" font-size="10.5" fill="var(--text-muted)" class="svg-label">(0,1)</text>
+            <text x="180" y="69" font-size="10.5" font-weight="bold" fill="#16a34a" class="svg-label">鏡子(θ)</text>
+            <text x="135.5" y="49.0" font-size="10.5" font-weight="bold" fill="#2563eb" class="svg-label">(cos2θ, sin2θ)</text>
+            <text x="129.0" y="180.5" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">(sin2θ, −cos2θ)</text>
+            <text x="156" y="120" font-size="11" font-weight="bold" fill="#16a34a" class="svg-label">θ</text>
+            <text x="132" y="103" font-size="10.5" font-weight="bold" fill="#2563eb" class="svg-label">2θ</text>
+          </svg>
+          <div class="fig-caption">▲ 鏡射矩陣 $M(\theta)$：$(1,0)$ 翻到 $2\theta$（1:1 比例）</div>
+        </div>
+      </div>
+
+      <h3 class="section-h3">1. 旋轉矩陣 $R(\theta)$（以原點為中心，逆時針轉 $\theta$）</h3>
+      <div class="box box-blue">
+        <ol class="step-list">
+          <li><strong>看第一行（轉 $(1, 0)$）：</strong>$(1, 0)$ 原本在 $0^\circ$，逆時針轉 $\theta$ 後落在單位圓角度 $\theta$ 處，新坐標為 <strong>$(\cos\theta,\; \sin\theta)$</strong> $\implies$ 第一行 $\begin{bmatrix}\cos\theta \\ \sin\theta\end{bmatrix}$。</li>
+          <li><strong>看第二行（轉 $(0, 1)$）：</strong>$(0, 1)$ 原本在 $90^\circ$，逆時針轉 $\theta$ 後落在 $90^\circ + \theta$ 處，坐標為 $\bigl(\cos(90^\circ+\theta),\; \sin(90^\circ+\theta)\bigr) = \mathbf{(-\sin\theta,\; \cos\theta)}$ $\implies$ 第二行 $\begin{bmatrix}-\sin\theta \\ \cos\theta\end{bmatrix}$。</li>
+        </ol>
+        $$R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$$
+        • <strong>$R(\theta)^n = R(n\theta)$：</strong>連續乘 $n$ 次＝連續轉 $n$ 次 $\theta$，總共轉 $n\theta$。<br>
+        • <strong>$\det(R) = +1$：</strong>旋轉不改變面積、也不會左右翻面（保向變換）。
+      </div>
+
+      <h3 class="section-h3">2. 鏡射矩陣 $M(\theta)$（對過原點、夾角 $\theta$ 的直線做鏡射）</h3>
+      <div class="box box-purple">
+        <ol class="step-list">
+          <li><strong>看第一行（照 $(1, 0)$）：</strong>$(1, 0)$ 在 $0^\circ$，與鏡子（$\theta$）夾角為 $\theta$，照鏡子翻到另一側、保持相同夾角 $\theta$，新位置角度為 $\theta + \theta = \mathbf{2\theta}$！新坐標為 <strong>$(\cos 2\theta,\; \sin 2\theta)$</strong> $\implies$ 第一行 $\begin{bmatrix}\cos 2\theta \\ \sin 2\theta\end{bmatrix}$。</li>
+          <li><strong>看第二行（照 $(0, 1)$）：</strong>$(0, 1)$ 在 $90^\circ$，照鏡子的角度口訣是「<strong>兩倍鏡子角減去原角度</strong>」$= 2\theta - 90^\circ$。新坐標為 $\bigl(\cos(2\theta-90^\circ),\; \sin(2\theta-90^\circ)\bigr) = \mathbf{(\sin 2\theta,\; -\cos 2\theta)}$ $\implies$ 第二行 $\begin{bmatrix}\sin 2\theta \\ -\cos 2\theta\end{bmatrix}$。</li>
+        </ol>
+        $$M(\theta) = \begin{bmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{bmatrix}$$
+        • <strong>$M^2 = I$ 恆成立：</strong>對同一面鏡子照兩次，圖形必然翻回原位。<br>
+        • <strong>$\det(M) = -1$：</strong>鏡射不改變面積，但會把圖形左右翻面（反向變換）。
+      </div>
+
+      <h3 class="section-h3">3. 考場 3 秒辨識對照表</h3>
+      <div class="table-wrap">
+        <table class="math-table">
+          <thead><tr><th>判斷特徵</th><th>旋轉矩陣 $R(\theta)$</th><th>鏡射矩陣 $M(\theta)$</th></tr></thead>
+          <tbody>
+            <tr><td><strong>行列式值 $\det$</strong></td><td>$\mathbf{+1}$（保向）</td><td>$\mathbf{-1}$（反向）</td></tr>
+            <tr><td><strong>主對角線（左上、右下）</strong></td><td><strong>完全相同</strong></td><td><strong>互為相反數</strong></td></tr>
+            <tr><td><strong>副對角線（右上、左下）</strong></td><td><strong>互為相反數</strong></td><td><strong>完全相同</strong></td></tr>
+            <tr><td><strong>記憶口訣</strong></td><td><strong>主同副反、$\det=+1$</strong></td><td><strong>主反副同、$\det=-1$</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- ==================== 主題三：半衰期指數衰退公式 ==================== -->
+    <article id="topic-3" class="topic-card">
+      <div class="topic-header">
+        <h2 class="topic-title">三、半衰期指數衰退公式</h2>
+        <span class="topic-badge">指數與對數｜生活應用模型</span>
+      </div>
+
+      <div class="formula-hero">
+        $$M(x) = a\left(\frac{1}{2}\right)^{\frac{x}{T}} = a \cdot 2^{-\frac{x}{T}}$$
+        <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">$a$：初始量 ｜ $T$：半衰期（單次減半所需時間） ｜ $x$：經過的總時間</div>
+      </div>
+
+      <h3 class="section-h3">1. 白話直覺：指數 $\frac{x}{T}$ 到底是什麼意思？</h3>
+      <p>以「半衰期 $T = 3$ 小時」為例，白話意思就是<strong>「每過 $3$ 小時，剩下的量就乘以 $\frac{1}{2}$」</strong>。把整數倍的時間列出來，規律一目了然：</p>
+      <div class="table-wrap">
+        <table class="math-table">
+          <thead><tr><th>經過時間 $x$</th><th>經歷了幾個半衰期（$\dfrac{x}{3}$）</th><th>剩下的質量 $M(x)$</th></tr></thead>
+          <tbody>
+            <tr><td>$0$ 小時</td><td>$\frac{0}{3} = 0$ 個</td><td>$a \times \left(\frac{1}{2}\right)^0 = a$</td></tr>
+            <tr><td>$3$ 小時</td><td>$\frac{3}{3} = 1$ 個</td><td>$a \times \left(\frac{1}{2}\right)^1 = \frac{1}{2}a$</td></tr>
+            <tr><td>$6$ 小時</td><td>$\frac{6}{3} = 2$ 個</td><td>$a \times \left(\frac{1}{2}\right)^2 = \frac{1}{4}a$</td></tr>
+            <tr><td>$9$ 小時</td><td>$\frac{9}{3} = 3$ 個</td><td>$a \times \left(\frac{1}{2}\right)^3 = \frac{1}{8}a$</td></tr>
+            <tr><td><strong>$x$ 小時</strong></td><td><strong>$\dfrac{x}{3}$ 個</strong></td><td><strong>$\d a \times \left(\frac{1}{2}\right)^{\frac{x}{3}}$</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-green">
+        <div class="box-title">💡 萬用指數成長／衰退模板</div>
+        $$\text{結果} = \text{初始量} \times (\text{每週期倍率})^{\frac{\text{經過時間}}{\text{單次週期}}}$$
+        不管時間 $x$ 是不是整數倍（例如只過 $1$ 小時＝過了 $\frac{1}{3}$ 個半衰期），次方永遠放「<strong>總時間 $\div$ 單次週期</strong>」。例如細菌每 $2$ 小時變 $3$ 倍，就能直接寫出 $a \cdot 3^{\frac{x}{2}}$。
+      </div>
+
+      <div class="dual-figure">
+        <div class="figure-card">
+          <svg width="260" height="178" viewBox="0 0 260 178" style="max-width:100%;height:auto;">
+            <g stroke="var(--svg-grid)" stroke-width="1">
+              <line x1="96" y1="20" x2="96" y2="152" /><line x1="150" y1="20" x2="150" y2="152" /><line x1="204" y1="20" x2="204" y2="152" />
+              <line x1="42" y1="32" x2="238" y2="32" stroke-dasharray="3,3" />
+              <line x1="42" y1="92" x2="238" y2="92" stroke-dasharray="3,3" />
+              <line x1="42" y1="122" x2="238" y2="122" stroke-dasharray="3,3" />
+            </g>
+            <line x1="24" y1="152" x2="244" y2="152" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="42" y1="164" x2="42" y2="14" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <polygon points="248,152 241,148 241,156" fill="var(--svg-stroke)" />
+            <polygon points="42,10 38,17 46,17" fill="var(--svg-stroke)" />
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="42.0,32.0 47.4,40.0 52.8,47.5 58.2,54.5 63.6,61.1 69.0,67.1 74.4,72.8 79.8,78.1 85.2,83.1 90.6,87.7 96.0,92.0 101.4,96.0 106.8,99.8 112.2,103.3 117.6,106.5 123.0,109.6 128.4,112.4 133.8,115.1 139.2,117.5 144.6,119.8 150.0,122.0 155.4,124.0 160.8,125.9 166.2,127.6 171.6,129.3 177.0,130.8 182.4,132.2 187.8,133.5 193.2,134.8 198.6,135.9 204.0,137.0 209.4,138.0 214.8,138.9 220.2,139.8 225.6,140.6 231.0,141.4" />
+            <circle cx="42.0" cy="32.0" r="4" fill="#dc2626" />
+            <circle cx="96.0" cy="92.0" r="4" fill="#dc2626" />
+            <circle cx="150.0" cy="122.0" r="4" fill="#dc2626" />
+            <circle cx="204.0" cy="137.0" r="4" fill="#dc2626" />
+            <text x="42" y="167" text-anchor="middle" font-size="10.5" fill="var(--svg-stroke)">0</text>
+            <text x="96" y="167" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">T</text>
+            <text x="150" y="167" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">2T</text>
+            <text x="204" y="167" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">3T</text>
+            <text x="28" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">a</text>
+            <text x="24" y="96" text-anchor="middle" font-size="10.5" fill="var(--svg-stroke)">½a</text>
+            <text x="24" y="126" text-anchor="middle" font-size="10.5" fill="var(--svg-stroke)">¼a</text>
+            <text x="120" y="55" font-size="11" font-weight="bold" fill="#2563eb" class="svg-label">每過 T 就減半</text>
+          </svg>
+          <div class="fig-caption">▲ 原始指數衰退曲線 $M(x)$（註：兩軸比例不同）</div>
+        </div>
+        <div class="figure-card">
+          <svg width="260" height="178" viewBox="0 0 260 178" style="max-width:100%;height:auto;">
+            <line x1="24" y1="152" x2="244" y2="152" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <line x1="46" y1="164" x2="46" y2="14" stroke="var(--svg-stroke)" stroke-width="1.5" />
+            <polygon points="248,152 241,148 241,156" fill="var(--svg-stroke)" />
+            <polygon points="46,10 42,17 50,17" fill="var(--svg-stroke)" />
+            <line x1="46" y1="34" x2="228" y2="132" stroke="#16a34a" stroke-width="2.5" />
+            <circle cx="46" cy="34" r="4" fill="#dc2626" />
+            <text x="54" y="32" font-size="10.5" font-weight="bold" fill="#dc2626" class="svg-label">(0, log a)</text>
+            <text x="148" y="72" font-size="10.5" font-weight="bold" fill="#16a34a" class="svg-label">斜率 = −(log 2)/T &lt; 0</text>
+            <text x="236" y="166" font-size="11" fill="var(--svg-stroke)">x</text>
+            <text x="53" y="18" font-size="10.5" fill="var(--svg-stroke)">log M(x)</text>
+          </svg>
+          <div class="fig-caption">▲ 兩邊取 $\log$ 後拉成斜率為負的直線</div>
+        </div>
+      </div>
+
+      <h3 class="section-h3">2. 考題最常搭配的 2 種變形</h3>
+      <div class="box box-blue">
+        <ul class="step-list">
+          <li><strong>變形一（化為底數 $2$）：</strong>因為 $\frac{1}{2} = 2^{-1}$，故 $M(x) = a \cdot 2^{-\frac{x}{T}}$。當題目同時出現兩種不同半衰期的物質要比大小或求比值時，全部換成底數 $2$，即可直接用「同底相除＝指數相減」快速約分。</li>
+          <li><strong>變形二（兩邊取 $\log$ 變直線）：</strong>
+            $$\log M(x) = \log a + \frac{x}{T}\log\left(\frac{1}{2}\right) = \left(-\frac{\log 2}{T}\right)x + \log a$$
+            變數 $x$ 從次方掉下來變成一次項，原本彎曲的衰退曲線瞬間變成一條<strong>斜率為負的直線</strong>！
+          </li>
+        </ul>
+      </div>
+
+      <div class="box box-red">
+        <div class="box-title">⚠️ 考場防呆 2 招（避免寫反與看錯）</div>
+        1. <strong>1 秒驗算次方有沒有寫反：</strong>寫完公式後，立刻在心裡代入 <strong>$x = 0$</strong>（必須得到 $a$）與 <strong>$x = T$</strong>（必須得到 $\frac{1}{2}a$），就能瞬間確認沒把 $\frac{x}{T}$ 寫反成 $\frac{T}{x}$。<br>
+        2. <strong>看清「剩下」還是「衰減掉」：</strong>$M(x)$ 算出來的是<strong>剩下的量</strong>；若題目說「已分解掉 $95\%$」，記得先換算成「剩下 $5\%$」再列式！
+      </div>
+    </article>
+  </div>
+
+  <script>
+    function setLightMode() {
+      document.body.classList.remove('dark-mode');
+      document.getElementById('btn-light').classList.add('active');
+      document.getElementById('btn-dark').classList.remove('active');
+    }
+    function setDarkMode() {
+      document.body.classList.add('dark-mode');
+      document.getElementById('btn-dark').classList.add('active');
+      document.getElementById('btn-light').classList.remove('active');
+    }
+    function printPage() {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise().then(() => { window.print(); });
+      } else {
+        window.print();
+      }
+    }
+  </script>
+</body>
+</html>
